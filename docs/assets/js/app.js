@@ -131,6 +131,10 @@ function displayAllModules() {
 }
 
 function navigateToModule(moduleName, isPack = false) {
+  if (moduleName.toLowerCase().includes('highcontext')) {
+    window.location.href = 'themes.html';
+    return;
+  }
   // Sanitize module name before navigation
   const safeName = moduleName.replace(/['"<>&]/g, '');
   const typeParam = isPack ? '&type=pack' : '&type=module';

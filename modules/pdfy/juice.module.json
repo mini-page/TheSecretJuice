@@ -1,0 +1,65 @@
+{
+  "name": "pdfy",
+  "version": "2.0.0",
+  "category": "Security",
+  "description": "Native Go multi-format document malware & threat analyzer (PDF, DOCX, XLSX, PPTX, OLE2, RTF, ZIP, scripts, PE/LNK, images) with structured TUI reports",
+  "binary": "pdfy",
+  "commands": ["pdfy"],
+  "aliases": ["docscan"],
+  "risk_level": "safe",
+  "default_enabled": true,
+  "build_pkg": "./cmd/pdfy",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "PDFy v2 — Document Malware & Threat Analyzer",
+    "tagline": "Fast native static scanner for PDFs, Office docs, archives, scripts, executables & images",
+    "usage": "pdfy [scan] <file-or-dir> [flags]",
+    "commands": [
+      {
+        "name": "scan",
+        "usage": "pdfy scan <file-or-dir> [--deep] [--export md|json|txt]",
+        "category": "Analysis",
+        "summary": "Scan a file or directory for malware indicators, macros, scripts, spoofing, polyglots & IOCs",
+        "flags": [
+          {"name": "--deep", "description": "Inflate PDF FlateDecode streams and inspect nested archives recursively"},
+          {"name": "--recursive, -r", "description": "Recurse into subdirectories when scanning a folder"},
+          {"name": "--json", "description": "Print structured JSON report"},
+          {"name": "--plain", "description": "Print clean non-interactive report"},
+          {"name": "--export <fmt>", "description": "Save report alongside target as md, json, or txt"},
+          {"name": "--max-size <mb>", "default": "64", "description": "Maximum file size to inspect in MB"}
+        ],
+        "examples": [
+          "pdfy invoice.pdf",
+          "pdfy scan report.docx --deep",
+          "pdfy scan ./downloads -r --export md",
+          "juice scan suspicious.zip --json"
+        ]
+      },
+      {
+        "name": "history",
+        "usage": "pdfy history [--limit 25]",
+        "category": "Reports",
+        "summary": "Browse recent threat scans recorded in local Juice SQLite telemetry",
+        "examples": ["pdfy history", "pdfy history --limit 50"]
+      }
+    ],
+    "global_flags": [
+      {"name": "-help, --help", "description": "Open interactive TUI help menu"},
+      {"name": "--plain", "description": "Non-interactive output"},
+      {"name": "--json", "description": "JSON output"},
+      {"name": "--version", "description": "Print PDFy version"}
+    ],
+    "shortcuts": [
+      {"key": "1-4 / Tab", "action": "Switch Summary, Findings, IOCs, Structure tabs"},
+      {"key": "↑↓ / j k", "action": "Navigate findings or batch results"},
+      {"key": "f", "action": "Cycle severity filter (ALL/CRIT/HIGH/MED/LOW)"},
+      {"key": "c", "action": "Copy selected finding/IOC or SHA-256"},
+      {"key": "e", "action": "Export structured Markdown report"},
+      {"key": "q / Esc", "action": "Close report"}
+    ],
+    "notes": [
+      "Static analysis only — PDFy never executes scanned files.",
+      "Magic-byte detection catches disguised executables (e.g. MZ binary renamed to .pdf)."
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "sniprun",
+  "version": "2.0.0",
+  "category": "Productivity",
+  "description": "Zoxide-style command snippet runner, frecency DB & Bubble Tea TUI browser with local static safety analysis",
+  "binary": "sniprun",
+  "commands": ["sniprun", "snips"],
+  "aliases": ["snips"],
+  "risk_level": "warning",
+  "default_enabled": true,
+  "build_pkg": ".",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "sniprun (snips) — Command Snippet Runner & TUI",
+    "tagline": "Turn long commands into memorable aliases with frecency ranking and local safety checks",
+    "usage": "snips [alias | command... alias | subcommand]",
+    "commands": [
+      {"name": "tui", "usage": "snips | snips tui | snips search", "category": "Browse", "summary": "Open interactive Bubble Tea snippet browser with live preview, safety badges & arg prompts", "examples": ["snips", "snips tui", "snips search git"]},
+      {"name": "quick-save", "usage": "snips <command...> \"<Alias>\"", "category": "Save", "summary": "Zoxide-style one-line alias creation", "examples": ["snips winget upgrade --all \"Winget-All\"", "snips git status -sb \"gs\""]},
+      {"name": "save", "usage": "snips save <alias> <command>", "category": "Save", "summary": "Save a named command snippet into ~/.sniprun/snips.db.json", "examples": ["snips save \"Git-Sync\" \"git pull --rebase && git push\""]},
+      {"name": "run", "usage": "snips run <name> [args...] [--source] [--skip-check]", "category": "Execute", "summary": "Run a saved or YAML snip with static safety validation", "risk": "warning", "examples": ["snips Git-Sync", "snips run port-kill 3000"]},
+      {"name": "list", "usage": "snips list [--category <cat>]", "category": "Browse", "summary": "List saved snips sorted by frecency"},
+      {"name": "explain", "usage": "snips explain <name>", "category": "Inspect", "summary": "Inspect a snip's command, args, category and local safety risk"},
+      {"name": "remove", "usage": "snips remove <name> [--force]", "category": "Manage", "summary": "Delete a saved snip", "risk": "warning"},
+      {"name": "export/import", "usage": "snips export <file.json> | snips import <file.json>", "category": "Manage", "summary": "Backup or merge snip databases"}
+    ],
+    "global_flags": [
+      {"name": "-help, --help", "description": "Open interactive TUI help"},
+      {"name": "--plain", "description": "Non-interactive output"},
+      {"name": "--json", "description": "JSON output"},
+      {"name": "--version", "description": "Print version"}
+    ],
+    "shortcuts": [
+      {"key": "/", "action": "Fuzzy filter snips"},
+      {"key": "Tab / ←→", "action": "Switch category tabs"},
+      {"key": "a", "action": "Add new snip inline"},
+      {"key": "d", "action": "Delete selected snip"},
+      {"key": "c", "action": "Copy command"},
+      {"key": "Enter", "action": "Execute selected snip (checks safety first)"}
+    ],
+    "notes": [
+      "Preserves existing ~/.sniprun/snips/ YAML files and ~/.sniprun/snips.db.json.",
+      "Safety analysis runs 100% locally offline via juicekit/safety (no API key required)."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "fzf",
+  "version": "2.0.0",
+  "category": "Productivity",
+  "description": "Zero-dependency native Go fuzzy file finder & safe process killer TUI",
+  "binary": "jfzf",
+  "commands": ["jfzf", "fz"],
+  "aliases": ["fz"],
+  "risk_level": "warning",
+  "default_enabled": true,
+  "build_pkg": "./cmd/jfzf",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "jfzf (fz) — Native Fuzzy Finder & Process Killer",
+    "tagline": "Fast file search and process management TUI with zero external deps",
+    "usage": "jfzf [files [dir] | procs]",
+    "commands": [
+      {"name": "files", "usage": "fz | jfzf files [dir]", "category": "Search", "summary": "Fuzzy-find files and copy path"},
+      {"name": "procs", "usage": "jfzf procs", "category": "System", "summary": "List running processes (safe confirm before kill)", "risk": "warning"}
+    ]
+  }
+}

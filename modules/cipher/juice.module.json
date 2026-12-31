@@ -1,0 +1,25 @@
+{
+  "name": "cipher",
+  "version": "2.0.0",
+  "category": "Security",
+  "description": "Native Go Windows EFS encryption, decryption, status & safe free-space wipe wrapper with dry-run & confirmation gates",
+  "binary": "jcipher",
+  "commands": ["jcipher", "cipher"],
+  "aliases": [],
+  "external_deps": ["cipher"],
+  "risk_level": "warning",
+  "default_enabled": true,
+  "build_pkg": "./cmd/jcipher",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "jcipher — Windows EFS Encryption & Wipe Wrapper",
+    "tagline": "Safe preview-first wrapper around Windows cipher.exe",
+    "usage": "jcipher [encrypt | decrypt | status | wipe] <path> [--recursive] [--dry-run] [--force]",
+    "commands": [
+      {"name": "status", "usage": "jcipher status <path>", "category": "Inspect", "summary": "Show EFS encryption state"},
+      {"name": "encrypt", "usage": "jcipher encrypt <path> [-r] [--dry-run]", "category": "Protect", "summary": "Encrypt file or folder using Windows EFS", "risk": "warning"},
+      {"name": "decrypt", "usage": "jcipher decrypt <path> [-r] [--dry-run]", "category": "Protect", "summary": "Decrypt EFS-protected file or folder", "risk": "warning"},
+      {"name": "wipe", "usage": "jcipher wipe <drive-dir> [--dry-run]", "category": "Sanitize", "summary": "Overwrite deleted free disk space (cipher /w)", "risk": "dangerous"}
+    ]
+  }
+}

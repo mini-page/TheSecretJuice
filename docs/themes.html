@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="highContext Dark & Neon Oh My Posh themes hosted by TheSecretJuice — one-line install for PowerShell, Bash, and Zsh.">
+  <title>Oh My Posh Themes - TheSecretJuice</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/scrollbar.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+  <style>
+    .prompt-mock {
+      font-family: "JetBrainsMono Nerd Font", "MesloLGM Nerd Font", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #0b0e14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+    .seg { display: inline-block; padding: 0.1rem 0.55rem; white-space: nowrap; font-weight: 600; }
+    .seg:first-child { border-radius: 999px 0 0 999px; padding-left: 0.75rem; }
+    .seg:last-child  { border-radius: 0 999px 999px 0; padding-right: 0.75rem; }
+    .swatch { width: 20px; height: 20px; border-radius: 5px; display: inline-block; border: 1px solid rgba(255,255,255,0.2); }
+    .copy-btn {
+      background: rgba(192,132,252,0.16);
+      border: 1px solid rgba(192,132,252,0.45);
+      color: #e9d5ff;
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(192,132,252,0.3); }
+    .shot-frame img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <span class="navbar-icon">💉</span>
+        <span class="gradient-text">TheSecretJuice</span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="themes.html" style="color: var(--primary);">Themes</a></li>
+        <li><a href="installation.html">Installation</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <header style="text-align: center; margin-bottom: 3rem;">
+      <h1 style="font-size: 2.75rem; font-weight: 900; margin-bottom: 0.75rem;">
+        <span class="gradient-text">highContext</span> Oh My Posh Themes
+      </h1>
+      <p style="color: var(--text-dim); max-width: 720px; margin: 0 auto;">
+        One-line installable high-context powerline prompts hosted directly in TheSecretJuice — works on Windows, macOS, and Linux with zero cloning.
+      </p>
+      <p style="color: var(--text-dimmer); font-size: 0.9rem; margin-top: 0.85rem;">
+        <i class="fas fa-font" style="color: var(--secondary);"></i> Requires a <a href="https://www.nerdfonts.com/" target="_blank" style="color: var(--primary);">Nerd Font</a> (e.g. JetBrainsMono NF or MesloLGM NF).
+        &nbsp;•&nbsp; <a href="https://github.com/JanDeDobbeleer/oh-my-posh/discussions?discussions_q=category%3AThemes" target="_blank" style="color: var(--secondary);">Share on Oh My Posh Discussions</a>
+      </p>
+    </header>
+
+    <!-- DARK VARIANT -->
+    <section class="glass" style="padding: 2rem; border-radius: 18px; margin-bottom: 2.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <h2 style="font-size:1.75rem; font-weight:800; color:#fff;">highContext Dark <span class="badge badge-primary" style="font-size:0.75rem; vertical-align:middle;">Default</span></h2>
+          <p style="color:var(--text-dim); font-size:0.95rem;">Deep teal, slate blue, warm sand, copper &amp; plum powerline palette.</p>
+        </div>
+        <div style="display:flex; gap:0.4rem; align-items:center;">
+          <span class="swatch" style="background:#002835" title="#002835"></span>
+          <span class="swatch" style="background:#1e3d59" title="#1e3d59"></span>
+          <span class="swatch" style="background:#776750" title="#776750"></span>
+          <span class="swatch" style="background:#C98064" title="#C98064"></span>
+          <span class="swatch" style="background:#5E8F52" title="#5E8F52"></span>
+          <span class="swatch" style="background:#353C69" title="#353C69"></span>
+          <span class="swatch" style="background:#5C1A47" title="#5C1A47"></span>
+          <span class="swatch" style="background:#563667" title="#563667"></span>
+          <span class="swatch" style="background:#00b069" title="#00b069"></span>
+          <a class="btn btn-outline" style="margin-left:0.75rem; padding:0.4rem 0.9rem; font-size:0.85rem;" href="https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json" target="_blank"><i class="fas fa-download"></i> JSON</a>
+        </div>
+      </div>
+
+      <div class="shot-frame" style="margin-bottom:1.25rem;">
+        <img src="assets/images/theme-highcontext-dark.png" alt="highContext Dark Oh My Posh prompt screenshot"
+             onerror="this.style.display='none'; document.getElementById('mock-dark').style.display='block';">
+        <div id="mock-dark" class="prompt-mock" style="display:none;">
+          <div>
+            <span class="seg" style="background:#002835;color:#00c983">󰍲 FOCUS</span><span class="seg" style="background:#1e3d59;color:#8FD6FF"> pwsh</span><span class="seg" style="background:#776750;color:#f0f1c7"> ~\Documents\TheSecretJuice</span><span class="seg" style="background:#C98064;color:#fff"> ➜ ( feat/v4)</span><span class="seg" style="background:#5E8F52;color:#fff"> 22.0</span><span class="seg" style="background:#353C69;color:#C6CBFF"> 31 Dec, 11:15 AM</span><span class="seg" style="background:#5C1A47;color:#F2AEC9"> 92%</span><span class="seg" style="background:#563667;color:#D8B4FF"> 42ms</span><span class="seg" style="background:#00b069;color:#fff"> ✓</span>
+          </div>
+          <div style="margin-top:0.2rem;color:#A3345F"><span style="color:#36BDA1"><b>⚡</b></span><b>umang</b><span style="color:#1EA8B7">❯</span><span style="color:#36BDA1">❯</span> $ <span style="color:#6b7280">_</span></div>
+          <p style="color:#6b7280;font-size:0.75rem;margin-top:0.65rem;">Color mockup shown until <code>docs/assets/images/theme-highcontext-dark.png</code> is uploaded.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+        <strong style="font-size:0.85rem; color:var(--secondary);">PowerShell ($PROFILE)</strong>
+        <button class="copy-btn" onclick="copyText(this, 'oh-my-posh init pwsh --config &quot;https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json&quot; | Invoke-Expression')"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="code-block" style="margin-bottom:0.9rem;"><pre><code>oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json" | Invoke-Expression</code></pre></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+        <strong style="font-size:0.85rem; color:var(--secondary);">Bash / Zsh</strong>
+        <button class="copy-btn" onclick="copyText(this, 'eval &quot;$(oh-my-posh init bash --config \'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json\')&quot;')"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="code-block"><pre><code>eval "$(oh-my-posh init bash --config 'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json')"</code></pre></div>
+    </section>
+
+    <!-- NEON VARIANT -->
+    <section class="glass" style="padding: 2rem; border-radius: 18px; margin-bottom: 2.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.25rem;">
+        <div>
+          <h2 style="font-size:1.75rem; font-weight:800; color:#fff;">highContext Neon <span class="badge badge-secondary" style="font-size:0.75rem; vertical-align:middle;">Vibrant</span></h2>
+          <p style="color:var(--text-dim); font-size:0.95rem;">High-contrast magenta, sky blue, cream, cyan, peach &amp; violet palette.</p>
+        </div>
+        <div style="display:flex; gap:0.4rem; align-items:center;">
+          <span class="swatch" style="background:#E637BF" title="#E637BF"></span>
+          <span class="swatch" style="background:#9DBBFA" title="#9DBBFA"></span>
+          <span class="swatch" style="background:#DBDFAC" title="#DBDFAC"></span>
+          <span class="swatch" style="background:#C98064" title="#C98064"></span>
+          <span class="swatch" style="background:#5E8F52" title="#5E8F52"></span>
+          <span class="swatch" style="background:#03F7EB" title="#03F7EB"></span>
+          <span class="swatch" style="background:#FF9B71" title="#FF9B71"></span>
+          <span class="swatch" style="background:#D291FF" title="#D291FF"></span>
+          <span class="swatch" style="background:#00B295" title="#00B295"></span>
+          <a class="btn btn-outline" style="margin-left:0.75rem; padding:0.4rem 0.9rem; font-size:0.85rem;" href="https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json" target="_blank"><i class="fas fa-download"></i> JSON</a>
+        </div>
+      </div>
+
+      <div class="shot-frame" style="margin-bottom:1.25rem;">
+        <img src="assets/images/theme-highcontext-neon.png" alt="highContext Neon Oh My Posh prompt screenshot"
+             onerror="this.style.display='none'; document.getElementById('mock-neon').style.display='block';">
+        <div id="mock-neon" class="prompt-mock" style="display:none;">
+          <div>
+            <span class="seg" style="background:#E637BF;color:#FBCAEF">󰍲 FOCUS</span><span class="seg" style="background:#9DBBFA;color:#383961"> pwsh</span><span class="seg" style="background:#DBDFAC;color:#544343"> ~\Documents\TheSecretJuice</span><span class="seg" style="background:#C98064;color:#fff"> ➜ ( feat/v4)</span><span class="seg" style="background:#5E8F52;color:#fff"> 22.0</span><span class="seg" style="background:#03F7EB;color:#343B67"> Thu 31 Dec, 11:15 AM</span><span class="seg" style="background:#FF9B71;color:#44001A"> 92%</span><span class="seg" style="background:#D291FF;color:#522B73"> 42ms</span><span class="seg" style="background:#00B295;color:#fff"> ✓</span>
+          </div>
+          <div style="margin-top:0.2rem;color:#EFF547"><span style="color:#F0F465"><b>⚡UMANG</b></span> $ <span style="color:#6b7280">_</span></div>
+          <p style="color:#6b7280;font-size:0.75rem;margin-top:0.65rem;">Color mockup shown until <code>docs/assets/images/theme-highcontext-neon.png</code> is uploaded.</p>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+        <strong style="font-size:0.85rem; color:var(--secondary);">PowerShell ($PROFILE)</strong>
+        <button class="copy-btn" onclick="copyText(this, 'oh-my-posh init pwsh --config &quot;https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json&quot; | Invoke-Expression')"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="code-block" style="margin-bottom:0.9rem;"><pre><code>oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json" | Invoke-Expression</code></pre></div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+        <strong style="font-size:0.85rem; color:var(--secondary);">Bash / Zsh</strong>
+        <button class="copy-btn" onclick="copyText(this, 'eval &quot;$(oh-my-posh init bash --config \'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json\')&quot;')"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="code-block"><pre><code>eval "$(oh-my-posh init bash --config 'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json')"</code></pre></div>
+    </section>
+
+    <section class="glass" style="padding: 1.75rem 2rem; border-radius: 16px;">
+      <h3 style="font-size:1.25rem; font-weight:700; color:#fff; margin-bottom:0.75rem;"><i class="fas fa-bullhorn" style="color:var(--accent);"></i> Share With the Oh My Posh Community</h3>
+      <p style="color:var(--text-dim); font-size:0.95rem; margin-bottom:0.75rem;">
+        Oh My Posh no longer accepts new theme PRs in the core repository. To share these themes with everyone, post screenshots + the raw URLs above in:
+      </p>
+      <ul style="color:var(--text-dim); margin-left:1.25rem; list-style:disc; line-height:1.9;">
+        <li><a href="https://github.com/JanDeDobbeleer/oh-my-posh/discussions?discussions_q=category%3AThemes" target="_blank" style="color:var(--primary);">GitHub Discussions → Themes</a></li>
+        <li>Official Oh My Posh Discord → <code>#themes</code> channel</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p class="footer-copyright">© 2026 TheSecretJuice. MIT License.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/security.js"></script>
+  <script>
+    function copyText(btn, txt) {
+      navigator.clipboard.writeText(txt).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+        setTimeout(() => { btn.innerHTML = orig; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

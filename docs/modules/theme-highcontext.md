@@ -1,53 +1,46 @@
-# 🎨 highContext Theme (Oh-My-Posh)
+# 🎨 highContext Themes (Oh My Posh)
 
-The ultimate visual steroid for your terminal. Achieve the **"CLI 2030"** aesthetic with this highly customized Oh-My-Posh theme.
+Two powerline-styled Oh My Posh prompts built for maximum situational awareness and hosted directly in **TheSecretJuice** so anyone can load them with a single URL (no repo clone needed).
 
-**Theme File:** `highContext.omp.json`
+> **Why hosted here?** Oh My Posh no longer accepts new theme PRs into its main repository (`CONTRIBUTING.md`). Instead, share custom themes in [GitHub Discussions (Themes)](https://github.com/JanDeDobbeleer/oh-my-posh/discussions?discussions_q=category%3AThemes) and Discord `#themes` using the raw links below.
 
-## ✨ Features
+## Variants & Screenshots
 
-- 🖥️ **OS & Host Info**: Stylish OS icon and hostname display.
-- 🐚 **Shell Detection**: Real-time shell type indicator.
-- 📂 **Smart Pathing**: Full path display with folder icons and high-contrast separators.
-- 🌿 **Git Integration**: Deep Git status, including branch icons, upstream tracking, and stash counts.
-- 📦 **Environment Detection**: Automatic Node.js version detection with package manager icons.
-- ⏰ **Contextual Time**: Date and time display with clock icons.
-- 🔋 **System Health**: Battery percentage and charging status.
-- ⚡ **Performance Tracking**: Command execution time in milliseconds.
-- ✅ **Execution Status**: Visual success/failure indicators for the last command.
-- 👤 **User Branding**: Bold username branding with a lightning bolt separator.
+### 1. highContext Dark *(default)*
+- **File:** `Presets/highContext-dark.omp.json` (also aliased at `Presets/highContext.omp.json`)
+- **Palette:** Deep teal `#002835` · Slate `#1e3d59` · Warm sand `#776750` · Copper `#C98064` · Plum `#5C1A47`
 
-## 🚀 Installation (Optional)
+![highContext Dark Theme](assets/images/theme-highcontext-dark.png)
 
-This theme is **completely optional** but highly recommended for the full "Secret Juice" experience.
+### 2. highContext Neon
+- **File:** `Presets/highContext-neon.omp.json`
+- **Palette:** Magenta `#E637BF` · Sky `#9DBBFA` · Cream `#DBDFAC` · Copper `#C98064` · Cyan `#03F7EB` · Peach `#FF9B71` · Violet `#D291FF`
 
-### 1. Install Oh-My-Posh
-If you haven't already, install the Oh-My-Posh engine:
+![highContext Neon Theme](assets/images/theme-highcontext-neon.png)
+
+## One-Line Remote Install
+
+### PowerShell (`$PROFILE`)
 ```powershell
-winget install JanDeDobbeleer.OhMyPosh -s winget
+# Dark (default)
+oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json" | Invoke-Expression
+
+# Neon
+oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json" | Invoke-Expression
 ```
 
-### 2. Apply the Theme
-Add the following line to your PowerShell `$PROFILE`:
-```powershell
-oh-my-posh init pwsh --config "$HOME\Documents\PowerShell\highContext.omp.json" | Invoke-Expression
+### Bash / Zsh
+```bash
+# Bash
+eval "$(oh-my-posh init bash --config 'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json')"
+
+# Zsh
+eval "$(oh-my-posh init zsh --config 'https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json')"
 ```
-*(Make sure to copy `highContext.omp.json` to the path specified above)*
 
-### 3. Font Requirement
-For the icons to render correctly, you **must** use a [Nerd Font](https://www.nerdfonts.com/).
-- **Recommended:** *Meslo LGM NF* or *JetBrainsMono Nerd Font*.
-- Set your terminal font to your chosen Nerd Font in settings.
-
-## 🎨 Design Philosophy
-
-The `highContext` theme was designed to provide **maximum situational awareness** without cluttering the screen. Every segment uses a distinct color from a professional palette:
-- **Teal/Green**: System and Status
-- **Deep Blue**: Shell and Tools
-- **Earth/Sand**: File paths
-- **Copper/Orange**: Git state
-- **Magenta/Purple**: Time and User
+## Font Requirement
+Install a [Nerd Font](https://www.nerdfonts.com/) (e.g. **JetBrainsMono Nerd Font** or **MesloLGM Nerd Font**) and enable it in your terminal settings.
 
 ---
 
-**Part of TheSecretJuice** 💉 by [mini-page](https://github.com/mini-page)
+**Interactive showcase & copy buttons:** [themes.html](../themes.html)

@@ -1,0 +1,23 @@
+{
+  "name": "profile",
+  "version": "2.0.0",
+  "category": "Core",
+  "description": "PowerShell profile backup, inspection, boot-time benchmark & telemetry logger",
+  "binary": "jprofile",
+  "commands": ["jprofile"],
+  "risk_level": "safe",
+  "default_enabled": true,
+  "build_pkg": "./cmd/jprofile",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "jprofile — Shell Profile Manager & Boot Benchmarker",
+    "tagline": "Backup, inspect & benchmark your PowerShell profile startup speed",
+    "usage": "jprofile [path | backup | bench | show]",
+    "commands": [
+      {"name": "path", "usage": "jprofile path", "category": "Inspect", "summary": "Print detected PowerShell profile path"},
+      {"name": "backup", "usage": "jprofile backup", "category": "Safety", "summary": "Save timestamped backup into ~/.juice/profile-backups/"},
+      {"name": "bench", "usage": "jprofile bench", "category": "Perf", "summary": "Measure shell startup latency and log into ~/.juice/juice.db"},
+      {"name": "show", "usage": "jprofile show", "category": "Inspect", "summary": "Display current profile contents"}
+    ]
+  }
+}

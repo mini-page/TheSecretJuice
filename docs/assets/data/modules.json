@@ -109,8 +109,8 @@
   {
     "id": "highcontext-theme",
     "name": "highContext Theme",
-    "description": "Premium Oh-My-Posh theme for maximum situational awareness.",
-    "path": "highContext.omp.json",
+    "description": "Two Oh-My-Posh themes (Dark & Neon) with one-line remote install URLs.",
+    "path": "Presets/highContext-dark.omp.json",
     "category": "Visual",
     "icon": "fa-palette",
     "commands": [],

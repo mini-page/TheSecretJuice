@@ -1,0 +1,26 @@
+{
+  "name": "git",
+  "version": "2.0.0",
+  "category": "Dev",
+  "description": "Native Go Bubble Tea Git TUI (status, stage/unstage, diff preview, conventional commit wizard, branch switcher & graph log)",
+  "binary": "jgit",
+  "commands": ["jgit", "g"],
+  "aliases": ["g"],
+  "external_deps": ["git"],
+  "risk_level": "safe",
+  "default_enabled": true,
+  "build_pkg": "./cmd/jgit",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "jgit (g) — Interactive Git TUI",
+    "tagline": "Fast status, diff, staging, conventional commits & commit graph in your terminal",
+    "usage": "jgit [tui | status | log | commit | branch]",
+    "commands": [
+      {"name": "tui", "usage": "g | jgit", "category": "Interactive", "summary": "Full Bubble Tea Git workspace (status, graph, branches)"},
+      {"name": "status", "usage": "jgit status", "category": "Inspect", "summary": "Compact colored git status"},
+      {"name": "log", "usage": "jgit log", "category": "Inspect", "summary": "Compact decorated graph log"},
+      {"name": "commit", "usage": "jgit commit <type> <message>", "category": "Write", "summary": "Conventional commit shortcut (feat, fix, chore, docs, refactor, test)"},
+      {"name": "branch", "usage": "jgit branch", "category": "Branches", "summary": "List local branches"}
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+    "monitored_keys": [],
+    "interval_seconds": 5,
+    "ignore_list": []
+}

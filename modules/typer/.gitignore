@@ -1,0 +1,6 @@
+typer
+typer.exe
+dist/
+*.log
+history.json
+settings.json

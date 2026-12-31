@@ -1,104 +1,105 @@
-# 💉 TheSecretJuice
+# 💉 TheSecretJuice v4 — Native TUI Monorepo & Plugin OS
 
-**PowerShell steroids for your favorite command-line tools**
+A fast, zero-web, native **Go + Bubble Tea** terminal ecosystem where every tool lives in its own independent module folder, works **100% standalone OR orchestrated via `juice`**, ships a **unified interactive TUI help system**, and feeds a **native terminal dashboard with graphs, health checks, and execution timings**.
 
-Transform boring CLI tools into interactive, colorful, user-friendly experiences. **Pick what you need, skip what you don't.**
+## ✨ What's New in v4
 
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+- **Native Go Across the Ecosystem** — Single static binaries with fast startup and zero Python/Node/web runtime.
+- **Zero Web** — Replaced the old HTTP dashboard and local REST APIs with a 6-tab **Bubble Tea Control Center** (`juice` / `juice dashboard`).
+- **Unified TUI Help** — `<tool> -help` and `juice-help <tool>` render the exact same interactive Bubble Tea help menu (with automatic plain-text/JSON fallback for pipes).
+- **Independent Standalone Modules** — Every folder under `modules/<name>/` has its own `go.mod` and `juice.module.json`, so each evolves, builds, and tests independently.
+- **Full Lifecycle Control** — `juice enable/on`, `disable/off`, `add/install`, `remove/rm`, `update`, `run`, `doctor`, `timings`, `logs`, `plugin create`.
+- **SQLite Telemetry (`~/.juice/juice.db`)** — Real execution timings (avg/p50/p95/max), error rates, boot trends, 14-day activity bar charts, and PDFy scan history.
 
-## 🚀 The Secret Juice v3.0 (Alpha)
+## 📦 Modules
 
-The next major evolution is here. We've moved from a collection of scripts to a **modular CLI Operating System**.
+| Module | Binary / Aliases | Category | What It Does |
+| :--- | :--- | :--- | :--- |
+| `mean` | `mean`, `mean-cli` | Knowledge | Dictionary OS, A–Z Bubble Tea browser, multi-source free fallbacks (`dictionaryapi.dev` → Wiktionary → Datamuse → offline SQLite), Leitner SRM, games |
+| `pdfy` | `pdfy`, `docscan` | Security | Native multi-format malware & threat analyzer (PDF, DOCX/XLSX/PPTX/ODF, OLE2/RTF, ZIP, scripts, SVG/HTML/EML, PE/LNK, polyglot images) + structured TUI/MD/JSON report |
+| `sniprun` | `sniprun`, `snips` | Productivity | Zoxide-style snippet runner, Bubble Tea browser, frecency DB (`~/.sniprun`), offline static safety analyzer |
+| `typer` | `typer` | Productivity | Modern Bubble Tea typing speed test, themes & trouble-key analytics |
+| `acllock` | `acllock`, `acl`, `lock` | Security | Windows NTFS ACL lock/unlock/backup/restore/recover + audit log TUI |
+| `syncmaster` | `syncmaster`, `sync`, `syncui` | System | Robocopy sync manager (One-Way, Mirror, Two-Way, Restore), profiles (`~/.syncmaster`) & dry-run preview |
+| `winbatched` | `winbatched`, `wb`, `sys`, `net`, `tools` | System | Deduplicated Windows `.bat`/`.ps1` launcher with safety previews + instant native `sys`/`net`/`tools` probes |
+| `git` | `jgit`, `g` | Dev | Bubble Tea Git status/stage/diff viewer, graph log, branch switcher & conventional commits |
+| `nav` | `jnav`, `lbig`, `bm`, `zz`, `zi` | Productivity | Size-filtered explorer, bookmarks, project finder + thin parent-shell `zoxide` hook |
+| `fzf` | `jfzf`, `fz` | Productivity | Zero-dep native fuzzy file finder & process list TUI |
+| `cipher` | `jcipher`, `cipher` | Security | Preview-first Windows EFS `cipher.exe` wrapper |
+| `ytdlp` | `jytdlp`, `yt` | Media | `yt-dlp` video/audio/playlist/cookie preset wrapper (disabled by default) |
+| `profile` | `jprofile` | Core | PowerShell profile backup, viewer & boot benchmarker |
 
-- **🧩 Micro-Core**: A new lightweight `juice` manager that handles everything.
-- **🧠 Discovery Engine**: Intelligent suggestions for modern tools (e.g., `cat` ➜ `bat`, `grep` ➜ `ripgrep`).
-- **⚡ Zero-Lag Boot**: Background Runspaces ensure your terminal opens instantly.
-- **🛡️ OS Vault**: Native integration with Windows Credential Manager for biometric security.
-- **🎨 Control Center**: Run `juice dashboard` to manage your ecosystem via a local web GUI.
+## 📥 Download Options (GitHub Releases)
 
----
+Every release publishes **three ways to use TheSecretJuice v4** (all native TUI, zero web, SHA-256 verified in `checksums.txt`):
 
-## ✨ What You Get
+1. **Full Wrapper Bundle** (`TheSecretJuice-v4.0.0-windows-amd64.zip`) — Contains `juice.exe` + all 13 standalone `.exe` tools + `juice.ps1`. Unzip anywhere and run `juice.exe`.
+2. **Juice Control Center Only** (`juice-windows-amd64.exe`) — Single standalone wrapper executable. Even without cloning this repo, `juice add <name>` downloads the verified standalone `.exe` from GitHub Releases (checked against `checksums.txt`).
+3. **Individual Standalone Tools** (`<tool>-windows-amd64.exe`) — Download only the exact tool you want (`mean`, `pdfy`, `sniprun`, `typer`, `acllock`, `syncmaster`, `winbatched`, `jgit`, `jnav`, `jfzf`, `jcipher`, `jytdlp`, `jprofile`).
 
-- 🎨 **Interactive menus** - No more memorizing cryptic flags.
-- 🍪 **Smart features** - Cookie support, download archives, error detection.
-- 🎯 **Selective Install** - Choose exactly which tool packs you want.
-- 💾 **Settings memory** - Save your preferences, skip repetitive prompts.
-- 🌈 **Beautiful UI** - Colorful, emoji-rich interfaces for every tool.
+Tagging `v*` triggers [.github/workflows/release.yml](.github/workflows/release.yml) to build and publish Windows/Linux/macOS binaries automatically.
 
-## 🚀 One-Command Install
-
-**The interactive wizard will guide you through choosing your steroids:**
+## 🚀 Build & Install From Source
 
 ```powershell
-iwr https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex
+# Build all standalone binaries into .\bin\
+.\scripts\build-all.ps1
+
+# Verify every module standalone + via juice
+.\scripts\verify-parity.ps1
+
+# Deploy binaries to ~/.juice/bin and generate cached shell hook
+.\scripts\install.ps1
 ```
 
-1.  **Select Tools:** Choose from Media, Navigation, Dev, System, and more.
-2.  **Dependency Check:** If a tool requires something (like `fzf` or `yt-dlp`), the installer provides a **Manual** with download links.
-3.  **Restart & Enjoy:** Reload your profile (`. $PROFILE`) and you're ready!
+Add the thin cached hook to your `$PROFILE`:
 
-## 📦 Available Steroid Packs
-
-| Pack | Main Command | What it does |
-|------|--------------|--------------|
-| **[Media](docs/yt-dlp-enhance.md)** | `yt-dlp` | Download videos/audio with menus, cookies, archives. |
-| **[Navigation](docs/nav-enhance.md)** | `zi` | Smart navigation with zoxide + eza, bookmarks. |
-| **[Search](docs/fzf-enhance.md)** | `fz` | Fuzzy finder for files, processes, and history. |
-| **[Dev](docs/git-enhance.md)** | `g` | Interactive Git with Conventional Commit wizard. |
-| **[Security](docs/modules/acllock-enhance.md)** | `lock` | Interactive ACL manager to lock/unlock files. |
-| **[System](docs/modules.html)** | `optimize` | Maintenance, cleanup, and deep system specs. |
-| **[Network](docs/modules.html)** | `net-works` | Diagnostics, public IP info, and connectivity tests. |
-
-## ❓ How to use it?
-
-Once installed, just type:
 ```powershell
-juice-help          # Show the Master Help menu
-juice-help git      # Show specific help for Git steroids
-yt-help             # Every tool has its own dedicated help
+. "C:\Users\umang\Documents\GitHub\TheSecretJuice\shell\juice.ps1"
 ```
 
-## 🛠️ Contribution
+## ⌨️ Core Commands
 
-Got a CLI tool that needs steroids? [Check out CONTRIBUTING.md](CONTRIBUTING.md) for our module template and UI guidelines!
+```powershell
+juice                          # Launch native Bubble Tea Control Center Dashboard
+juice list                     # Show all modules, states, runs & avg latency
+juice enable mean pdfy         # Turn module(s) ON
+juice disable ytdlp            # Turn module(s) OFF (keeps source & data)
+juice add <name | all | path>  # Build & install module or external plugin folder
+juice remove <name> [--purge]  # Uninstall binary & shim safely
+juice update [name | all]      # Rebuild & health-check modules
+juice run <name> [args...]     # Run module with SQLite timing telemetry
+juice scan <file-or-dir>       # Shortcut to pdfy scan
+juice doctor                   # Full health, pending build & dependency audit
+juice timings [--days 30]      # Latency stats, p95 & ASCII bar chart
+juice-help                     # Master interactive TUI help
+juice-help <name>              # Tool-specific interactive TUI help (same as <name> -help)
+juice plugin create <name>     # Scaffold a brand-new standalone + Juice module
+```
 
-## 🗺️ Internal Documentation Map
+## 🧪 Standalone Usage
 
-Explore our detailed guides and project reports:
+Every module can be built and run without `juice`:
 
-### 💉 Steroid Modules
-- **[yt-dlp-enhance](docs/modules/yt-dlp-enhance.md)** - Interactive media downloader.
-- **[nav-enhance](docs/modules/nav-enhance.md)** - Supercharged navigation (zoxide + eza).
-- **[git-enhance](docs/modules/git-enhance.md)** - Human-friendly Git wizard.
-- **[fzf-enhance](docs/modules/fzf-enhance.md)** - Fuzzy finder for everything.
-- **[cipher-enhance](docs/modules/cipher-enhance.md)** - Easy Windows EFS encryption.
-- **[acllock-enhance](docs/modules/acllock-enhance.md)** - Interactive ACL permission manager.
-- **[robocopy-enhance](docs/modules/robocopy-enhance.md)** - Smart file copying & mirroring.
+```powershell
+cd modules\pdfy
+go test ./...
+go build -o bin\pdfy.exe .\cmd\pdfy
+.\bin\pdfy.exe scan invoice.pdf --deep
+.\bin\pdfy.exe -help
+```
 
-### 🎨 Visual Enhancements (Optional)
-- **[highContext Theme](docs/modules/theme-highcontext.md)** - The ultimate Oh-My-Posh theme for a "CLI 2030" look.
-- **Windows Terminal Settings** - Premium JSON configuration for deep UI customization (Requires Password).
+## 🎨 Oh My Posh Themes (`highContext`)
 
-### 📦 Steroid Packs
-- **[Security Pack](docs/packs/Security-Pack.md)** - Encryption and permission locking tools.
-- **[Core Pack](docs/packs/Core-Pack.md)** - Essential helpers and profile management.
-- **[Master Profile](docs/modules/master-profile.md)** - High-performance PowerShell profile template.
-- **[Apps Pack](docs/packs/Apps-Pack.md)** - Software management and updates.
-- **[Dev Pack](docs/packs/Dev-Pack.md)** - Tools for developers and shell analysis.
-- **[Network Pack](docs/packs/Network-Pack.md)** - Connectivity diagnostics and tools.
-- **[System Pack](docs/packs/System-Pack.md)** - Maintenance and optimization tools.
+Two community-ready, one-line installable powerline prompts (hosted here since Oh My Posh no longer accepts new theme PRs in the main repo — browse interactively on [themes.html](docs/themes.html) or see [Presets/README.md](Presets/README.md)).
 
-### 📊 Reports & Meta
-- **[Project Status](Reports/PROJECT_STATUS.md)** - Current development progress and roadmap.
-- **[Documentation Index](Reports/INDEX.md)** - Master index of all project documentation.
-- **[Website README](Reports/Website/README.md)** - Details about the documentation site.
-- **[Security Policy](Reports/Website/SECURITY.md)** - Security guidelines and reporting.
+| Variant | Screenshot | One-Line Install (PowerShell) |
+| :--- | :--- | :--- |
+| **highContext Dark** *(default)* | ![highContext Dark](docs/assets/images/theme-highcontext-dark.png) | `oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json" \| Invoke-Expression` |
+| **highContext Neon** | ![highContext Neon](docs/assets/images/theme-highcontext-neon.png) | `oh-my-posh init pwsh --config "https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json" \| Invoke-Expression` |
 
----
+> Requires a [Nerd Font](https://www.nerdfonts.com/) (e.g. *JetBrainsMono Nerd Font* or *MesloLGM Nerd Font*). Bash/Zsh snippets are in [Presets/README.md](Presets/README.md).
 
-**Making CLI tools feel like 2030** 💉✨
+## License
 
-*Built with ❤️ by [mini-page](https://github.com/mini-page)*
+MIT License.

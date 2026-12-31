@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="sniprun (snips) - Zoxide-style command snippet runner & frecency alias database in Go">
+  <title>sniprun (snips) — Zoxide for Shell Commands</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <style>
+    :root {
+      --primary: #f59e0b;
+      --primary-dark: #d97706;
+      --secondary: #fb923c;
+      --accent: #ef4444;
+      --bg-dark: #0a0e17;
+      --bg-card: #141824;
+      --text: #e4e4e7;
+      --text-dim: #a1a1aa;
+      --border: #27272a;
+      --gradient-primary: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg-dark); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    code, pre { font-family: 'Fira Code', 'Cascadia Code', Consolas, monospace; font-size: 0.9em; }
+    a { color: var(--secondary); text-decoration: none; transition: all 0.25s ease; }
+    a:hover { color: #fde68a; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .glass { background: rgba(20, 24, 36, 0.72); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 16px; }
+    .gradient-text { background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .navbar { background: rgba(5, 8, 16, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1rem 0; position: sticky; top: 0; z-index: 100; }
+    .navbar-inner { max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; font-size: 1.4rem; font-weight: 800; color: var(--text); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--text-dim); font-weight: 600; font-size: 0.95rem; }
+    .nav-links a:hover { color: var(--primary); }
+    .hero { padding: 6.5rem 2rem 4.5rem; text-align: center; background: radial-gradient(circle at center, rgba(245, 158, 11, 0.16) 0%, transparent 65%); }
+    .hero-badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .hero-title { font-size: clamp(2.6rem, 6vw, 4.4rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.25rem; }
+    .hero-subtitle { font-size: 1.15rem; color: var(--text-dim); max-width: 700px; margin: 0 auto 2.25rem; }
+    .install-bar { display: flex; align-items: center; max-width: 640px; margin: 0 auto 2rem; padding: 0.5rem 0.75rem; gap: 0.75rem; }
+    .install-bar code { flex: 1; text-align: left; color: #f8fafc; overflow-x: auto; white-space: nowrap; }
+    .btn { padding: 0.75rem 1.5rem; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.25s ease; border: none; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+    .btn-primary { background: var(--gradient-primary); color: #fff; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(245, 158, 11, 0.28); }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #000; }
+    .hero-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .section { padding: 4rem 0; }
+    .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; text-align: center; }
+    .section-sub { color: var(--text-dim); text-align: center; margin-bottom: 2.5rem; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .feature-item { padding: 2rem; transition: transform 0.25s ease, border-color 0.25s ease; }
+    .feature-item:hover { transform: translateY(-4px); border-color: rgba(245, 158, 11, 0.5); }
+    .feature-icon { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
+    .feature-item h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .feature-item p { color: var(--text-dim); font-size: 0.92rem; }
+    .terminal { background: #050810; border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; font-family: 'Fira Code', Consolas, monospace; font-size: 0.9rem; color: #fcd34d; overflow-x: auto; }
+    .juice-promo { padding: 2.25rem; border: 1px solid rgba(233, 30, 99, 0.4); background: linear-gradient(135deg, rgba(233, 30, 99, 0.12), rgba(20, 24, 36, 0.9)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+    footer { border-top: 1px solid var(--border); padding: 2.5rem 2rem; text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 3rem; }
+    .siblings { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand"><span>⚡</span><span class="gradient-text">sniprun</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#cli">Zoxide Flow</a></li>
+        <li><a href="#secretjuice">TheSecretJuice</a></li>
+        <li><a href="https://github.com/mini-page/sniprun" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section id="top" class="hero">
+    <div class="container">
+      <span class="hero-badge">v2.0 • Go CLI + Frecency Snip DB</span>
+      <h1 class="hero-title"><span class="gradient-text">Zoxide for</span><br>Shell Commands</h1>
+      <p class="hero-subtitle">Turn any long, flag-heavy shell command into a short memorable snip. Save once, rank by frecency, fuzzy-search, export, and import across machines.</p>
+      <div class="install-bar glass">
+        <code id="install-cmd">go install github.com/mini-page/sniprun@latest</code>
+        <button class="btn btn-primary" style="padding:0.45rem 0.9rem;" onclick="copyCmd('install-cmd', this)"><i class="fas fa-copy"></i> Copy</button>
+      </div>
+      <div class="hero-buttons">
+        <a href="#cli" class="btn btn-primary"><i class="fas fa-bolt"></i> See Zoxide Flow</a>
+        <a href="#secretjuice" class="btn btn-outline"><i class="fas fa-syringe"></i> Use with TheSecretJuice</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section container">
+    <h2 class="section-title">Fast, Portable <span class="gradient-text">Command Memory</span></h2>
+    <p class="section-sub">Both <code>sniprun</code> and <code>snips</code> work identically out of the box.</p>
+    <div class="feature-grid">
+      <div class="feature-item glass"><div class="feature-icon"><i class="fas fa-wand-magic-sparkles"></i></div><h3>1-Line Quick Save</h3><p>Append your alias at the end: <code>snips winget upgrade --all --force "Winget-All"</code>.</p></div>
+      <div class="feature-item glass"><div class="feature-icon"><i class="fas fa-fire"></i></div><h3>Frecency Ranking</h3><p>Tracks usage count and recency so your most-used snips always surface first.</p></div>
+      <div class="feature-item glass"><div class="feature-icon"><i class="fas fa-magnifying-glass"></i></div><h3>Fuzzy TUI Search</h3><p>Run <code>snips</code> or <code>snips search</code> with <code>fzf</code> (or built-in picker) to find &amp; execute snips.</p></div>
+      <div class="feature-item glass"><div class="feature-icon"><i class="fas fa-file-export"></i></div><h3>Export &amp; Import</h3><p>Portable JSON backup &amp; sync via <code>snips export</code> and <code>snips import</code>.</p></div>
+    </div>
+  </section>
+
+  <section id="cli" class="section container">
+    <h2 class="section-title">Zoxide-Style <span class="gradient-text">Workflow</span></h2>
+    <p class="section-sub">Zero friction from saving to running.</p>
+    <pre class="terminal">snips winget upgrade --all --force --include-unknown "Winget-All"
+snips Winget-All                 # Runs full command &amp; bumps frecency
+snips                            # Interactive fuzzy search &amp; run
+snips export my-snips.json       # Portable backup
+snips import my-snips.json       # Restore on another PC</pre>
+  </section>
+
+  <section id="secretjuice" class="section container">
+    <div class="juice-promo glass">
+      <div style="max-width:720px;">
+        <span style="color:#f472b6; font-weight:700; font-size:0.8rem; text-transform:uppercase;">💉 TheSecretJuice Ecosystem</span>
+        <h2 style="font-size:1.75rem; margin:0.35rem 0;">Muscle up with <span style="background:linear-gradient(135deg,#e91e63,#9c27b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">TheSecretJuice</span></h2>
+        <p style="color:var(--text-dim); margin-bottom:0.75rem;">Use <code>sniprun</code> / <code>snips</code> standalone, or load it lazily from TheSecretJuice on demand.</p>
+        <code style="color:#f9a8d4;">run steroid sniprun &nbsp;|&nbsp; snips Winget-All</code>
+      </div>
+      <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" class="btn" style="background:linear-gradient(135deg,#e91e63,#9c27b0); color:#fff;">Explore TheSecretJuice <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="siblings">
+      <a href="https://github.com/mini-page/TheSecretJuice">TheSecretJuice</a>
+      <a href="https://github.com/mini-page/asllock">ASLLock</a>
+      <a href="https://github.com/mini-page/WinBatched">WinBatched</a>
+      <a href="https://github.com/mini-page/typer">typer</a>
+      <a href="https://github.com/mini-page/mean-cli">mean-cli</a>
+      <a href="https://github.com/mini-page/SyncMaster">SyncMaster</a>
+    </div>
+    <p>sniprun • Built by <a href="https://github.com/mini-page">mini-page</a> • MIT License</p>
+  </footer>
+
+  <script>
+    function copyCmd(id, btn) {
+      navigator.clipboard.writeText(document.getElementById(id).innerText);
+      const old = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+      setTimeout(() => btn.innerHTML = old, 1800);
+    }
+  </script>
+</body>
+</html>

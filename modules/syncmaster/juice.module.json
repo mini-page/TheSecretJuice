@@ -1,0 +1,32 @@
+{
+  "name": "syncmaster",
+  "version": "2.0.0",
+  "category": "System",
+  "description": "Native Go Robocopy file sync TUI with saved profiles, dry-run diff preview, removable drive detection & log viewer",
+  "binary": "syncmaster",
+  "commands": ["syncmaster", "sync", "syncui"],
+  "aliases": ["sync", "syncui"],
+  "risk_level": "warning",
+  "default_enabled": true,
+  "build_pkg": "./cmd/syncmaster",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "SyncMaster v2 — Robocopy Sync TUI",
+    "tagline": "Fast multi-threaded backup, mirror & two-way sync preserving ~/.syncmaster/profiles.json",
+    "usage": "syncmaster [tui | oneway | mirror | twoway | restore | profiles | drives] [flags]",
+    "commands": [
+      {"name": "tui", "usage": "syncmaster", "category": "Interactive", "summary": "Browse saved profiles, drives, logs & launch sync jobs"},
+      {"name": "oneway", "usage": "syncmaster oneway <src> <dst> [--dry-run] [--threads 8]", "category": "Sync", "summary": "One-way copy preserving destination extras"},
+      {"name": "mirror", "usage": "syncmaster mirror <src> <dst> [--dry-run] [--force]", "category": "Sync", "summary": "Exact mirror (DELETES files in dst missing from src)", "risk": "warning"},
+      {"name": "twoway", "usage": "syncmaster twoway <dirA> <dirB> [--dry-run]", "category": "Sync", "summary": "Two-pass newest-wins bidirectional sync"},
+      {"name": "restore", "usage": "syncmaster restore <backup> <dst> [--dry-run]", "category": "Sync", "summary": "Restore files from backup back to destination"},
+      {"name": "profiles", "usage": "syncmaster profiles | profile save <name> <src> <dst> <type> | profile run <name>", "category": "Profiles", "summary": "Manage reusable sync profiles"},
+      {"name": "drives", "usage": "syncmaster drives", "category": "Inspect", "summary": "List available drives & free space"}
+    ],
+    "global_flags": [
+      {"name": "-help, --help", "description": "Open interactive TUI help"},
+      {"name": "--dry-run", "description": "Preview Robocopy changes (/L) without copying"},
+      {"name": "--force", "description": "Skip confirmation on destructive mirror"}
+    ]
+  }
+}

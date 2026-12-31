@@ -16,3 +16,10 @@ docs/FIXES_APPLIED.md
 docs/COMPLETE_SUMMARY.md
 docs/FINAL_REPORT.md
 docs/CIPHER_ENHANCE_COMPLETE.md
+bin/
+dist/
+*.exe
+*.exe~
+.juice/
+.gomodcache/
+*.pdfy-report.*

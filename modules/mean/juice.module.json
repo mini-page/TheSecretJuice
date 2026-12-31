@@ -1,0 +1,50 @@
+{
+  "name": "mean",
+  "version": "2.0.0",
+  "category": "Knowledge",
+  "description": "Terminal Dictionary OS & Bubble Tea browser with multi-source free dictionary fallbacks (dictionaryapi.dev, Wiktionary, Datamuse, offline SQLite), Leitner SRM & word games",
+  "binary": "mean",
+  "commands": ["mean", "mean-cli"],
+  "aliases": ["mean-cli"],
+  "risk_level": "safe",
+  "default_enabled": true,
+  "build_pkg": "./cmd/mean",
+  "health_args": ["--juice-health"],
+  "help": {
+    "title": "mean v2 — Terminal Dictionary OS & Browser",
+    "tagline": "Offline-first dictionary with multi-source free fallbacks, A-Z TUI browser, Leitner SRM & games",
+    "usage": "mean [word | command] [flags]",
+    "commands": [
+      {"name": "tui", "usage": "mean", "category": "Browse", "summary": "Open full interactive Bubble Tea Dictionary OS dashboard"},
+      {"name": "browse", "usage": "mean browse [prefix]", "category": "Browse", "summary": "Open dedicated A-Z Dictionary Browser TUI (cached, offline, starred & history)"},
+      {"name": "lookup", "usage": "mean <word> [--json]", "category": "Lookup", "summary": "Look up a word across local cache -> dictionaryapi.dev -> Wiktionary -> Datamuse -> offline seed", "examples": ["mean serendipity", "mean ephemeral --json"]},
+      {"name": "compare", "usage": "mean compare <w1> <w2>", "category": "Lookup", "summary": "Side-by-side comparison of two words"},
+      {"name": "related/similar/opposite", "usage": "mean related|similar|opposite <word>", "category": "Lookup", "summary": "Semantic connections, synonyms & antonyms"},
+      {"name": "ladder", "usage": "mean ladder <word>", "category": "Lookup", "summary": "Synonym intensity staircase"},
+      {"name": "origin/usage/examples", "usage": "mean origin|usage|examples <word>", "category": "Knowledge", "summary": "Etymology, register guide & example sentences"},
+      {"name": "phrase/idiom", "usage": "mean phrase|idiom <word>", "category": "Knowledge", "summary": "Common compound phrases and idioms"},
+      {"name": "translate", "usage": "mean translate <text> <lang>", "category": "Knowledge", "summary": "Translate word or phrase (alias: tr)"},
+      {"name": "dict", "usage": "mean dict stats | download | import <file.json>", "category": "Offline", "summary": "Manage local offline free dictionary pack in SQLite", "examples": ["mean dict stats", "mean dict download"]},
+      {"name": "learn/review/streak", "usage": "mean learn | review | streak | stats", "category": "Learning", "summary": "Leitner 5-box spaced repetition pipeline & streaks"},
+      {"name": "game", "usage": "mean game [hangman|match|quiz|flashcards]", "category": "Games", "summary": "Interactive vocabulary games"}
+    ],
+    "global_flags": [
+      {"name": "-help, --help", "description": "Open interactive TUI help"},
+      {"name": "--plain", "description": "Plain text output"},
+      {"name": "--json", "description": "Structured JSON output"},
+      {"name": "--version", "description": "Print version"}
+    ],
+    "shortcuts": [
+      {"key": "/", "action": "Filter / focus search box"},
+      {"key": "Tab / ←→", "action": "Switch tabs or focus pane"},
+      {"key": "s", "action": "Star / Unstar active word"},
+      {"key": "c", "action": "Copy definition"},
+      {"key": "p", "action": "Play pronunciation audio"},
+      {"key": "Esc / q", "action": "Back / Quit"}
+    ],
+    "notes": [
+      "Zero web server mode — pure native CLI/TUI.",
+      "Fallback chain: SQLite cache/offline -> dictionaryapi.dev -> Wiktionary REST -> Datamuse -> built-in seed."
+    ]
+  }
+}
