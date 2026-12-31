@@ -1,12 +1,6 @@
-# 💉 TheSecretJuice
+# TheSecretJuice — Portable PowerShell Steroid Plugin Suite
 
-**PowerShell steroids for your favorite command-line tools**
-
-Transform boring CLI tools into interactive, colorful, user-friendly experiences. **Pick what you need, skip what you don't.**
-
-![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue)
-![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-green)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+A fast, zero-bloat, portable plugin system for **PowerShell 7+** featuring structured TUI menus, progress-bar loading, lazy-loaded utilities, and enhanced CLI workflows around `zoxide`, `eza`, `fzf`, `bat`, `ripgrep`, and `git`.
 
 ## 🚀 The Secret Juice v3.0 (Alpha)
 
@@ -20,85 +14,120 @@ The next major evolution is here. We've moved from a collection of scripts to a 
 
 ---
 
-## ✨ What You Get
+## 1. Prerequisites
 
-- 🎨 **Interactive menus** - No more memorizing cryptic flags.
-- 🍪 **Smart features** - Cookie support, download archives, error detection.
-- 🎯 **Selective Install** - Choose exactly which tool packs you want.
-- 💾 **Settings memory** - Save your preferences, skip repetitive prompts.
-- 🌈 **Beautiful UI** - Colorful, emoji-rich interfaces for every tool.
+| Tool | Required | Purpose |
+|---|---|---|
+| **PowerShell 7+** (`pwsh`) | Yes | Core shell runtime |
+| **Git** (`git`) | Yes | `git-enhance` & project finder (`pj`) |
+| **eza** (`eza`) | Yes | Rich file listings (`lb`, `ll`, `lt`, `lbig`) |
+| **zoxide** (`zoxide`) | Yes | Smart directory jumping (`zz`, `zi`, `zlt`) |
+| **fzf** (`fzf`) | Yes | Fuzzy search & interactive TUI (`juice-help -Interactive`) |
+| **bat** (`bat`) | Recommended | Syntax-highlighted file previews |
+| **ripgrep** (`rg`) | Recommended | Fast content search (`lgrep`) |
+| **Oh My Posh** (`oh-my-posh`) | Recommended | High-context prompt theme |
 
-## 🚀 One-Command Install
-
-**The interactive wizard will guide you through choosing your steroids:**
+### Automatic Prerequisite Installer
+Run the included installer to check and automatically install all missing tools (via `winget` or `scoop`):
 
 ```powershell
-iwr https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex
+# Check what is installed vs missing
+.\Install-Prereqs.ps1 -CheckOnly
+
+# Auto-install all missing prerequisites
+.\Install-Prereqs.ps1 -Yes
 ```
-
-1.  **Select Tools:** Choose from Media, Navigation, Dev, System, and more.
-2.  **Dependency Check:** If a tool requires something (like `fzf` or `yt-dlp`), the installer provides a **Manual** with download links.
-3.  **Restart & Enjoy:** Reload your profile (`. $PROFILE`) and you're ready!
-
-## 📦 Available Steroid Packs
-
-| Pack | Main Command | What it does |
-|------|--------------|--------------|
-| **[Media](docs/yt-dlp-enhance.md)** | `yt-dlp` | Download videos/audio with menus, cookies, archives. |
-| **[Navigation](docs/nav-enhance.md)** | `zi` | Smart navigation with zoxide + eza, bookmarks. |
-| **[Search](docs/fzf-enhance.md)** | `fz` | Fuzzy finder for files, processes, and history. |
-| **[Dev](docs/git-enhance.md)** | `g` | Interactive Git with Conventional Commit wizard. |
-| **[Security](docs/modules/acllock-enhance.md)** | `lock` | Interactive ACL manager to lock/unlock files. |
-| **[System](docs/modules.html)** | `optimize` | Maintenance, cleanup, and deep system specs. |
-| **[Network](docs/modules.html)** | `net-works` | Diagnostics, public IP info, and connectivity tests. |
-
-## ❓ How to use it?
-
-Once installed, just type:
-```powershell
-juice-help          # Show the Master Help menu
-juice-help git      # Show specific help for Git steroids
-yt-help             # Every tool has its own dedicated help
-```
-
-## 🛠️ Contribution
-
-Got a CLI tool that needs steroids? [Check out CONTRIBUTING.md](CONTRIBUTING.md) for our module template and UI guidelines!
-
-## 🗺️ Internal Documentation Map
-
-Explore our detailed guides and project reports:
-
-### 💉 Steroid Modules
-- **[yt-dlp-enhance](docs/modules/yt-dlp-enhance.md)** - Interactive media downloader.
-- **[nav-enhance](docs/modules/nav-enhance.md)** - Supercharged navigation (zoxide + eza).
-- **[git-enhance](docs/modules/git-enhance.md)** - Human-friendly Git wizard.
-- **[fzf-enhance](docs/modules/fzf-enhance.md)** - Fuzzy finder for everything.
-- **[cipher-enhance](docs/modules/cipher-enhance.md)** - Easy Windows EFS encryption.
-- **[acllock-enhance](docs/modules/acllock-enhance.md)** - Interactive ACL permission manager.
-- **[robocopy-enhance](docs/modules/robocopy-enhance.md)** - Smart file copying & mirroring.
-
-### 🎨 Visual Enhancements (Optional)
-- **[highContext Theme](docs/modules/theme-highcontext.md)** - The ultimate Oh-My-Posh theme for a "CLI 2030" look.
-- **Windows Terminal Settings** - Premium JSON configuration for deep UI customization (Requires Password).
-
-### 📦 Steroid Packs
-- **[Security Pack](docs/packs/Security-Pack.md)** - Encryption and permission locking tools.
-- **[Core Pack](docs/packs/Core-Pack.md)** - Essential helpers and profile management.
-- **[Master Profile](docs/modules/master-profile.md)** - High-performance PowerShell profile template.
-- **[Apps Pack](docs/packs/Apps-Pack.md)** - Software management and updates.
-- **[Dev Pack](docs/packs/Dev-Pack.md)** - Tools for developers and shell analysis.
-- **[Network Pack](docs/packs/Network-Pack.md)** - Connectivity diagnostics and tools.
-- **[System Pack](docs/packs/System-Pack.md)** - Maintenance and optimization tools.
-
-### 📊 Reports & Meta
-- **[Project Status](Reports/PROJECT_STATUS.md)** - Current development progress and roadmap.
-- **[Documentation Index](Reports/INDEX.md)** - Master index of all project documentation.
-- **[Website README](Reports/Website/README.md)** - Details about the documentation site.
-- **[Security Policy](Reports/Website/SECURITY.md)** - Security guidelines and reporting.
 
 ---
 
-**Making CLI tools feel like 2030** 💉✨
+## 2. Initialization Setup
 
-*Built with ❤️ by [mini-page](https://github.com/mini-page)*
+### Option A: Automatic on Shell Startup (Recommended, Zero-Bloat)
+Drop `TheSecretJuice\` into `$HOME\Documents\PowerShell\Scripts\` and add one line to your `$PROFILE`:
+
+```powershell
+. "$HOME\Documents\PowerShell\Scripts\TheSecretJuice\Load-Juice.ps1"
+```
+
+By default, `Load-Juice.ps1` eagerly loads `nav`, `git`, and `fzf`, and **lazy-loads** all other plugins and utility packs on first call so shell startup stays fast.
+
+To customize eager plugins:
+```powershell
+. "$HOME\Documents\PowerShell\Scripts\TheSecretJuice\Load-Juice.ps1" -Plugins @('nav', 'git', 'fzf')
+```
+
+### Option B: Manual / Portable Run (No `$PROFILE` Edit Required)
+Run everything manually in any PowerShell session:
+
+```powershell
+# Load ALL steroid plugins & utilities with progress bar
+. "$HOME\Documents\PowerShell\Scripts\TheSecretJuice\Run-Steroid.ps1"
+
+# Or load only specific modules
+. "$HOME\Documents\PowerShell\Scripts\TheSecretJuice\Run-Steroid.ps1" nav sys apps
+```
+
+---
+
+## 3. Running Steroids & Exploring Commands
+
+Once loaded, you can control everything from the terminal:
+
+```powershell
+# Load ALL plugins and utility packs with a progress bar
+run steroid
+
+# Load specific module(s) or categories
+run steroid nav
+run steroid sys apps net
+
+# Show structured TUI help & module status
+juice-help
+
+# Show detailed help for a specific module
+juice-help nav
+juice-help apps
+
+# Launch interactive fzf TUI picker
+juice-help -Interactive
+# (or: juice tui)
+
+# Inspect live vs lazy modules and script categories
+juice plugins
+juice scripts
+```
+
+---
+
+## 4. Size-Filtered Listing (`lbig`)
+
+`lbig` supports both `+`/`-` (no quotes needed in PowerShell) and `>`/`<` (quoted in PowerShell because `>`/`<` are redirection operators), plus optional units (`B`, `KB`, `MB`, `GB`, `TB`):
+
+```powershell
+lbig            # Files >= 10 MB (default)
+lbig 25         # Files >= 25 MB
+lbig +10        # Files > 10 MB
+lbig -10        # Files < 10 MB
+lbig '>10'      # Files > 10 MB
+lbig '<500KB'   # Files < 500 KB
+lbig +1.5GB     # Files > 1.5 GB
+```
+
+---
+
+## 5. Included Modules & Plugins
+
+### Plugins (`Plugins\`)
+- **`nav`** (`nav-enhance.ps1`) — `eza` views (`lb`, `ll`, `la`, `lt`, `ltt`, `lta`, `ld`, `lz`, `lm`, `lc`, `ldo`, `lf`, `lg`, `lp`, `lmedia`, `lcode`, `ldoc`, `lr`, `lbig`), `zoxide` jumps (`zz`, `zi`, `zc`, `ze`, `zn`, `z-`, `za`, `zlt`, `zx`, `pj`, `fn`, `cdg`, `lgrep`), bookmarks (`bm`, `bm-add`, `bm-list`, `bm-rm`).
+- **`git`** (`git-enhance.ps1`) — Interactive git menu (`g`), status/staging (`g-status`), graph (`g-log`), conventional commits (`g-commit`), branch switcher (`g-branch`).
+- **`fzf`** (`fzf-enhance.ps1`) — Fuzzy file search (`fz`), process killer, safe history recall.
+- **`cipher`** (`cipher-enhance.ps1`) — EFS file/folder encryption and secure wipe (`cipher`, `cipher-help`).
+- **`acllock`** (`acllock-enhance.ps1`) — Thin wrapper for [mini-page/asllock](https://github.com/mini-page/asllock.git) (`acllock`, `acllock auth enable`, `acl-help`, `Install-AclLock`).
+- **`winbatched`** (`winbatched-enhance.ps1`) — Optional wrapper for [mini-page/WinBatched](https://github.com/mini-page/WinBatched.git) (`winbatched`, `winbatched apps|dev|net|sys|cleanup|registry`, `winbatched -Install`). Not loaded/cloned unless opted in.
+
+### Core Utilities (`Core\`)
+- **`man`** (`Core\Man-Pwsh.ps1`) — Formatted PowerShell help viewer.
+- **`Profile`** (`Core\Profile-Management.ps1`) — Edit, reload, backup & compare `$PROFILE`.
+- **`Start-JuiceDashboard`** (`Core\Juice-Dashboard.ps1`) — Token-secured local web Control Center.
+
+> Note: Standalone Windows operational scripts (`apps`, `update`, `tools`, `net`, `sys`, `Optimize`, `Clean-Old`, `Restart-Terminal`, and `RegyMonitor`) now live in **WinBatched** and can be opted into anytime via `run steroid winbatched` or `winbatched -Install`.
