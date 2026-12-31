@@ -9,10 +9,10 @@ import (
 	"time"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/umang/mean-cli/internal/audio"
-	"github.com/umang/mean-cli/internal/cache"
-	"github.com/umang/mean-cli/internal/games"
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/audio"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/games"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // Styling palettes for CLI games

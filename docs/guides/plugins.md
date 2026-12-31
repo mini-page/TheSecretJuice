@@ -56,9 +56,9 @@ juice add C:\path\to\my-plugin
 juice remove my-plugin --purge
 ```
 
-## 🗂️ Legacy PowerShell `Plugins/` Folder
+## 🗂️ Legacy PowerShell `legacy/Plugins/` Folder
 
-The top-level [`Plugins/`](https://github.com/mini-page/TheSecretJuice/tree/main/Plugins) directory holds **v3.1 PowerShell wrapper scripts** (`acllock-enhance.ps1`, `cipher-enhance.ps1`, `fzf-enhance.ps1`, `git-enhance.ps1`, `go-muscles-enhance.ps1`, `nav-enhance.ps1`, `pdfy-enhance.ps1`, `syncmaster-enhance.ps1`, `winbatched-enhance.ps1`). In v4, all of these are replaced by native compiled Go modules under `modules/<name>/`.
+The archived [`legacy/Plugins/`](https://github.com/mini-page/TheSecretJuice/tree/main/legacy/Plugins) directory holds **v3.1 PowerShell wrapper scripts** (`acllock-enhance.ps1`, `cipher-enhance.ps1`, `fzf-enhance.ps1`, `git-enhance.ps1`, `go-muscles-enhance.ps1`, `nav-enhance.ps1`, `pdfy-enhance.ps1`, `syncmaster-enhance.ps1`, `winbatched-enhance.ps1`). In v4, all of these are replaced by native compiled Go modules under `modules/<name>/`.
 
 ---
 

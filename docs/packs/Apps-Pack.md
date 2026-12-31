@@ -2,7 +2,7 @@
 
 Software management and multi-source update tracking steroids.
 
-**Folder:** `Steroids/App/`
+**Folder:** `legacy/Steroids/App/`
 
 ## 🛠️ Included Modules
 

@@ -1,4 +1,4 @@
-module github.com/umang/mean-cli
+module github.com/mini-page/TheSecretJuice/modules/mean
 
 go 1.26.4
 

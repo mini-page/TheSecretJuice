@@ -388,14 +388,20 @@ func cmdDoctor(repoRoot string, cfg *state.Config, tel *telemetry.Store, args []
 		Health  string   `json:"health,omitempty"`
 	}
 	var items []docItem
+	brokenCount := 0
 	for _, rt := range rts {
 		hr := checkModuleHealth(rt.Manifest, rt.BinPath)
 		if tel != nil && rt.BinPath != "" {
 			_ = tel.RecordHealth(hr)
 		}
+		status := rt.Status
+		if rt.Enabled && hr.Status == "broken" {
+			status = "BROKEN"
+			brokenCount++
+		}
 		items = append(items, docItem{
 			Name:    rt.Manifest.Name,
-			Status:  rt.Status,
+			Status:  status,
 			Binary:  rt.BinPath,
 			Missing: rt.Missing,
 			Health:  hr.Message,
@@ -404,6 +410,9 @@ func cmdDoctor(repoRoot string, cfg *state.Config, tel *telemetry.Store, args []
 	if slices.Contains(args, "--json") {
 		data, _ := json.MarshalIndent(items, "", "  ")
 		fmt.Println(string(data))
+		if brokenCount > 0 {
+			return 1
+		}
 		return 0
 	}
 
@@ -427,6 +436,9 @@ func cmdDoctor(repoRoot string, cfg *state.Config, tel *telemetry.Store, args []
 		}
 	}
 	fmt.Println()
+	if brokenCount > 0 {
+		return 1
+	}
 	return 0
 }
 

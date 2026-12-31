@@ -6,15 +6,15 @@ We welcome contributions to `sniprun`! To make the process as smooth as possible
 
 ### 1. Fork the Repository
 
-First, fork the `sniprun` repository to your GitHub account.
+First, fork the `TheSecretJuice` monorepo to your GitHub account.
 
 ### 2. Clone Your Fork
 
 Clone your forked repository to your local machine:
 
 ```bash
-git clone https://github.com/mini-page/sniprun.git
-cd sniprun
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice/modules/sniprun
 ```
 
 ### 3. Create a New Branch

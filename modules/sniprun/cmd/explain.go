@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mini-page/sniprun/internal/snip"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/snip"
 
 	"github.com/spf13/cobra"
 )

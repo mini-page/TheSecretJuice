@@ -17,37 +17,37 @@ A standalone, grouped collection of Windows `.bat` automation scripts + a unifie
 | **Utils** | `utils\` | `elevate-to-admin.bat`, `userFilesBackup.bat` |
 | **Registry** | `registry\` | `run-regymonitor.bat`, `regy-config.bat` (`monitor.py`, `query.py`) |
 
-## Quick Start (Standalone)
+## Quick Start (Standalone or Monorepo)
+
+These scripts are bundled inside [**TheSecretJuice v4**](../../README.md) under `modules/winbatched/scripts/` and launched by the native Go `winbatched` binary (`../README.md`).
 
 ```powershell
-git clone https://github.com/mini-page/WinBatched.git
-cd WinBatched
-
-# Optional global install (Run as Administrator)
-.\install.ps1
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice
+.\scripts\build-all.ps1 -Modules winbatched
 ```
 
 ### CLI & TUI Usage
 
 ```powershell
-winbatched                 # Launch interactive TUI / fzf picker
-winbatched list            # List all scripts by category
-winbatched cleanup         # Browse & run cleanup scripts
-winbatched registry        # Launch RegyMonitor / registry scripts
-winbatched clear-temp      # Run a specific script directly
+winbatched                 # Launch interactive Bubble Tea TUI
+winbatched list            # List all runnable scripts by category
+winbatched sys             # Instant native OS/CPU/RAM/disk snapshot
+winbatched net             # Instant native network interfaces
+winbatched tools           # Scan installed CLI/dev tools
+winbatched clear-temp      # Run a specific script directly (with safety check)
 ```
 
 ## TheSecretJuice Integration
 
-`WinBatched` works completely standalone, and can also be opted into inside [TheSecretJuice](https://github.com/mini-page/TheSecretJuice.git):
-
 ```powershell
-run steroid winbatched
+juice add winbatched
 winbatched net
 ```
 
 ## Testing
 
 ```powershell
-.\test.ps1
+# Verify via TheSecretJuice parity suite
+..\..\scripts\verify-parity.ps1
 ```

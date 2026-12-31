@@ -19,7 +19,7 @@ import (
 )
 
 var (
-	urlRe    = regexp.MustCompile(`https?://[^\s<>"')\]\\]{4,180}`)
+	urlRe    = regexp.MustCompile("https?://[^\\s<>\"')\\]\\\\`]{4,180}")
 	ipRe     = regexp.MustCompile(`\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b`)
 	emailRe  = regexp.MustCompile(`[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,12}`)
 	lolbinRe = regexp.MustCompile(`(?i)\b(certutil|mshta|rundll32|regsvr32|bitsadmin|powershell|pwsh|wscript|cscript|cmd\.exe|wmic)\b`)
@@ -194,11 +194,13 @@ func ScanBytes(data []byte, filePath string, opts Options, started time.Time) Sc
 	for _, f := range rep.Findings {
 		score += severityPoints(f.Severity)
 	}
-	if len(rep.IOCs.URLs) > 0 {
-		score += min(10, len(rep.IOCs.URLs)*3)
-	}
-	if len(rep.IOCs.IPs) > 0 {
-		score += min(10, len(rep.IOCs.IPs)*4)
+	if len(rep.Findings) > 0 || category != "text" {
+		if len(rep.IOCs.URLs) > 0 {
+			score += min(10, len(rep.IOCs.URLs)*3)
+		}
+		if len(rep.IOCs.IPs) > 0 {
+			score += min(10, len(rep.IOCs.IPs)*4)
+		}
 	}
 	if score > 100 {
 		score = 100
@@ -280,7 +282,8 @@ func extractIOCs(data []byte) IOCSet {
 
 	urlSeen, domSeen, ipSeen, emSeen, lolSeen, pathSeen := map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for _, m := range urlRe.FindAll(slice, 60) {
-		u := strings.TrimRight(string(m), ".,;:)")
+		u := strings.ReplaceAll(string(m), "&amp;", "&")
+		u = strings.TrimRight(u, ".,;:)`'")
 		if !urlSeen[u] {
 			urlSeen[u] = true
 			iocs.URLs = append(iocs.URLs, u)

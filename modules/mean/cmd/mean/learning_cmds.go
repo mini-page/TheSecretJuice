@@ -8,8 +8,8 @@ import (
 	"time"
 
 	"github.com/spf13/cobra"
-	"github.com/umang/mean-cli/internal/api"
-	"github.com/umang/mean-cli/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/api"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
 )
 
 // ─── Learn ───────────────────────────────────────────────────────────────────

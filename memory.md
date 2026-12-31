@@ -24,7 +24,7 @@ This file records the stable architecture, decisions, constraints, and history o
 | **Presets & Themes** | `Presets/`, `Terminal/` | `highContext-dark.omp.json`, `highContext-neon.omp.json`, `highContext.omp.json`, Windows Terminal `settings.json`, legacy Master Profile template |
 | **Official Docs Site** | `docs/`, `DOCBOOK.md` | GitHub Pages HTML site (`index`, `modules`, `module`, `docbook`, `themes`, `presets`, `structure`, `installation`, `contribute`, `changelog`, `404`) + offline `assets/data/catalog-bundle.js` so `file://` works directly |
 | **Governance & Memory** | Root & `Reports/` | `README.md`, `DOCBOOK.md`, `LICENSE`, `THIRD_PARTY_LICENSES.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `memory.md`, `Reports/` |
-| **Legacy Reference** | `Core/`, `Plugins/`, `Steroids/`, `Load-Juice.ps1`, `install.ps1`, `Run-Steroid.ps1` | v2/v3 PowerShell scripts retained for reference only; do not add new features here |
+| **Legacy Reference** | `legacy/` (`Core/`, `Plugins/`, `Steroids/`, `Load-Juice.ps1`, `install.ps1`, `Run-Steroid.ps1`, `Install-Prereqs.ps1`, `test.ps1`) | Archived v2/v3 PowerShell scripts retained for reference only; do not add new features here |
 
 ---
 
@@ -76,6 +76,7 @@ This file records the stable architecture, decisions, constraints, and history o
 ## 📌 Known Notes & Backlog
 
 - **Local Go modcache note:** If building locally fails on corrupted module cache entries (`golang.org/x/sys`, `golang.org/x/text`, `github.com/google/uuid`), run `go clean -modcache` once before `.\scripts\build-all.ps1`.
-- **Legacy cleanup candidates (only when ready):** `Core/Juice-Bar.ps1`, `Core/Juice-Helpers.ps1`, `Plugins/*.ps1`, and per-module `README.md`/`index.html`/`install.*` inside `modules/{mean,sniprun,typer}/` still reference pre-monorepo repo URLs.
-- **Old GitHub repos archival checklist:** Tracked in [`Reports/V4_MIGRATION_REPORT.md`](Reports/V4_MIGRATION_REPORT.md) — archive (for 2–4 weeks) before deleting, and only after merging `feat/v4-monorepo` to `main` and verifying the `v4.0.0` release.
+- **Legacy PowerShell scripts:** Archived under `legacy/` with `legacy/README.md`.
+- **Module READMEs & paths:** All 13 modules now have `README.md` and unified `github.com/mini-page/TheSecretJuice/modules/<name>` Go module paths.
+- **Old GitHub repos archival checklist:** Tracked in [`Reports/V4_MIGRATION_REPORT.md`](Reports/V4_MIGRATION_REPORT.md) — archive (for 2–4 weeks) before deleting, and only after merging to `main` and verifying the `v4.0.0` release.
 - **Workspace hygiene:** `conductor/website-docs-viewer.md` holds the earlier viewer design note; `dist/` holds generated release binaries (ignored/reproducible via `scripts/release.ps1`).

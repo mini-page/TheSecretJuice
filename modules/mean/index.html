@@ -579,7 +579,7 @@
       <nav class="nav-links">
         <a href="#features" class="nav-link">Features</a>
         <a href="#examples" class="nav-link">CLI Commands</a>
-        <a href="https://github.com/mini-page/mean-cli" class="nav-btn">GitHub</a>
+        <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/mean" class="nav-btn">GitHub</a>
       </nav>
     </div>
   </header>
@@ -589,10 +589,10 @@
     <div class="container">
       <div class="hero-badge">🔮  Terminal Vocabulary OS</div>
       <h1 class="hero-title">A Language Learning System<br><span>Built for Developers</span></h1>
-      <p class="hero-subtitle">mean transforms your terminal into a spaced-repetition vocabulary trainer. Learn word networks, track streaks, study with offline-first local SQL caches, play TUI games, and run local translation APIs.</p>
+      <p class="hero-subtitle">mean transforms your terminal into a spaced-repetition vocabulary trainer. Learn word networks, track streaks, study with offline-first local SQL caches, play TUI games, and browse an A–Z dictionary — zero web server required.</p>
       
       <div class="install-block" id="installBlock" onclick="copyInstallCmd()">
-        <span class="install-text"><span>$</span> git clone https://github.com/mini-page/mean-cli</span>
+        <span class="install-text"><span>$</span> juice add mean</span>
         <span class="copy-icon">📋</span>
       </div>
     </div>
@@ -760,11 +760,11 @@
           <p class="feature-desc">Learn while playing. Features Hangman, Definition Matchers, Spelling Quizzes, and Flashcards playable in both standard CLI and full-screen TUI.</p>
         </div>
 
-        <!-- Developer Friendly API -->
+        <!-- Offline A-Z Browser -->
         <div class="feature-card">
-          <span class="feature-icon">📡</span>
-          <h3 class="feature-title">Local JSON Server</h3>
-          <p class="feature-desc">Spin up a local REST API endpoint on <code>localhost:8080</code> with <code>mean serve</code>. Programmatic queries get immediate definition formats.</p>
+          <span class="feature-icon">📚</span>
+          <h3 class="feature-title">Offline A–Z Browser</h3>
+          <p class="feature-desc">Browse and search entries offline with <code>mean browse</code> and multi-source free fallbacks (SQLite, dictionaryapi.dev, Wiktionary, Datamuse).</p>
         </div>
 
         <!-- CLI Pipes -->
@@ -893,7 +893,7 @@
 
     // Clipboard install command
     function copyInstallCmd() {
-      const text = "git clone https://github.com/mini-page/mean-cli";
+      const text = "juice add mean";
       navigator.clipboard.writeText(text).then(() => {
         const badge = document.querySelector('.copy-icon');
         badge.innerText = "✓ Copied!";

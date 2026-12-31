@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mini-page/sniprun/internal/security"
-	"github.com/mini-page/sniprun/internal/snip"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/security"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/snip"
 
 	"github.com/spf13/cobra"
 )

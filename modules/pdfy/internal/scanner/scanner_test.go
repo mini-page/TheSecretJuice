@@ -94,3 +94,20 @@ func TestPNGTrailingPayload(t *testing.T) {
 		t.Fatalf("expected IMG_TRAILING_PAYLOAD, got %+v", rep.Findings)
 	}
 }
+
+func TestMarkdownDocURLsAndCleanup(t *testing.T) {
+	md := []byte("# Notes\nSee `http://localhost:8000` and https://example.com/a?x=1&amp;y=2 for details.\n")
+	rep := ScanBytes(md, "README.md", DefaultOptions(), time.Now())
+	if rep.Verdict != "CLEAN" || rep.Score != 0 {
+		t.Fatalf("expected CLEAN (0) for benign markdown links, got %s (%d)", rep.Verdict, rep.Score)
+	}
+	if len(rep.IOCs.URLs) != 2 {
+		t.Fatalf("expected 2 URLs, got %v", rep.IOCs.URLs)
+	}
+	if rep.IOCs.URLs[0] != "http://localhost:8000" {
+		t.Fatalf("expected trimmed URL without backtick, got %q", rep.IOCs.URLs[0])
+	}
+	if rep.IOCs.URLs[1] != "https://example.com/a?x=1&y=2" {
+		t.Fatalf("expected unescaped query amp, got %q", rep.IOCs.URLs[1])
+	}
+}

@@ -26,7 +26,7 @@ func SetCustomHelpFunc(cmd *cobra.Command) {
 		sb.WriteString("\n" + sep + "\n")
 		// Title banner
 		sb.WriteString("  " + styleHelpTitle.Render("📖  MEAN CLI  -  Interactive Dictionary & Vocab Suite") + "\n")
-		sb.WriteString("  " + styleHelpNote.Render("Version 1.0.0") + "\n")
+		sb.WriteString("  " + styleHelpNote.Render("Version "+version) + "\n")
 		sb.WriteString(sep + "\n\n")
 
 		// 1. Usage

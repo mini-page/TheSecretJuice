@@ -7,7 +7,7 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 var (

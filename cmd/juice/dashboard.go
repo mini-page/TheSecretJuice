@@ -202,7 +202,8 @@ func (m dashModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				deploy := resolveDeployBinDir(m.repoRoot)
 				bin, dur, err := buildModule(rt.Manifest, m.repoRoot, deploy)
 				if err != nil {
-					m.notice = "Build failed: " + rt.Manifest.Name
+					msg := strings.Split(strings.TrimSpace(err.Error()), "\n")[0]
+					m.notice = fmt.Sprintf("Build failed (%s): %s", rt.Manifest.Name, msg)
 				} else {
 					m.cfg.RegisterBin(rt.Manifest.Name, bin)
 					_ = m.cfg.Save()
@@ -351,7 +352,7 @@ func (m dashModel) viewOverview(w, h, active, off, pending, broken int) string {
 	for i := len(m.boots) - 1; i >= 0; i-- {
 		bootVals = append(bootVals, m.boots[i].TotalMs)
 	}
-	bootSummary := "No boot samples yet (run 'juice shell init pwsh')"
+	bootSummary := "No boot samples yet (run 'jprofile bench')"
 	if len(m.boots) > 0 {
 		bootSummary = fmt.Sprintf("Latest boot: %s  (%s)", theme.HumanDuration(m.boots[0].TotalMs), m.boots[0].Shell)
 	}

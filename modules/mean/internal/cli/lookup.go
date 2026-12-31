@@ -6,9 +6,9 @@ import (
 	"strings"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/umang/mean-cli/internal/api"
-	"github.com/umang/mean-cli/internal/cache"
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/api"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // PrintWord renders a word result to stdout in CLI (non-TUI) mode.

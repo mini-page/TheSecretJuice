@@ -132,8 +132,8 @@ Create a Homebrew tap:
 # Formula/sniprun.rb
 class Sniprun < Formula
   desc "Run complex commands with short, memorable snips"
-  https://github.com/mini-page/sniprun
-  url "https://github.com/mini-page/sniprun/archive/v0.1.0.tar.gz"
+  homepage "https://github.com/mini-page/TheSecretJuice/tree/main/modules/sniprun"
+  url "https://github.com/mini-page/TheSecretJuice/archive/refs/tags/v4.0.0.tar.gz"
   sha256 "..."
   license "MIT"
 
@@ -151,7 +151,7 @@ end
 
 Install with:
 ```bash
-brew tap mini-page/sniprun
+brew tap mini-page/TheSecretJuice
 brew install sniprun
 ```
 
@@ -171,7 +171,7 @@ ShortDescription: Run complex commands with short, memorable snips
 Installers:
   - Architecture: x64
     InstallerType: portable
-    InstallerUrl: https://github.com/mini-page/sniprun/releases/download/v0.1.0/sniprun-windows-amd64.exe
+    InstallerUrl: https://github.com/mini-page/TheSecretJuice/releases/download/v4.0.0/sniprun-windows-amd64.exe
     InstallerSha256: ...
 ```
 
@@ -191,7 +191,7 @@ pkgver=0.1.0
 pkgrel=1
 pkgdesc="Run complex commands with short, memorable snips"
 arch=('x86_64')
-url="https://github.com/mini-page/sniprun"
+url="https://github.com/mini-page/TheSecretJuice"
 license=('MIT')
 depends=()
 makedepends=('go')
@@ -255,7 +255,7 @@ package test
 import (
     "os"
     "testing"
-    "sniprun/internal/snip"
+    "github.com/mini-page/TheSecretJuice/modules/sniprun/internal/snip"
 )
 
 func TestSnipExecution(t *testing.T) {

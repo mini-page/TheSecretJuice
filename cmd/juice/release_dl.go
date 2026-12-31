@@ -37,7 +37,8 @@ func downloadReleaseBinary(m manifest.ModuleManifest, deployDir string) (string,
 		raw, _ := io.ReadAll(io.LimitReader(cResp.Body, 256*1024))
 		_ = cResp.Body.Close()
 		if cResp.StatusCode == http.StatusOK {
-			for _, line := range strings.Split(string(raw), "\n") {
+			text := strings.TrimPrefix(string(raw), "\xef\xbb\xbf")
+			for _, line := range strings.Split(text, "\n") {
 				fields := strings.Fields(line)
 				if len(fields) == 2 && fields[1] == asset {
 					expectedHash = strings.ToLower(fields[0])

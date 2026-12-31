@@ -19,31 +19,41 @@
 
 ## ⚡ Quick Start
 
+```powershell
+# With TheSecretJuice Control Center (recommended)
+juice add sniprun
+juice-help sniprun
+
+# Or build standalone from the monorepo
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice/modules/sniprun
+$env:GOWORK = 'off'
+$env:CGO_ENABLED = '0'
+go build -buildvcs=false -o bin/sniprun.exe .
+```
+
 ```bash
-# Install
-go install github.com/mini-page/sniprun@latest
-
-# Fetch community snips
-sniprun update
-
-# List available snips
+# Quick save & run (works with both sniprun and snips)
 sniprun list
-
-# Execute a snip
 sniprun docker-clean
-
-# Execute with arguments
 sniprun git-reset-hard main
 ```
 
 ## 🛠️ Installation
 
+### Prebuilt Binaries
+
+Download from [TheSecretJuice Releases](https://github.com/mini-page/TheSecretJuice/releases/latest):
+- **Windows (x64)**: `sniprun-windows-amd64.exe`
+- **Linux (x64 / ARM64)**: `sniprun-linux-amd64`, `sniprun-linux-arm64`
+- **macOS (Intel / Apple Silicon)**: `sniprun-darwin-amd64`, `sniprun-darwin-arm64`
+
 ### From Source
 
 ```bash
-git clone https://github.com/mini-page/sniprun
-cd sniprun
-go build -o sniprun
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice/modules/sniprun
+GOWORK=off CGO_ENABLED=0 go build -buildvcs=false -o sniprun .
 sudo mv sniprun /usr/local/bin/
 ```
 
@@ -188,7 +198,7 @@ We welcome community contributions!
 
 ## 🗺️ Roadmap
 
-- [ ] Web UI for browsing snips
+- [x] Bubble Tea TUI for browsing snips (`snips` / `snips tui`)
 - [ ] Snip ratings and reviews
 - [ ] Multi-command workflows
 - [ ] Conditional execution
@@ -201,6 +211,6 @@ MIT License - see LICENSE file
 
 ## ❓ Support
 
-- Issues: https://github.com/mini-page/sniprun/issues
-- Discussions: https://github.com/mini-page/sniprun/discussions
+- Issues: https://github.com/mini-page/TheSecretJuice/issues
+- Source: https://github.com/mini-page/TheSecretJuice/tree/main/modules/sniprun
 - Community snips: https://github.com/sniprun/snips

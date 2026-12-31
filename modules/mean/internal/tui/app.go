@@ -12,11 +12,11 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/umang/mean-cli/internal/api"
-	"github.com/umang/mean-cli/internal/audio"
-	"github.com/umang/mean-cli/internal/cache"
-	"github.com/umang/mean-cli/internal/export"
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/api"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/audio"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/export"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // ─── Messages ─────────────────────────────────────────────────────────────────

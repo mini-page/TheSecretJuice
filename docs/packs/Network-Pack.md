@@ -2,7 +2,7 @@
 
 Connectivity diagnostics and network information steroids.
 
-**Folder:** `Steroids/Net/`
+**Folder:** `legacy/Steroids/Net/`
 
 ## 🛠️ Included Modules
 

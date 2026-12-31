@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mini-page/sniprun/internal/store"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/store"
 	"github.com/spf13/cobra"
 )
 

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mini-page/sniprun/cmd"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/cmd"
 )
 
 func main() {

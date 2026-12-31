@@ -53,4 +53,4 @@
 
 1. Review & commit changes on `feat/v4-monorepo`, merge into `main`, and push tag `v4.0.0` to trigger `.github/workflows/release.yml`.
 2. Verify GitHub Pages (`https://mini-page.github.io/TheSecretJuice/`) serves the v4 site cleanly.
-3. Optional cleanup: retire/update legacy URLs in `Core/`, `Plugins/`, and `modules/{mean,sniprun,typer}/` docs, then archive the 7 old sibling repos listed in [`V4_MIGRATION_REPORT.md`](V4_MIGRATION_REPORT.md).
+3. Completed cleanup: legacy scripts archived under `legacy/`, all 13 modules have `README.md` + unified `go.mod` module paths, and `modules/{mean,sniprun,typer,winbatched}` docs/installers now point to `TheSecretJuice`. Next: archive the 7 old sibling repos listed in [`V4_MIGRATION_REPORT.md`](V4_MIGRATION_REPORT.md) after tagging & verifying `v4.0.0`.

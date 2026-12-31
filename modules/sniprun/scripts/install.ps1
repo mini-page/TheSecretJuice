@@ -1,11 +1,11 @@
-# sniprun Windows PowerShell Installer
+﻿# sniprun Windows PowerShell Installer
 
 $ErrorActionPreference = "Stop"
 
 Write-Host "Installing sniprun..." -ForegroundColor Cyan
 
 # Configuration
-$REPO_URL = "https://github.com/yourusername/sniprun"
+$REPO_URL = "https://github.com/mini-page/TheSecretJuice"
 $INSTALL_DIR = "$env:LOCALAPPDATA\sniprun"
 $BINARY_NAME = "sniprun.exe"
 
@@ -44,8 +44,10 @@ try {
     }
     
     git clone $REPO_URL $tempDir
-    Push-Location $tempDir
-    go build -o $BINARY_PATH
+    Push-Location (Join-Path $tempDir "modules\sniprun")
+    $env:GOWORK = 'off'
+    $env:CGO_ENABLED = '0'
+    go build -buildvcs=false -o $BINARY_PATH .
     Pop-Location
     
     Remove-Item -Path $tempDir -Recurse -Force

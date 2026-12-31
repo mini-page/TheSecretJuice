@@ -1,4 +1,4 @@
-module github.com/mini-page/sniprun
+module github.com/mini-page/TheSecretJuice/modules/sniprun
 
 go 1.26.4
 

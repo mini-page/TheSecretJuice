@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // EnsureOfflineTable initializes the optional bulk public-domain dictionary table.

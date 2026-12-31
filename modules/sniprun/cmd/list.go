@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/mini-page/sniprun/internal/snip"
-	"github.com/mini-page/sniprun/internal/store"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/snip"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/store"
 
 	"github.com/spf13/cobra"
 )

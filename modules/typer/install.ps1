@@ -1,10 +1,10 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 # Detect architecture
 $arch = "amd64" # Standard windows x64
 
 $binaryName = "typer-windows-$arch.exe"
-$downloadUrl = "https://github.com/mini-page/typer/releases/latest/download/$binaryName"
+$downloadUrl = "https://github.com/mini-page/TheSecretJuice/releases/latest/download/$binaryName"
 
 $installDir = "$HOME\AppData\Local\Programs\typer"
 If (!(Test-Path $installDir)) {

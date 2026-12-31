@@ -8,8 +8,8 @@ import (
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/mini-page/sniprun/internal/security"
-	"github.com/mini-page/sniprun/internal/store"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/security"
+	"github.com/mini-page/TheSecretJuice/modules/sniprun/internal/store"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/charts"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/theme"
 )

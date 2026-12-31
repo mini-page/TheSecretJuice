@@ -7,9 +7,9 @@ import (
 	"github.com/charmbracelet/bubbles/viewport"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/umang/mean-cli/internal/audio"
-	"github.com/umang/mean-cli/internal/cache"
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/audio"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // FlashcardModel handles the state of the flashcard study deck.

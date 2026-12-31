@@ -2,7 +2,7 @@
 
 Developer-focused steroids for tool discovery, manual access, and shell analytics.
 
-**Folder:** `Steroids/Dev/`
+**Folder:** `legacy/Steroids/Dev/`
 
 ## 🛠️ Included Modules
 

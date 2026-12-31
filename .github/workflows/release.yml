@@ -21,14 +21,25 @@ jobs:
         with:
           go-version: '1.26.4'
           cache: true
+          cache-dependency-path: '**/go.sum'
 
-      - name: Test pure-Go scanners & helpers
+      - name: Test pure-Go scanners, stores & helpers
         shell: pwsh
         run: |
           $env:GOWORK = 'off'
-          Push-Location pkg/juicekit; go test ./...; Pop-Location
-          Push-Location modules/pdfy; go test ./internal/scanner; Pop-Location
-          Push-Location modules/mean; go test ./internal/api; Pop-Location
+          foreach ($pair in @(
+            @{ Dir = 'pkg/juicekit';    Pkg = './...' },
+            @{ Dir = 'modules/pdfy';    Pkg = './internal/scanner' },
+            @{ Dir = 'modules/mean';    Pkg = './internal/api' },
+            @{ Dir = 'modules/mean';    Pkg = './cmd/mean' },
+            @{ Dir = 'modules/sniprun'; Pkg = './internal/store' }
+          )) {
+            Push-Location $pair.Dir
+            go test $pair.Pkg
+            $ec = $LASTEXITCODE
+            Pop-Location
+            if ($ec -ne 0) { exit $ec }
+          }
 
       - name: Build standalone EXEs, cross-platform binaries & full bundle ZIP
         shell: pwsh

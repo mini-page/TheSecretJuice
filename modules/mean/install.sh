@@ -34,7 +34,7 @@ case "$OS" in
 esac
 
 BINARY_NAME="mean-${OS}-${ARCH}"
-DOWNLOAD_URL="https://github.com/mini-page/mean-cli/releases/latest/download/${BINARY_NAME}"
+DOWNLOAD_URL="https://github.com/mini-page/TheSecretJuice/releases/latest/download/${BINARY_NAME}"
 
 echo "Installing mean-cli..."
 echo "Downloading from: ${DOWNLOAD_URL}"

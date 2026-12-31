@@ -1,6 +1,6 @@
 package main
 
-import "github.com/umang/mean-cli/internal/models"
+import "github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 
 var curatedDeck = []models.Word{
 	{

@@ -20,46 +20,49 @@ Designed to be highly visual and mimic modern desktop apps, `typer` avoids slow 
 
 ## 🚀 Installation
 
-### A. One-Line Script Installer (Recommended)
+### A. With TheSecretJuice Control Center (Recommended)
+```powershell
+juice add typer
+juice-help typer
+```
 
-Install `typer` instantly without needing Go or manual compilation:
+### B. One-Line Script Installer
+
+Install `typer` directly from [TheSecretJuice Releases](https://github.com/mini-page/TheSecretJuice/releases/latest) without needing Go:
 
 #### macOS & Linux (Bash/Zsh)
 ```bash
-curl -sSfL https://raw.githubusercontent.com/mini-page/typer/main/install.sh | sh
+curl -sSfL https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/modules/typer/install.sh | sh
 ```
 
 #### Windows (PowerShell)
 Open PowerShell and run:
 ```powershell
-irm https://raw.githubusercontent.com/mini-page/typer/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/modules/typer/install.ps1 | iex
 ```
 
 ---
 
-### B. Precompiled Binaries
+### C. Precompiled Binaries
 
-Download the precompiled binary directly for your OS from the [Latest Release Page](https://github.com/mini-page/typer/releases/latest):
+Download the precompiled binary directly for your OS from [TheSecretJuice Releases](https://github.com/mini-page/TheSecretJuice/releases/latest):
 * **Windows (x64)**: `typer-windows-amd64.exe`
 * **macOS (Apple Silicon)**: `typer-darwin-arm64`
 * **macOS (Intel)**: `typer-darwin-amd64`
-* **Linux (x64)**: `typer-linux-amd64`
+* **Linux (x64 / ARM64)**: `typer-linux-amd64`, `typer-linux-arm64`
 
 *(On Linux and macOS, make it executable with `chmod +x typer` and move it to a folder in your `$PATH`.)*
 
 ---
 
-### C. Compile from Source (Requires Go)
+### D. Compile from Source (Requires Go 1.26.4+)
 
-If you have Go installed on your system:
-```bash
-go install github.com/mini-page/typer@latest
-```
-Or manually clone and compile:
-```bash
-git clone https://github.com/mini-page/typer.git
-cd typer
-go build -o typer.exe
+```powershell
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice/modules/typer
+$env:GOWORK = 'off'
+$env:CGO_ENABLED = '0'
+go build -buildvcs=false -o bin/typer.exe .
 ```
 
 ---

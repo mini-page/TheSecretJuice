@@ -40,10 +40,10 @@ eval "$(oh-my-posh init zsh --config 'https://raw.githubusercontent.com/mini-pag
 
 ```powershell
 # Load Dark in the current session only (does not edit $PROFILE)
-oh-my-posh init pwsh --config "C:\Users\umang\Documents\GitHub\TheSecretJuice\Presets\highContext-dark.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config "C:\path\to\TheSecretJuice\Presets\highContext-dark.omp.json" | Invoke-Expression
 
 # Switch to Neon in the current session only
-oh-my-posh init pwsh --config "C:\Users\umang\Documents\GitHub\TheSecretJuice\Presets\highContext-neon.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config "C:\path\to\TheSecretJuice\Presets\highContext-neon.omp.json" | Invoke-Expression
 ```
 
 ## Ready-to-Post Template (Oh My Posh GitHub Discussions / Discord)

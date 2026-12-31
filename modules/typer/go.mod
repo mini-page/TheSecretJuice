@@ -1,4 +1,4 @@
-module github.com/mini-page/typer
+module github.com/mini-page/TheSecretJuice/modules/typer
 
 go 1.26.4
 

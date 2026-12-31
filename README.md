@@ -147,7 +147,7 @@ cd TheSecretJuice
 eval "$(juice shell init bash)"   # or: zsh
 ```
 
-> **Note:** The root `install.ps1` and `Load-Juice.ps1` are legacy v3 PowerShell scripts. Always use **`scripts\install.ps1`** and **`shell\juice.ps1`** for v4.
+> **Note:** Legacy v2/v3 PowerShell scripts are archived under [`legacy/`](legacy/README.md). Always use **`scripts\install.ps1`** and **`shell\juice.ps1`** for v4.
 
 ---
 
@@ -369,7 +369,7 @@ juice add C:\path\to\my-plugin
 | Folder | Role |
 | :--- | :--- |
 | **`modules/<name>/`** | **v4 Native Go Plugins** — independent `go.mod`, `juice.module.json`, `cmd/<name>/`, built-in `-help` & `--juice-health`. |
-| **`Plugins/`** | **Legacy v3.1 PowerShell Wrappers** — kept for reference (`acllock-enhance.ps1`, `pdfy-enhance.ps1`, `go-muscles-enhance.ps1`, etc.). |
+| **`legacy/Plugins/`** | **Legacy v3.1 PowerShell Wrappers** — archived for reference (`acllock-enhance.ps1`, `pdfy-enhance.ps1`, `go-muscles-enhance.ps1`, etc.). |
 
 > 📖 Full guide: [Web Plugin Guide](https://mini-page.github.io/TheSecretJuice/module.html?name=plugins-guide&type=guide) · [`docs/guides/plugins.md`](docs/guides/plugins.md)
 
@@ -401,8 +401,7 @@ TheSecretJuice/
 ├── memory.md                   # Durable v4 repository memory & design rules
 ├── Reports/                    # INDEX.md · PROJECT_STATUS.md · V4_MIGRATION_REPORT.md · Website/
 ├── conductor/                  # Roadmaps & planning notes
-├── Core/  Plugins/  Steroids/  # Legacy v2/v3 PowerShell scripts (kept for reference)
-└── Load-Juice.ps1  install.ps1  Run-Steroid.ps1   # Legacy v3 PS entrypoints
+└── legacy/                     # Archived v2/v3 PS scripts (Core, Plugins, Steroids, Load-Juice, install, Run-Steroid)
 ```
 
 > 📖 Full blueprint & `pkg/juicekit` API table: [Web Structure Guide](https://mini-page.github.io/TheSecretJuice/structure.html) · [`docs/guides/structure.md`](docs/guides/structure.md)

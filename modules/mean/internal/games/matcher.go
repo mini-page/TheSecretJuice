@@ -4,7 +4,7 @@ import (
 	"math/rand"
 	"time"
 
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // MatchSession manages a multiple-choice definition matching puzzle.

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io/fs"
 	"os"
@@ -64,6 +65,9 @@ func discoverScripts(root string) []scriptItem {
 		grp := filepath.Dir(rel)
 		if grp == "." {
 			grp = "root"
+		}
+		if strings.EqualFold(grp, "lib") {
+			return nil
 		}
 		raw, _ := os.ReadFile(p)
 		rep := safety.Check(string(raw))
@@ -193,8 +197,13 @@ func main() {
 	case "tools":
 		printTools()
 	case "list":
-		for _, it := range scripts {
-			fmt.Printf("  %-16s %-26s [%-9s] %s\n", it.Group, it.Name, strings.ToUpper(string(it.Risk)), it.Ext)
+		if slices.Contains(args[1:], "--json") {
+			data, _ := json.MarshalIndent(scripts, "", "  ")
+			fmt.Println(string(data))
+		} else {
+			for _, it := range scripts {
+				fmt.Printf("  %-16s %-26s [%-9s] %s\n", it.Group, it.Name, strings.ToUpper(string(it.Risk)), it.Ext)
+			}
 		}
 	default:
 		found := false

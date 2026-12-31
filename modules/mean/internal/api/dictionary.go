@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 const freeDictBaseURL = "https://api.dictionaryapi.dev/api/v2/entries/en/"

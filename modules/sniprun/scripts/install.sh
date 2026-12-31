@@ -6,7 +6,7 @@ set -e
 echo "🚀 Installing sniprun..."
 
 # Configuration
-REPO_URL="https://github.com/yourusername/sniprun"
+REPO_URL="https://github.com/mini-page/TheSecretJuice"
 INSTALL_DIR="/usr/local/bin"
 BINARY_NAME="sniprun"
 
@@ -59,7 +59,8 @@ if [ "$BUILD_FROM_SOURCE" = "1" ]; then
     TEMP_DIR=$(mktemp -d)
     cd "$TEMP_DIR"
     git clone "$REPO_URL" .
-    go build -o "$TMP_FILE" .
+    cd modules/sniprun
+    GOWORK=off CGO_ENABLED=0 go build -buildvcs=false -o "$TMP_FILE" .
     cd -
     rm -rf "$TEMP_DIR"
 fi

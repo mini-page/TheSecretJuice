@@ -1,6 +1,8 @@
-# 📖 mean — Terminal Vocabulary OS & Learning System
+# 📖 mean v2 — Terminal Vocabulary OS & Learning System
 
-A fast, beautiful, offline-first dictionary, Leitner spaced repetition review system, and vocabulary building suite for developers in the terminal. Built with Go, Bubble Tea, and SQLite.
+A fast, offline-first dictionary, A–Z browser, Leitner spaced repetition review system, and vocabulary building suite for developers in the terminal. Built with Go, Bubble Tea, and SQLite.
+
+> Part of [**TheSecretJuice v4**](../../README.md) · **Platforms:** Windows, Linux, macOS · **Binary:** `mean` (`mean-cli`) · **Zero Web Runtime**
 
 ![Mean TUI Dashboard](assets/tui_mockup.jpg)
 
@@ -8,52 +10,53 @@ A fast, beautiful, offline-first dictionary, Leitner spaced repetition review sy
 
 ## ✨ Features
 
-- **TUI Navigation Dashboard**: Double-panel sidebar navigation linking **Lookup**, **Starred lists**, **Search History**, **Daily Learning pipeline**, **Spaced Repetition reviews**, **Analytics**, and **Games**.
-- **Leitner Spaced Repetition (SRM)**: Active recall session queues that automatically schedule practice based on **5 progressive confidence boxes**.
+- **TUI Navigation Dashboard & A–Z Browser**: Double-panel sidebar linking **Lookup**, **Starred lists**, **Search History**, **Daily Learning pipeline**, **Spaced Repetition reviews**, **Analytics**, and **Games**, plus `mean browse`.
+- **Multi-Source Free Fallbacks**: Offline SQLite cache → `dictionaryapi.dev` → Wiktionary → Datamuse → built-in offline seed dictionary.
+- **Leitner Spaced Repetition (SRM)**: Active recall queues that automatically schedule practice across **5 progressive confidence boxes**.
 - **Word Intensity Ladders**: Synonyms ranked and displayed as **stair-stepping ladders** mapping semantic strength.
 - **Developer Features**: Global JSON flag **`--json`** and **full stdin stream pipe** support (e.g. `echo recursion | mean --json`).
-- **Local API Server**: Start a lightweight local definition and analytics REST API on `localhost:8080` with **`mean serve`**.
-- **Predefined Domain Focuses**: Domain-specific vocabularies for fields like **`cybersecurity`**, **`finance`**, **`medical`**, **`legal`**, and **`business`**.
-- **Offline Cache**: First search fetches from API and caches locally in a lightweight **SQLite database** for instant offline access.
+- **Predefined Domain Focuses**: Domain-specific vocabularies for **`cybersecurity`**, **`finance`**, **`medical`**, **`legal`**, and **`business`**.
 - **Pronunciation Audio**: TUI voice player and background audio utility for **multi-platform native playback**.
 
 ---
 
 ## 🚀 Installation
 
-### A. One-Line Script Installer (Recommended)
-You can install `mean-cli` instantly without needing Go or compiling from source.
+### A. With TheSecretJuice Control Center (Recommended)
+```powershell
+juice add mean
+juice-help mean
+```
+
+### B. One-Line Script Installer
+Install `mean` directly from [TheSecretJuice Releases](https://github.com/mini-page/TheSecretJuice/releases/latest) without needing Go:
 
 #### macOS & Linux (Bash/Zsh)
 ```bash
-curl -sSfL https://raw.githubusercontent.com/mini-page/mean-cli/main/install.sh | sh
+curl -sSfL https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/modules/mean/install.sh | sh
 ```
 
 #### Windows (PowerShell)
-Open PowerShell and run:
 ```powershell
-irm https://raw.githubusercontent.com/mini-page/mean-cli/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/modules/mean/install.ps1 | iex
 ```
 
-### B. Precompiled Binaries
-Download the precompiled binary directly for your OS from the [Latest Release Page](https://github.com/mini-page/mean-cli/releases/latest):
+### C. Precompiled Binaries
+Download directly from [TheSecretJuice Releases](https://github.com/mini-page/TheSecretJuice/releases/latest):
 * **Windows (x64)**: `mean-windows-amd64.exe`
 * **macOS (Apple Silicon)**: `mean-darwin-arm64`
 * **macOS (Intel)**: `mean-darwin-amd64`
-* **Linux (x64)**: `mean-linux-amd64`
+* **Linux (x64 / ARM64)**: `mean-linux-amd64`, `mean-linux-arm64`
 
 *(On Linux and macOS, rename the downloaded asset to `mean`, make it executable with `chmod +x mean`, and move it to a directory in your `$PATH`.)*
 
-### C. Compile from Source (Requires Go)
-If you have Go installed on your system:
-```bash
-go install github.com/mini-page/mean-cli/cmd/mean@latest
-```
-or manually compile:
-```bash
-git clone https://github.com/mini-page/mean-cli.git
-cd mean-cli
-go build -o mean.exe ./cmd/mean
+### D. Compile from Source (Requires Go 1.26.4+)
+```powershell
+git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice/modules/mean
+$env:GOWORK = 'off'
+$env:CGO_ENABLED = '0'
+go build -buildvcs=false -o bin/mean.exe ./cmd/mean
 ```
 
 ---
@@ -134,13 +137,19 @@ mean ladder happy
 mean domain cybersecurity
 ```
 
-### Developer Local API Server
-Start a background local REST API on port `8080`:
+### Offline Dictionary Browser & SQLite Store
 ```bash
-mean serve
+# Launch dedicated A-Z offline dictionary browser
+mean browse
+mean browse serendipity
+
+# Check offline dictionary stats or download full Webster's 1913 SQLite dictionary
+mean dict stats
+mean dict download
+mean dict import path/to/dict.json
 ```
-- Endpoint 1: `GET http://localhost:8080/api/define?word=ephemeral`
-- Endpoint 2: `GET http://localhost:8080/api/stats`
+
+> **Note:** The legacy `mean serve` local HTTP server was removed in v4 in favor of the strict zero-web CLI/TUI architecture. Use `echo <word> | mean --json` for scriptable programmatic access.
 
 ---
 

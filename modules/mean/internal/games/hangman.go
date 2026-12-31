@@ -3,7 +3,7 @@ package games
 import (
 	"strings"
 
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 // Gallows stages for Hangman drawing.

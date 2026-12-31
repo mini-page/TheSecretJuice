@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/umang/mean-cli/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
 )
 
 var htmlTagRe = regexp.MustCompile(`<[^>]+>`)

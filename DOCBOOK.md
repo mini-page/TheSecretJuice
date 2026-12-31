@@ -74,7 +74,7 @@ cd TheSecretJuice
 eval "$(juice shell init bash)"   # or: zsh
 ```
 
-> Legacy note: Root `install.ps1` and `Load-Juice.ps1` belong to v3. Use `scripts\install.ps1` and `shell\juice.ps1` for v4.
+> Legacy note: Archived v2/v3 PowerShell scripts live under [`legacy/`](legacy/README.md). Use `scripts\install.ps1` and `shell\juice.ps1` for v4.
 
 ---
 
@@ -195,7 +195,7 @@ Every `juice.module.json` declares `name`, `version`, `category`, `description`,
 | `Presets/`, `Terminal/` | Oh My Posh themes, Terminal settings, legacy profile template |
 | `docs/` | GitHub Pages HTML site + offline `catalog-bundle.js` + Markdown docs |
 | `Reports/`, `conductor/` | Migration report, project status, website notes & roadmaps |
-| `Core/`, `Plugins/`, `Steroids/` | Legacy v2/v3 PowerShell scripts retained for reference |
+| `legacy/` | Archived v2/v3 PowerShell scripts (`Core/`, `Plugins/`, `Steroids/`, `Load-Juice.ps1`, `install.ps1`, `Run-Steroid.ps1`, `Install-Prereqs.ps1`, `test.ps1`) |
 
 ---
 

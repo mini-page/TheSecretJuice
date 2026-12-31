@@ -1,7 +1,7 @@
 ﻿# TheSecretJuice v4 — Thin Cached PowerShell Hook
 # Zero bloat: delegates to native Go binaries in ~/.juice/bin (or repo/bin).
 # Add to your $PROFILE:
-#   . "C:\Users\umang\Documents\GitHub\TheSecretJuice\shell\juice.ps1"
+#   . "C:\path\to\TheSecretJuice\shell\juice.ps1"
 
 $__t0 = [System.Diagnostics.Stopwatch]::StartNew()
 $__juiceHome  = if ($env:JUICE_HOME) { $env:JUICE_HOME } else { Join-Path $HOME '.juice' }

@@ -2,7 +2,7 @@
 
 Comprehensive system maintenance, optimization, and hardware information steroids.
 
-**Folder:** `Steroids/Sys/`
+**Folder:** `legacy/Steroids/Sys/`
 
 ## 🛠️ Included Modules
 

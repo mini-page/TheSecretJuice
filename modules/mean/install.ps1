@@ -1,10 +1,10 @@
-$ErrorActionPreference = "Stop"
+﻿$ErrorActionPreference = "Stop"
 
 # Detect architecture
 $arch = "amd64" # Standard windows x64 amd64
 
 $binaryName = "mean-windows-$arch.exe"
-$downloadUrl = "https://github.com/mini-page/mean-cli/releases/latest/download/$binaryName"
+$downloadUrl = "https://github.com/mini-page/TheSecretJuice/releases/latest/download/$binaryName"
 
 $installDir = "$HOME\AppData\Local\Programs\mean"
 If (!(Test-Path $installDir)) {

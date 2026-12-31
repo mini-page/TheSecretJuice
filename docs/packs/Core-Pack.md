@@ -2,7 +2,7 @@
 
 Foundational helpers, profile management, and master help system.
 
-**Folder:** `Steroids/Core/`
+**Folder:** `legacy/Steroids/Core/`
 
 ## 🛠️ Included Modules
 

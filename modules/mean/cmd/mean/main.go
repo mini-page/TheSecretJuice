@@ -13,12 +13,12 @@ import (
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/manifest"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/telemetry"
 	"github.com/spf13/cobra"
-	"github.com/umang/mean-cli/internal/api"
-	"github.com/umang/mean-cli/internal/cache"
-	"github.com/umang/mean-cli/internal/cli"
-	"github.com/umang/mean-cli/internal/export"
-	"github.com/umang/mean-cli/internal/models"
-	"github.com/umang/mean-cli/internal/tui"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/api"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cache"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/cli"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/export"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/models"
+	"github.com/mini-page/TheSecretJuice/modules/mean/internal/tui"
 )
 
 const version = "2.0.0"
@@ -32,6 +32,10 @@ func main() {
 	args := os.Args[1:]
 	if slices.Contains(args, "--juice-health") {
 		fmt.Println("ok v" + version)
+		return
+	}
+	if len(args) > 0 && (args[0] == "--version" || args[0] == "-v" || args[0] == "version") {
+		fmt.Println("mean v" + version)
 		return
 	}
 	if len(args) > 0 && (args[0] == "-help" || args[0] == "--help" || args[0] == "-h" || args[0] == "help") {
@@ -123,11 +127,18 @@ func main() {
 		}
 	}
 
+	cmdLabel := "mean"
+	if len(args) > 0 {
+		cmdLabel = "mean " + strings.ToLower(strings.TrimSpace(args[0]))
+		if len(cmdLabel) > 32 {
+			cmdLabel = cmdLabel[:32]
+		}
+	}
 	if err := root.Execute(); err != nil {
-		telemetry.RecordRunBestEffort("mean", "mean", float64(time.Since(start).Microseconds())/1000.0, 1, "standalone")
+		telemetry.RecordRunBestEffort("mean", cmdLabel, float64(time.Since(start).Microseconds())/1000.0, 1, "standalone")
 		os.Exit(1)
 	}
-	telemetry.RecordRunBestEffort("mean", "mean", float64(time.Since(start).Microseconds())/1000.0, 0, "standalone")
+	telemetry.RecordRunBestEffort("mean", cmdLabel, float64(time.Since(start).Microseconds())/1000.0, 0, "standalone")
 }
 
 func isInputPiped() bool {

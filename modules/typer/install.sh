@@ -22,7 +22,7 @@ if [ "$OS" = "windows" ]; then
     BINARY_NAME="${BINARY_NAME}.exe"
 fi
 
-DOWNLOAD_URL="https://github.com/mini-page/typer/releases/latest/download/${BINARY_NAME}"
+DOWNLOAD_URL="https://github.com/mini-page/TheSecretJuice/releases/latest/download/${BINARY_NAME}"
 INSTALL_DIR="/usr/local/bin"
 
 # If not running as root and /usr/local/bin isn't writable, fallback to $HOME/.local/bin

@@ -2,7 +2,7 @@
 
 Protect your data with professional-grade encryption and permission locking tools.
 
-**Folder:** `Steroids/`
+**Folder:** `legacy/Steroids/`
 
 ## 🛡️ Included Modules
 

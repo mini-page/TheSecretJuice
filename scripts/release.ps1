@@ -92,7 +92,8 @@ $checksumLines = Get-ChildItem -LiteralPath $OutDir -File | Where-Object { $_.Na
     }
 }
 $sha.Dispose()
-Set-Content -LiteralPath (Join-Path $OutDir 'checksums.txt') -Value $checksumLines -Encoding UTF8
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText((Join-Path $OutDir 'checksums.txt'), (($checksumLines -join "`n") + "`n"), $utf8NoBom)
 
 Write-Host "`nRelease artifacts ready in: $OutDir" -ForegroundColor Green
 Get-ChildItem -LiteralPath $OutDir -File | Select-Object Name, @{N='SizeMB';E={[math]::Round($_.Length/1MB,2)}} | Format-Table -AutoSize

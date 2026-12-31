@@ -33,12 +33,7 @@ TheSecretJuice/
 ├── go.work                     # Go 1.26.4 multi-module workspace linking cmd/juice, pkg/juicekit & modules/*
 ├── Reports/                    # Migration report, website overview & project status docs
 ├── conductor/                  # Roadmaps & planning notes
-├── Core/                       # Legacy v2/v3 PowerShell core scripts (kept for reference)
-├── Plugins/                    # Legacy v3.1 PowerShell wrapper plugins (kept for reference)
-├── Steroids/                   # Legacy v2/v3 PowerShell steroid scripts (kept for reference)
-├── Load-Juice.ps1              # Legacy v3 loader (replaced by shell/juice.ps1)
-├── install.ps1                 # Legacy v3 interactive PS installer (use scripts/install.ps1 for v4)
-└── Run-Steroid.ps1             # Legacy v3 helper script
+└── legacy/                     # Archived v2/v3 PowerShell scripts (Core, Plugins, Steroids, Load-Juice, install, Run-Steroid, Install-Prereqs, test)
 ```
 
 ---
