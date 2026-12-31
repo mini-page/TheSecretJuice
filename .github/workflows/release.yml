@@ -31,8 +31,9 @@ jobs:
             @{ Dir = 'pkg/juicekit';    Pkg = './...' },
             @{ Dir = 'modules/pdfy';    Pkg = './internal/scanner' },
             @{ Dir = 'modules/mean';    Pkg = './internal/api' },
-            @{ Dir = 'modules/mean';    Pkg = './cmd/mean' },
-            @{ Dir = 'modules/sniprun'; Pkg = './internal/store' }
+            @{ Dir = 'modules/mean';       Pkg = './cmd/mean' },
+            @{ Dir = 'modules/sniprun';    Pkg = './internal/store' },
+            @{ Dir = 'modules/winbatched'; Pkg = './cmd/winbatched' }
           )) {
             Push-Location $pair.Dir
             go test $pair.Pkg
@@ -45,7 +46,7 @@ jobs:
         shell: pwsh
         run: |
           $ver = "${{ github.ref_name }}".TrimStart('v')
-          if (-not $ver -or $ver -eq 'main') { $ver = '4.0.0' }
+          if (-not $ver -or $ver -eq 'main') { $ver = '4.0.1' }
           ./scripts/release.ps1 -Version $ver -CrossPlatform
 
       - name: Publish GitHub Release assets

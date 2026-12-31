@@ -1,6 +1,6 @@
 {
   "name": "winbatched",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "category": "System",
   "description": "Deduplicated Windows .bat/.ps1 toolkit with native Go Bubble Tea launcher, safety preview & instant native sys/net/tools diagnostics",
   "binary": "winbatched",

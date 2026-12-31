@@ -15,6 +15,7 @@ import (
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
+	"github.com/mini-page/TheSecretJuice/modules/winbatched"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/charts"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/helpui"
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/manifest"
@@ -24,7 +25,7 @@ import (
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/theme"
 )
 
-const version = "2.0.0"
+const version = "2.0.1"
 
 type scriptItem struct {
 	Name  string
@@ -32,6 +33,42 @@ type scriptItem struct {
 	Ext   string
 	Path  string
 	Risk  safety.Level
+}
+
+func materializeEmbeddedScripts(dst string) error {
+	marker := filepath.Join(dst, ".version")
+	if b, err := os.ReadFile(marker); err == nil && strings.TrimSpace(string(b)) == version {
+		return nil
+	}
+	if err := os.MkdirAll(dst, 0o755); err != nil {
+		return err
+	}
+	err := fs.WalkDir(winbatched.ScriptsFS, "scripts", func(p string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+		rel := strings.TrimPrefix(p, "scripts")
+		rel = strings.TrimPrefix(rel, "/")
+		if rel == "" {
+			return nil
+		}
+		outPath := filepath.Join(dst, filepath.FromSlash(rel))
+		if d.IsDir() {
+			return os.MkdirAll(outPath, 0o755)
+		}
+		if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+			return err
+		}
+		data, err := winbatched.ScriptsFS.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		return os.WriteFile(outPath, data, 0o644)
+	})
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(marker, []byte(version+"\n"), 0o644)
 }
 
 func scriptsRoot() string {
@@ -47,6 +84,10 @@ func scriptsRoot() string {
 		if info, err := os.Stat(cand); err == nil && info.IsDir() {
 			return cand
 		}
+	}
+	embeddedDir := filepath.Join(manifest.ResolveDataDir(), "winbatched-scripts", version)
+	if err := materializeEmbeddedScripts(embeddedDir); err == nil {
+		return embeddedDir
 	}
 	return "scripts"
 }

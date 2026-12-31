@@ -1,6 +1,6 @@
 # 🧠 TheSecretJuice — Repository Memory
 
-> **Last updated:** 2026-12-31 · **Current version:** `v4.0.0` · **Branch:** `feat/v4-monorepo`
+> **Last updated:** 2026-12-31 · **Current version:** `v4.0.1` · **Branch:** `main`
 
 This file records the stable architecture, decisions, constraints, and history of **TheSecretJuice** so contributors and AI assistants stay grounded in how the repo actually works today.
 
@@ -12,7 +12,7 @@ This file records the stable architecture, decisions, constraints, and history o
 
 ---
 
-## 🏗️ Current Architecture (v4.0.0)
+## 🏗️ Current Architecture (v4.0.1)
 
 | Layer | Path | Responsibility |
 | :--- | :--- | :--- |
@@ -69,6 +69,7 @@ This file records the stable architecture, decisions, constraints, and history o
 
 - **v2.0 – v2.1 (2025):** Interactive PowerShell wrappers (`Steroids/*-enhance.ps1`) and grouped Juice Packs (`System`, `Dev`, `Network`, `Apps`, `Security`, `Core`), plus static GitHub Pages docs.
 - **v3.0 Alpha – v3.1 (2026-05):** Added `juice` micro-core, background Runspace loader (`Load-Juice.ps1`), Credential Manager vault (`Juice-Vault.ps1`), Juice Bar installer (`Core/Juice-Bar.ps1`), and initial dynamic Markdown viewer (`docs/module.html`). *(The temporary v3 local web dashboard was later removed in v4.)*
+- **v4.0.1 (2026-12):** Embedded `modules/winbatched/scripts/` into `winbatched.exe` (`embed.FS`) + bundled `scripts/` in the release ZIP for full standalone parity, and updated `juice add` / dashboard wording to show `Downloading`/`Downloaded` when fetching release assets.
 - **v4.0.0 (2026-12):** Full migration to native Go + Bubble Tea monorepo; consolidated 7 sibling repos + 6 built-in tools into `modules/`; introduced `pkg/juicekit/`, SQLite telemetry, unified `-help` TUI, `release.yml`, `highContext` Oh My Posh themes, complete v4 docs site with offline `catalog-bundle.js`, `DOCBOOK.md`, and full repo governance files.
 
 ---

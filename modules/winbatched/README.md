@@ -2,7 +2,7 @@
 
 Deduplicated Windows `.bat` / `.ps1` automation toolkit with a Bubble Tea launcher, live source & risk preview badges, and instant native Go `sys`, `net`, and `tools` diagnostics (`<5ms`).
 
-> Part of [**TheSecretJuice v4**](../../README.md) · **Platform:** Windows only · **Binary:** `winbatched.exe` · **Alias:** `wb` · **Bundled Scripts:** [`scripts/`](scripts/)
+> Part of [**TheSecretJuice v4**](../../README.md) · **Platform:** Windows only · **Binary:** `winbatched.exe` · **Alias:** `wb` · **Bundled Scripts:** [`scripts/`](scripts/) *(embedded inside `winbatched.exe` for standalone/no-clone use)*
 
 ## Commands
 

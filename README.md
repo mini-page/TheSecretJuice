@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>💉 TheSecretJuice <sup style="font-size:0.5em">v4.0.0</sup></h1>
+<h1>💉 TheSecretJuice <sup style="font-size:0.5em">v4.0.1</sup></h1>
 
 <p><strong>Native Go + Bubble Tea TUI Monorepo &amp; Plugin OS — Zero Web, Zero Bloat.</strong></p>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/mini-page/TheSecretJuice/releases"><img src="https://img.shields.io/badge/release-v4.0.0-e91e63?style=for-the-badge&logo=github" alt="Release v4.0.0"></a>
+  <a href="https://github.com/mini-page/TheSecretJuice/releases"><img src="https://img.shields.io/badge/release-v4.0.1-e91e63?style=for-the-badge&logo=github" alt="Release v4.0.1"></a>
   <a href="https://go.dev/"><img src="https://img.shields.io/badge/Go-1.26.4-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="Go 1.26.4"></a>
   <a href="https://github.com/charmbracelet/bubbletea"><img src="https://img.shields.io/badge/TUI-Bubble%20Tea-9C27B0?style=for-the-badge" alt="Bubble Tea TUI"></a>
   <a href="https://mini-page.github.io/TheSecretJuice/"><img src="https://img.shields.io/badge/Zero-Web%20Runtime-10B981?style=for-the-badge" alt="Zero Web Runtime"></a>
@@ -77,7 +77,7 @@ Every guide and module has **both** a live GitHub Pages web page **and** an indi
 | **🎛️ Presets & Configs** | Terminal `settings.json`, TUI palettes & profile templates | [Web Presets](https://mini-page.github.io/TheSecretJuice/presets.html) | [`docs/presets.html`](docs/presets.html) |
 | **🏗️ Repo Structure** | Monorepo tree, `pkg/juicekit` SDK, plugins & data paths | [Web Structure](https://mini-page.github.io/TheSecretJuice/structure.html) | [`docs/structure.html`](docs/structure.html) |
 | **🤝 Contribute** | How to scaffold Go modules, update docs & submit PRs | [Web Contribute](https://mini-page.github.io/TheSecretJuice/contribute.html) | [`docs/contribute.html`](docs/contribute.html) |
-| **📜 Changelog** | Release timeline from v2.0 → v3.1 → v4.0.0 | [Web Changelog](https://mini-page.github.io/TheSecretJuice/changelog.html) | [`docs/changelog.html`](docs/changelog.html) |
+| **📜 Changelog** | Release timeline from v2.0 → v3.1 → v4.0.1 | [Web Changelog](https://mini-page.github.io/TheSecretJuice/changelog.html) | [`docs/changelog.html`](docs/changelog.html) |
 
 <details>
 <summary><strong>💡 Opening the HTML docs locally (double-click <code>file://</code> OR local HTTP server)</strong></summary>
@@ -96,7 +96,7 @@ Every guide and module has **both** a live GitHub Pages web page **and** an indi
 Pick the option that fits you best — all binaries are published by [`.github/workflows/release.yml`](.github/workflows/release.yml) with SHA-256 `checksums.txt`.
 
 ### 1️⃣ Option A — Full Windows Bundle *(Easiest)*
-1. Download **`TheSecretJuice-v4.0.0-windows-amd64.zip`** from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
+1. Download **`TheSecretJuice-v4.0.1-windows-amd64.zip`** from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
 2. Unzip it anywhere (e.g. `C:\Users\<you>\.juice\bin\`).
 3. Run **`.\juice.exe`** to open the 5-tab Bubble Tea Control Center.
 
@@ -397,7 +397,7 @@ TheSecretJuice/
 ├── SECURITY.md                 # Vulnerability reporting & v4 security guarantees
 ├── CODE_OF_CONDUCT.md          # Community standards
 ├── SUPPORT.md                  # Help, diagnostics & support channels
-├── CHANGELOG.md                # Full release history (v2.0 → v4.0.0)
+├── CHANGELOG.md                # Full release history (v2.0 → v4.0.1)
 ├── memory.md                   # Durable v4 repository memory & design rules
 ├── Reports/                    # INDEX.md · PROJECT_STATUS.md · V4_MIGRATION_REPORT.md · Website/
 ├── conductor/                  # Roadmaps & planning notes
@@ -470,7 +470,7 @@ They are still preserved inside [`docs/modules/*-enhance.md`](docs/modules/) and
 | **[`SECURITY.md`](SECURITY.md)** | Vulnerability disclosure, SHA-256 verification & safety guarantees |
 | **[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)** | Community behavior expectations |
 | **[`SUPPORT.md`](SUPPORT.md)** | Diagnostics, troubleshooting & where to ask for help |
-| **[`CHANGELOG.md`](CHANGELOG.md)** | Complete changelog from v2.0 through v4.0.0 |
+| **[`CHANGELOG.md`](CHANGELOG.md)** | Complete changelog from v2.0 through v4.0.1 |
 | **[`memory.md`](memory.md)** | Durable v4 architecture memory, design rules & history |
 | **[`Reports/INDEX.md`](Reports/INDEX.md)** | Reports index, `PROJECT_STATUS.md`, `V4_MIGRATION_REPORT.md` & `Website/` notes |
 

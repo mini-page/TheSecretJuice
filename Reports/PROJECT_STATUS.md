@@ -1,6 +1,6 @@
 # 💉 TheSecretJuice v4 — Project Status & Summary
 
-**Current Version:** `v4.0.0` · **Branch:** `feat/v4-monorepo` · **Last Updated:** `2026-12-31` · **Status:** ✅ Core v4 & Docs Ready for Merge / Release
+**Current Version:** `v4.0.1` · **Branch:** `main` · **Last Updated:** `2026-12-31` · **Status:** ✅ Live on `main` & GitHub Releases
 
 ---
 
@@ -29,7 +29,7 @@
 | `typer` | `typer` | `1.3.0` | Productivity | ON | ✅ Ready |
 | `acllock` | `acllock` | `2.0.0` | Security | ON | ✅ Ready |
 | `syncmaster` | `syncmaster` | `2.0.0` | System | ON | ✅ Ready |
-| `winbatched` | `winbatched` | `2.0.0` | System | ON | ✅ Ready |
+| `winbatched` | `winbatched` | `2.0.1` | System | ON | ✅ Ready |
 | `git` | `jgit` | `2.0.0` | Dev | ON | ✅ Ready |
 | `nav` | `jnav` | `2.0.0` | Productivity | ON | ✅ Ready |
 | `fzf` | `jfzf` | `2.0.0` | Productivity | ON | ✅ Ready |

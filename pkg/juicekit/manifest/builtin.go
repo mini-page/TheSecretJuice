@@ -42,7 +42,7 @@ func BuiltinCatalog() []ModuleManifest {
 			Help: HelpSpec{Title: "SyncMaster v2 — Robocopy Sync TUI", Tagline: "Multi-threaded sync with saved profiles", Usage: "syncmaster [tui | oneway | mirror | twoway | restore | profiles | drives]"},
 		},
 		{
-			Name: "winbatched", Version: "2.0.0", Category: "System", Binary: "winbatched",
+			Name: "winbatched", Version: "2.0.1", Category: "System", Binary: "winbatched",
 			Description: "Grouped Windows toolkit TUI with risk previews + instant native sys/net/tools probes",
 			Commands: []string{"winbatched", "sys", "net", "tools"}, Aliases: []string{"wb"}, RiskLevel: "warning", DefaultEnabled: true, BuildPkg: "./cmd/winbatched",
 			Help: HelpSpec{Title: "WinBatched v2", Tagline: "Native sys/net/tools + Windows script launcher", Usage: "winbatched [tui | sys | net | tools | list | <script>]"},

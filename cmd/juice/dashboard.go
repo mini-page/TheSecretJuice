@@ -203,7 +203,11 @@ func (m dashModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				bin, dur, err := buildModule(rt.Manifest, m.repoRoot, deploy)
 				if err != nil {
 					msg := strings.Split(strings.TrimSpace(err.Error()), "\n")[0]
-					m.notice = fmt.Sprintf("Build failed (%s): %s", rt.Manifest.Name, msg)
+					verb := "Build"
+					if rt.Manifest.Dir == "" {
+						verb = "Download"
+					}
+					m.notice = fmt.Sprintf("%s failed (%s): %s", verb, rt.Manifest.Name, msg)
 				} else {
 					m.cfg.RegisterBin(rt.Manifest.Name, bin)
 					_ = m.cfg.Save()
@@ -211,7 +215,11 @@ func (m dashModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 						_ = m.tel.RecordHealth(checkModuleHealth(rt.Manifest, bin))
 					}
 					m.refresh()
-					m.notice = fmt.Sprintf("Built %s in %s", rt.Manifest.Name, theme.HumanDuration(float64(dur.Milliseconds())))
+					verb := "Built"
+					if rt.Manifest.Dir == "" {
+						verb = "Downloaded"
+					}
+					m.notice = fmt.Sprintf("%s %s in %s", verb, rt.Manifest.Name, theme.HumanDuration(float64(dur.Milliseconds())))
 				}
 			}
 		case "t":

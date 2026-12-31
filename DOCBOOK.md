@@ -1,6 +1,6 @@
 # 📘 TheSecretJuice v4 — Official Docbook
 
-**Version:** `v4.0.0` · **License:** MIT (`Copyright (c) 2025-2026 mini-page`) · **Web Docbook:** [`docs/docbook.html`](docs/docbook.html) · [GitHub Pages](https://mini-page.github.io/TheSecretJuice/docbook.html)
+**Version:** `v4.0.1` · **License:** MIT (`Copyright (c) 2025-2026 mini-page`) · **Web Docbook:** [`docs/docbook.html`](docs/docbook.html) · [GitHub Pages](https://mini-page.github.io/TheSecretJuice/docbook.html)
 
 The single complete handbook for **TheSecretJuice v4** — covering concepts, installation, the Control Center, all 13 modules, presets, themes, plugins, repository layout, telemetry, security, troubleshooting, and governance.
 
@@ -37,7 +37,7 @@ The single complete handbook for **TheSecretJuice v4** — covering concepts, in
 ## 2. Installation & Shell Setup
 
 ### Option A — Full Windows Bundle *(Recommended for Windows)*
-1. Download `TheSecretJuice-v4.0.0-windows-amd64.zip` from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
+1. Download `TheSecretJuice-v4.0.1-windows-amd64.zip` from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
 2. Unzip to a permanent folder (e.g., `C:\Users\<you>\.juice\bin\`).
 3. Run `.\juice.exe`.
 
@@ -109,7 +109,7 @@ Press `/` or `Ctrl+K` anywhere inside the dashboard to open the command palette.
 | `juice plugin create <name>` | Scaffold new standalone + Juice module |
 | `juice shell init pwsh\|bash\|zsh` | Emit fast shim script for enabled modules only |
 | `juice theme <juice\|nord\|catppuccin>` | Switch TUI palette |
-| `juice version` | Print `TheSecretJuice v4.0.0` |
+| `juice version` | Print `TheSecretJuice v4.0.1` |
 
 ---
 
@@ -244,6 +244,6 @@ Every `juice.module.json` declares `name`, `version`, `category`, `description`,
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Community behavior standards |
 | [`SUPPORT.md`](SUPPORT.md) | Getting help & filing issues |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to build modules, update docs & submit PRs |
-| [`CHANGELOG.md`](CHANGELOG.md) | Version history (`v2.0` → `v4.0.0`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Version history (`v2.0` → `v4.0.1`) |
 | [`memory.md`](memory.md) | Durable architecture memory & design rules |
 | [`Reports/INDEX.md`](Reports/INDEX.md) | Reports, migration checklist & website overview |

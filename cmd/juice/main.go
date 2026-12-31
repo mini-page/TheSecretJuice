@@ -20,7 +20,7 @@ import (
 	"github.com/mini-page/TheSecretJuice/pkg/juicekit/theme"
 )
 
-const juiceVersion = "4.0.0"
+const juiceVersion = "4.0.1"
 
 func main() {
 	os.Exit(run(os.Args[1:]))
@@ -270,7 +270,11 @@ func cmdAdd(repoRoot string, cfg *state.Config, tel *telemetry.Store, args []str
 	deployDir := resolveDeployBinDir(repoRoot)
 	failed := 0
 	for _, rt := range targets {
-		fmt.Printf("  Building %-14s ... ", rt.Manifest.Name)
+		verb := "Building"
+		if rt.Manifest.Dir == "" {
+			verb = "Downloading"
+		}
+		fmt.Printf("  %-11s %-14s ... ", verb, rt.Manifest.Name)
 		bin, dur, err := buildModule(rt.Manifest, repoRoot, deployDir)
 		if err != nil {
 			fmt.Printf("FAIL\n%v\n", err)

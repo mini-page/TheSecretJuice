@@ -4,7 +4,7 @@
 #   - Full wrapper bundle ZIP (TheSecretJuice-v<ver>-windows-amd64.zip) with juice.exe + all tools
 #   - SHA-256 checksums.txt for every release asset
 param(
-    [string]$Version = '4.0.0',
+    [string]$Version = '4.0.1',
     [string]$OutDir  = '',
     [switch]$CrossPlatform
 )
@@ -72,9 +72,10 @@ foreach ($plat in $platforms) {
     }
 }
 
-# Add shell hook & README into the full all-in-one wrapper bundle ZIP
+# Add shell hook, winbatched scripts & README into the full all-in-one wrapper bundle ZIP
 Copy-Item -LiteralPath (Join-Path $root 'shell\juice.ps1') -Destination (Join-Path $winBundleDir 'juice.ps1') -Force
 Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination (Join-Path $winBundleDir 'README.md') -Force
+Copy-Item -LiteralPath (Join-Path $root 'modules\winbatched\scripts') -Destination (Join-Path $winBundleDir 'scripts') -Recurse -Force
 $bundleZip = Join-Path $OutDir "TheSecretJuice-v$Version-windows-amd64.zip"
 Compress-Archive -Path "$winBundleDir\*" -DestinationPath $bundleZip -Force
 Remove-Item -LiteralPath $winBundleDir -Recurse -Force

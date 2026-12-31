@@ -6,6 +6,15 @@ All notable changes to **TheSecretJuice** are documented here. This project loos
 
 ---
 
+## [4.0.1] — 2026-12-31
+
+### Fixed
+- **Self-contained `winbatched` (`v2.0.1`):** Embedded all 27 files from `modules/winbatched/scripts/` directly into `winbatched.exe` via `embed.FS` (auto-extracted to `~/.juice/winbatched-scripts/2.0.1/` when no repo or adjacent `scripts/` folder exists) and also bundled `scripts/` inside `TheSecretJuice-v4.0.1-windows-amd64.zip`. Standalone `winbatched list` and the TUI script launcher now work 100% with no cloned repository.
+- **Standalone UX wording (`cmd/juice`):** `juice add` and dashboard `i`/`u` actions now print `Downloading` / `Downloaded` / `Download failed` when fetching from GitHub Releases (no local repo), and `Building` / `Built` / `Build failed` when compiling from source.
+- **CI test coverage:** Added `modules/winbatched/cmd/winbatched` embedded-script extraction test to `.github/workflows/release.yml`.
+
+---
+
 ## [4.0.0] — 2026-12-31
 
 ### Added
