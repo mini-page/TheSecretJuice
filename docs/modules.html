@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <meta name="description" content="Explore TheSecretJuice modules and Juice Packs. Interactive PowerShell steroids for your CLI workflow.">
-  <meta name="keywords" content="PowerShell modules, CLI enhancements, terminal tools, developer productivity">
-  
-  <title>Modules - TheSecretJuice</title>
+  <meta name="description" content="Browse all 13 native Go + Bubble Tea modules, guides, presets, and legacy PowerShell packs in TheSecretJuice v4.">
+  <title>Modules &amp; Docs — TheSecretJuice v4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -22,75 +19,71 @@
         <span class="navbar-icon">💉</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
-        <li><a href="modules.html" class="active">Modules</a></li>
-        <li><a href="installation.html">Installation</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="themes.html">Themes</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
         </a></li>
       </ul>
     </div>
   </nav>
 
-  <div style="max-width: 1400px; margin: 0 auto; padding: 4rem 2rem;">
-    <div style="text-align: center; margin-bottom: 4rem;">
-      <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem;">
-        Available <span class="gradient-text">Steroids</span>
+  <main style="max-width: 1400px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <header style="text-align: center; margin-bottom: 3rem;">
+      <h1 style="font-size: 3.25rem; font-weight: 900; margin-bottom: 0.75rem;">
+        Modules, <span class="gradient-text">Guides &amp; Docs</span>
       </h1>
-      <p style="font-size: 1.25rem; color: var(--text-dim); max-width: 700px; margin: 0 auto;">
-        Browse our collection of standalone modules and bundled Juice Packs. 
-        Interactive, safe, and built for modern terminals.
+      <p style="font-size: 1.15rem; color: var(--text-dim); max-width: 720px; margin: 0 auto;">
+        Explore all 13 standalone Go modules, the <code>juice</code> Control Center, architecture/plugin/preset guides, and legacy v2/v3 PowerShell packs.
       </p>
-    </div>
+    </header>
 
     <!-- Search & Filter -->
-    <div class="glass" style="padding: 1.5rem; border-radius: 16px; margin-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
-      <div style="flex: 1; position: relative; min-width: 300px;">
-        <i class="fas fa-search" style="position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%); color: var(--text-dimmer);"></i>
-        <input type="text" id="searchInput" placeholder="Search modules, packs, or commands..." 
-               style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem 0.75rem 3rem; color: var(--text); outline: none; transition: border-color 0.3s;"
+    <div class="glass" style="padding: 1.25rem 1.5rem; border-radius: 16px; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+      <div style="flex: 1; position: relative; min-width: 260px;">
+        <i class="fas fa-search" style="position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--text-dimmer);"></i>
+        <input type="text" id="searchInput" placeholder="Search modules, commands, aliases, or keywords..."
+               style="width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem 0.7rem 2.75rem; color: var(--text); outline: none;"
                onfocus="this.style.borderColor='var(--primary)'" onblur="this.style.borderColor='var(--border)'">
       </div>
-      <div style="display: flex; gap: 0.5rem;">
-        <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="filterModules('all')">All</button>
-        <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="filterModules('pack')">Packs Only</button>
-        <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="filterModules('module')">Modules Only</button>
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-sm" data-filter="all" onclick="filterModules('all')">All</button>
+        <button class="btn btn-outline btn-sm" data-filter="module" onclick="filterModules('module')">v4 Go Modules</button>
+        <button class="btn btn-outline btn-sm" data-filter="preset" onclick="filterModules('preset')">Guides &amp; Presets</button>
+        <button class="btn btn-outline btn-sm" data-filter="pack" onclick="filterModules('pack')">Legacy PS Packs</button>
       </div>
     </div>
 
-    <div id="modulesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 2rem;">
-      <!-- Modules loaded by app.js -->
-    </div>
-  </div>
+    <p id="resultsCount" style="color: var(--text-dimmer); font-size: 0.88rem; margin-bottom: 1.5rem;"></p>
+
+    <div id="modulesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem;"></div>
+  </main>
 
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank"><i class="fas fa-bug"></i> Report Issue</a>
+        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="installation.html"><i class="fas fa-download"></i> Install</a>
+        <a href="structure.html"><i class="fas fa-sitemap"></i> Structure</a>
+        <a href="changelog.html"><i class="fas fa-clock-rotate-left"></i> Changelog</a>
+        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank" rel="noopener noreferrer"><i class="fas fa-bug"></i> Issues</a>
       </div>
-      <p class="footer-copyright">© 2025 TheSecretJuice. MIT License.</p>
+      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
     </div>
   </footer>
 
+  <script src="assets/data/catalog-bundle.js"></script>
   <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
-  <script>
-    // Local filtering extension
-    function filterModules(type) {
-      const container = document.getElementById('modulesContainer');
-      let filtered = modulesData;
-      
-      if (type === 'pack') {
-        filtered = modulesData.filter(m => m.isPack === true);
-      } else if (type === 'module') {
-        filtered = modulesData.filter(m => m.isPack !== true);
-      }
-      
-      displayModules(filtered);
-    }
-  </script>
 </body>
 </html>

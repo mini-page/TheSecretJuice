@@ -1,0 +1,29 @@
+name: Feature Request
+description: Suggest a new module, preset, theme, or enhancement for TheSecretJuice v4
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem / Idea
+      description: What problem does this solve or what tool/workflow should be added?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New Go module / plugin
+        - Existing module enhancement
+        - Control Center (`juice`)
+        - Presets / Oh My Posh themes
+        - Documentation / Docbook
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Proposed CLI / TUI Behavior (optional)
+      placeholder: "Commands, flags, aliases, or expected layout..."

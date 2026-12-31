@@ -3,62 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="TheSecretJuice - PowerShell steroids for your favorite command-line tools. Interactive, colorful, user-friendly CLI enhancements for yt-dlp, robocopy, navigation, and more.">
-  <meta name="keywords" content="PowerShell, CLI, command-line, yt-dlp, robocopy, zoxide, eza, interactive shell, terminal enhancement, PowerShell modules, developer tools">
+
+  <meta name="description" content="TheSecretJuice v4 — Native Go + Bubble Tea TUI monorepo & plugin OS. 13 standalone CLI tools, unified interactive TUI help, SQLite telemetry, and zero-web Control Center.">
+  <meta name="keywords" content="TheSecretJuice, Go, Bubble Tea, TUI, CLI, Windows, PowerShell, Linux, macOS, Oh My Posh, monorepo, developer tools">
   <meta name="author" content="mini-page">
   <meta name="robots" content="index, follow">
   <meta name="language" content="English">
-  
-  <!-- Open Graph / Facebook -->
+
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mini-page.github.io/TheSecretJuice/">
-  <meta property="og:title" content="TheSecretJuice - PowerShell CLI Enhancements">
-  <meta property="og:description" content="Transform boring CLI tools into interactive, colorful, user-friendly experiences. Say goodbye to cryptic flags and hello to intuitive menus.">
-  <meta property="og:image" content="https://mini-page.github.io/TheSecretJuice/assets/og-image.png">
-  
-  <!-- Twitter -->
+  <meta property="og:title" content="TheSecretJuice v4 — Native Go TUI Monorepo & Plugin OS">
+  <meta property="og:description" content="13 independent standalone Go + Bubble Tea CLI tools orchestrated by a fast zero-web terminal Control Center.">
+
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://mini-page.github.io/TheSecretJuice/">
-  <meta property="twitter:title" content="TheSecretJuice - PowerShell CLI Enhancements">
-  <meta property="twitter:description" content="Transform boring CLI tools into interactive, colorful, user-friendly experiences.">
-  <meta property="twitter:image" content="https://mini-page.github.io/TheSecretJuice/assets/og-image.png">
-  
-  <!-- Canonical URL -->
+  <meta property="twitter:title" content="TheSecretJuice v4 — Native Go TUI Monorepo & Plugin OS">
+  <meta property="twitter:description" content="13 independent standalone Go + Bubble Tea CLI tools orchestrated by a fast zero-web terminal Control Center.">
+
   <link rel="canonical" href="https://mini-page.github.io/TheSecretJuice/">
-  
-  <title>TheSecretJuice - PowerShell CLI Enhancements</title>
-  
-  <!-- Tailwind CSS CDN -->
+  <title>TheSecretJuice v4 — Native Go TUI Monorepo &amp; Plugin OS</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Custom CSS -->
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/scrollbar.css">
-  
-  <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>">
-  
-  <!-- Structured Data (JSON-LD) -->
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
     "name": "TheSecretJuice",
-    "description": "PowerShell steroids for your favorite command-line tools. Interactive, colorful, user-friendly CLI enhancements.",
+    "version": "4.0.0",
+    "description": "Native Go + Bubble Tea TUI monorepo and plugin OS with 13 standalone CLI tools, unified interactive TUI help, and SQLite telemetry.",
     "url": "https://mini-page.github.io/TheSecretJuice/",
     "codeRepository": "https://github.com/mini-page/TheSecretJuice",
-    "programmingLanguage": "PowerShell",
-    "author": {
-      "@type": "Person",
-      "name": "mini-page",
-      "url": "https://github.com/mini-page"
-    },
+    "programmingLanguage": ["Go", "PowerShell"],
+    "author": { "@type": "Person", "name": "mini-page", "url": "https://github.com/mini-page" },
     "license": "https://opensource.org/licenses/MIT",
     "operatingSystem": ["Windows", "Linux", "macOS"],
     "applicationCategory": "DeveloperApplication"
@@ -66,404 +48,299 @@
   </script>
 </head>
 <body>
-  
-  <!-- Navbar -->
   <nav class="navbar">
     <div class="navbar-container">
       <a href="index.html" class="navbar-brand">
         <span class="navbar-icon">💉</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
-      
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="modules.html">Modules</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
         <li><a href="themes.html">Themes</a></li>
-        <li><a href="installation.html">Installation</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
         </a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="hero">
-    <div style="max-width: 1400px; margin: 0 auto;">
+    <div style="max-width: 1120px; margin: 0 auto;">
+      <div style="margin-bottom: 1.25rem; display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap;">
+        <span class="badge badge-primary">v4.0.0 Native Go</span>
+        <span class="badge badge-secondary">Bubble Tea TUI</span>
+        <span class="badge badge-success">Zero Web</span>
+      </div>
       <h1 class="hero-title">
-        <span class="gradient-text">PowerShell Steroids</span><br>
-        for CLI Tools
+        <span class="gradient-text">TheSecretJuice v4</span><br>
+        Native TUI Monorepo &amp; Plugin OS
       </h1>
       <p class="hero-subtitle">
-        Transform boring command-line tools into interactive, colorful, user-friendly experiences.
-        Pick the Juice Packs you need and skip the rest.
+        A fast, zero-web <strong>Go + Bubble Tea</strong> terminal ecosystem where every tool lives in its own
+        independent <code>modules/</code> folder, works <strong>100% standalone OR via <code>juice</code></strong>,
+        and shares unified TUI help &amp; SQLite telemetry.
       </p>
       <div class="hero-buttons">
-        <button class="btn btn-primary" onclick="window.location.href='installation.html'">
+        <a class="btn btn-primary" href="installation.html">
           <i class="fas fa-download"></i> Quick Install
-        </button>
-        <button class="btn btn-outline" onclick="window.location.href='modules.html'">
-          <i class="fas fa-puzzle-piece"></i> Browse Modules
-        </button>
+        </a>
+        <a class="btn btn-secondary" href="modules.html">
+          <i class="fas fa-cubes"></i> Browse All Modules
+        </a>
+        <a class="btn btn-outline" href="structure.html">
+          <i class="fas fa-sitemap"></i> Repo Structure
+        </a>
       </div>
     </div>
   </section>
 
-
-  <!-- Features Section -->
+  <!-- Core Features -->
   <section style="max-width: 1400px; margin: 0 auto; padding: 0 2rem;">
     <div class="feature-grid">
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-palette"></i>
-        </div>
-        <h3 class="feature-title">Interactive Menus</h3>
-        <p class="feature-description">No more memorizing cryptic flags. Beautiful, colorful menus guide you through every option.</p>
+        <div class="feature-icon"><i class="fas fa-microchip"></i></div>
+        <h3 class="feature-title">Native Static Go</h3>
+        <p class="feature-description">Single compiled binaries (<code>CGO_ENABLED=0</code>) with fast startup and zero Python, Node.js, or web runtime.</p>
       </div>
-      
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-cookie-bite"></i>
-        </div>
-        <h3 class="feature-title">Smart Features</h3>
-        <p class="feature-description">Cookie support, download archives, error detection, and intelligent defaults.</p>
+        <div class="feature-icon"><i class="fas fa-gauge-high"></i></div>
+        <h3 class="feature-title">5-Tab Control Center</h3>
+        <p class="feature-description">Run <code>juice</code> for Overview, Modules, Timings &amp; Graphs, Doctor &amp; Pending, and Logs &amp; Scans right in your terminal.</p>
       </div>
-      
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-bolt"></i>
-        </div>
-        <h3 class="feature-title">Quick Aliases</h3>
-        <p class="feature-description">One-line commands for common tasks. Save time with powerful shortcuts.</p>
+        <div class="feature-icon"><i class="fas fa-circle-question"></i></div>
+        <h3 class="feature-title">Unified TUI Help</h3>
+        <p class="feature-description"><code>&lt;tool&gt; -help</code> and <code>juice-help &lt;tool&gt;</code> open the same interactive Bubble Tea help menu (auto plain/JSON for pipes).</p>
       </div>
-      
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-save"></i>
-        </div>
-        <h3 class="feature-title">Settings Memory</h3>
-        <p class="feature-description">Save your preferences once, skip repetitive prompts forever.</p>
+        <div class="feature-icon"><i class="fas fa-cubes"></i></div>
+        <h3 class="feature-title">Standalone Modules</h3>
+        <p class="feature-description">Every folder under <code>modules/&lt;name&gt;/</code> has its own <code>go.mod</code> and <code>juice.module.json</code> — build or run independently.</p>
       </div>
-      
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-rainbow"></i>
-        </div>
-        <h3 class="feature-title">Beautiful UI</h3>
-        <p class="feature-description">Colorful, emoji-rich interfaces that make CLI tools feel modern.</p>
+        <div class="feature-icon"><i class="fas fa-database"></i></div>
+        <h3 class="feature-title">SQLite Telemetry</h3>
+        <p class="feature-description">Real avg/p95 latencies, error rates, boot timing trends, 14-day activity bar charts, and PDFy scan history in <code>~/.juice/juice.db</code>.</p>
       </div>
-      
       <div class="feature-item glass">
-        <div class="feature-icon">
-          <i class="fas fa-shield-alt"></i>
-        </div>
-        <h3 class="feature-title">Error Detection</h3>
-        <p class="feature-description">Smart error messages with automatic fix suggestions.</p>
+        <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3 class="feature-title">SHA-256 Verified</h3>
+        <p class="feature-description">Every release publishes standalone binaries, a full Windows ZIP bundle, and <code>checksums.txt</code> verified automatically by <code>juice add</code>.</p>
       </div>
     </div>
   </section>
 
   <!-- Quick Stats -->
   <section style="max-width: 1400px; margin: 4rem auto; padding: 3rem 2rem; text-align: center;" class="glass-strong">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem;">
       <div>
-        <div style="font-size: 3rem; font-weight: 900; color: var(--primary); margin-bottom: 0.5rem;">15+</div>
-        <div style="color: var(--text-dim); font-weight: 600;">Enhancement Modules</div>
+        <div style="font-size: 3rem; font-weight: 900; color: var(--primary); margin-bottom: 0.35rem;">13</div>
+        <div style="color: var(--text-dim); font-weight: 600;">Standalone Go Modules</div>
       </div>
       <div>
-        <div style="font-size: 3rem; font-weight: 900; color: var(--secondary); margin-bottom: 0.5rem;">60+</div>
-        <div style="color: var(--text-dim); font-weight: 600;">Powerful Commands</div>
+        <div style="font-size: 3rem; font-weight: 900; color: var(--secondary); margin-bottom: 0.35rem;">0</div>
+        <div style="color: var(--text-dim); font-weight: 600;">Web Servers Needed</div>
       </div>
       <div>
-        <div style="font-size: 3rem; font-weight: 900; color: var(--accent); margin-bottom: 0.5rem;">100%</div>
-        <div style="color: var(--text-dim); font-weight: 600;">Open Source</div>
+        <div style="font-size: 3rem; font-weight: 900; color: var(--accent); margin-bottom: 0.35rem;">3</div>
+        <div style="color: var(--text-dim); font-weight: 600;">OS Targets (Win/Linux/macOS)</div>
+      </div>
+      <div>
+        <div style="font-size: 3rem; font-weight: 900; color: var(--success); margin-bottom: 0.35rem;">2</div>
+        <div style="color: var(--text-dim); font-weight: 600;">Oh My Posh Themes</div>
       </div>
     </div>
   </section>
 
-
-  <!-- Why TheSecretJuice -->
-  <section style="max-width: 900px; margin: 4rem auto; padding: 0 2rem;">
-    <h2 style="font-size: 2.5rem; font-weight: 900; text-align: center; margin-bottom: 3rem;">
-      <span class="gradient-text">Why TheSecretJuice?</span>
+  <!-- The Muscle Rack (In-Repo Modules) -->
+  <section style="max-width: 1320px; margin: 4rem auto; padding: 0 2rem;">
+    <h2 style="font-size: 2.35rem; font-weight: 900; text-align: center; margin-bottom: 0.75rem;">
+      <span class="gradient-text">The Muscle Rack</span> (In-Repo Modules)
     </h2>
-    
-    <div class="glass" style="padding: 2rem; margin-bottom: 2rem;">
-      <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text);">
-        <i class="fas fa-times-circle" style="color: var(--error);"></i> Before
-      </h3>
-      <div class="code-block">
-        <pre><code>yt-dlp --cookies-from-browser chrome --user-agent "Mozilla..." \
-  -f "bestvideo[ext=mp4]+bestaudio" \
-  --download-archive archive.txt \
-  -o "~/Downloads/%(title)s.%(ext)s" "URL"</code></pre>
+    <p style="text-align: center; color: var(--text-dim); max-width: 760px; margin: 0 auto 2.5rem;">
+      Previously separate repositories — now consolidated into independent <code>modules/</code> folders inside this monorepo.
+      Every muscle builds &amp; runs 100% standalone or via <code>juice add &lt;name&gt;</code>.
+    </p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.25rem;">
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #ef4444; font-weight: 700; margin-bottom: 0.4rem;">🔒 acllock</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Windows NTFS ACL file/folder lock manager with JSON backups, audit logs &amp; safe recovery TUI.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=acllock&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/acllock" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/acllock/</a>
+        </div>
       </div>
-    </div>
-    
-    <div class="glass" style="padding: 2rem;">
-      <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; color: var(--text);">
-        <i class="fas fa-check-circle" style="color: var(--success);"></i> After
-      </h3>
-      <div class="code-block">
-        <pre><code>yt-dlp "URL"  # Interactive prompts guide you</code></pre>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #3b82f6; font-weight: 700; margin-bottom: 0.4rem;">🧰 winbatched</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Grouped <code>.bat</code>/<code>.ps1</code> Windows toolkit with risk previews + instant native <code>sys</code>/<code>net</code>/<code>tools</code> probes.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=winbatched&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/winbatched" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/winbatched/</a>
+        </div>
       </div>
-      <p style="margin-top: 1rem; color: var(--text-dim);">Or even simpler:</p>
-      <div class="code-block">
-        <pre><code>yt-video "URL"  # One command, done!</code></pre>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #f59e0b; font-weight: 700; margin-bottom: 0.4rem;">⚡ sniprun (snips)</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Zoxide-style command snippet runner, frecency DB &amp; offline static safety checks.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=sniprun&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/sniprun" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/sniprun/</a>
+        </div>
+      </div>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #10b981; font-weight: 700; margin-bottom: 0.4rem;">⌨️ typer</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Offline-first Bubble Tea typing speed game, themes &amp; trouble-key analytics.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=typer&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/typer" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/typer/</a>
+        </div>
+      </div>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #8b5cf6; font-weight: 700; margin-bottom: 0.4rem;">📖 mean (mean-cli)</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Terminal Dictionary OS, A–Z browser, multi-source fallbacks, Leitner SRM &amp; word games.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=mean&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/mean" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/mean/</a>
+        </div>
+      </div>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #14b8a6; font-weight: 700; margin-bottom: 0.4rem;">🔄 syncmaster</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Robocopy sync manager TUI (One-Way, Mirror, Two-Way, Restore) with profiles &amp; dry-run.</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=syncmaster&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/syncmaster" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/syncmaster/</a>
+        </div>
+      </div>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #84cc16; font-weight: 700; margin-bottom: 0.4rem;">☣️ pdfy</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;">Native multi-format static malware &amp; threat analyzer (PDF, Office, ZIP, scripts, PE/LNK, images).</p>
+        </div>
+        <div class="muscle-links">
+          <a href="module.html?name=pdfy&amp;type=module"><i class="fas fa-book-open"></i> Docs</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules/pdfy" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/pdfy/</a>
+        </div>
+      </div>
+
+      <div class="glass muscle-card">
+        <div>
+          <h3 style="color: #e91e63; font-weight: 700; margin-bottom: 0.4rem;">➕ 6 Built-In Modules</h3>
+          <p style="color: var(--text-dim); font-size: 0.9rem;"><code>git</code> (<code>jgit</code>), <code>nav</code> (<code>jnav</code>), <code>fzf</code> (<code>jfzf</code>), <code>cipher</code> (<code>jcipher</code>), <code>ytdlp</code> (<code>jytdlp</code>), and <code>profile</code> (<code>jprofile</code>).</p>
+        </div>
+        <div class="muscle-links">
+          <a href="modules.html?type=module"><i class="fas fa-cubes"></i> View All 13</a>
+          <a href="https://github.com/mini-page/TheSecretJuice/tree/main/modules" target="_blank" rel="noopener noreferrer"><i class="fas fa-folder-open"></i> modules/</a>
+        </div>
       </div>
     </div>
   </section>
 
-
-  <!-- Available Tools -->
-  <section style="max-width: 1400px; margin: 4rem auto; padding: 0 2rem;">
-    <h2 style="font-size: 2.5rem; font-weight: 900; text-align: center; margin-bottom: 3rem;">
-      <span class="gradient-text">Available Tools</span>
+  <!-- Presets, Themes & Plugins -->
+  <section style="max-width: 1320px; margin: 4rem auto; padding: 0 2rem;">
+    <h2 style="font-size: 2.25rem; font-weight: 900; text-align: center; margin-bottom: 2.5rem;">
+      <span class="gradient-text">Ecosystem &amp; Foundations</span>
     </h2>
-    
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
-      <!-- yt-dlp-enhance -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
       <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-video" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">yt-dlp-enhance</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Download videos/audio with menus, cookies, archives</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-primary">yt-dlp</span>
-          <span class="badge badge-primary">yt-video</span>
-        </div>
-        <a href="module.html?name=yt-dlp-enhance" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-book"></i> View Docs
-        </a>
+        <div style="font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--primary);"><i class="fas fa-palette"></i></div>
+        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Oh My Posh Themes</h3>
+        <p style="color: var(--text-dim); margin-bottom: 1.25rem;">One-line remote installable <strong>highContext Dark</strong> &amp; <strong>Neon</strong> powerline prompts — no repo clone required.</p>
+        <a href="themes.html" class="btn btn-secondary btn-sm" style="width:100%;">Explore Themes</a>
       </div>
-      
-      <!-- git-enhance -->
+
       <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-code-branch" style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">git-enhance</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Conventional commits, interactive staging, and branch switching</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-secondary">g</span>
-          <span class="badge badge-secondary">g-status</span>
-          <span class="badge badge-secondary">g-log</span>
-        </div>
-        <a href="module.html?name=git-enhance" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-book"></i> View Docs
-        </a>
+        <div style="font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--secondary);"><i class="fas fa-sliders"></i></div>
+        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Presets &amp; Terminal</h3>
+        <p style="color: var(--text-dim); margin-bottom: 1.25rem;">Windows Terminal <code>settings.json</code>, Juice TUI color palettes, PowerShell config &amp; Master Profile template.</p>
+        <a href="presets.html" class="btn btn-secondary btn-sm" style="width:100%;">View Presets</a>
       </div>
 
-      <!-- fzf-enhance -->
       <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-search" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">fzf-enhance</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Fuzzy search files, processes, and history with previews</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-primary">fz</span>
-          <span class="badge badge-primary">fzf-file</span>
-        </div>
-        <a href="module.html?name=fzf-enhance" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-book"></i> View Docs
-        </a>
+        <div style="font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--accent);"><i class="fas fa-puzzle-piece"></i></div>
+        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Plugin System</h3>
+        <p style="color: var(--text-dim); margin-bottom: 1.25rem;">Scaffold a new standalone + Juice module in seconds with <code>juice plugin create &lt;name&gt;</code> or load external folders.</p>
+        <a href="module.html?name=plugins-guide&amp;type=guide" class="btn btn-secondary btn-sm" style="width:100%;">Plugin Guide</a>
       </div>
-      
-      <!-- robocopy-enhance -->
+
       <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-copy" style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">robocopy-enhance</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Smart file copying with safety reports and presets</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-secondary">robocopy</span>
-          <span class="badge badge-secondary">robo-mirror</span>
-        </div>
-        <a href="module.html?name=robocopy-enhance" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-book"></i> View Docs
-        </a>
-      </div>
-
-      <!-- Security Pack -->
-      <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-shield-alt" style="background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Security Pack</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Easy EFS encryption, secure wiping, and ACL locking</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-primary">cipher</span>
-          <span class="badge badge-primary">lock</span>
-        </div>
-        <a href="module.html?name=Security-Pack&type=pack" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-book"></i> View Docs
-        </a>
-      </div>
-
-      <!-- Visual Enhancements -->
-      <div class="card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-palette" style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Visuals & Presets</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Premium Oh-My-Posh themes and Terminal UI configurations</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge badge-secondary">highContext</span>
-          <span class="badge badge-secondary">Master Profile</span>
-        </div>
-        <a href="themes.html" class="btn btn-secondary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-palette"></i> View Themes
-        </a>
-      </div>
-
-      <!-- Juice Packs -->
-      <div class="card pack-card">
-        <div style="font-size: 3rem; margin-bottom: 1rem;">
-          <i class="fas fa-cubes" style="background: var(--gradient-secondary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
-        </div>
-        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Juice Packs</h3>
-        <p style="color: var(--text-dim); margin-bottom: 1rem;">Bundles for System, Dev, Network, and App management</p>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-          <span class="badge-pack">System</span>
-          <span class="badge-pack">Dev</span>
-          <span class="badge-pack">Net</span>
-        </div>
-        <a href="modules.html?type=pack" class="btn btn-primary" style="display: inline-block; width: 100%; text-align: center;">
-          <i class="fas fa-search"></i> Explore All Packs
-        </a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- v3.0 Roadmap -->
-  <section style="max-width: 1400px; margin: 4rem auto; padding: 4rem 2rem; background: rgba(138, 43, 226, 0.05); border-radius: 24px; border: 1px solid rgba(138, 43, 226, 0.1);">
-    <div style="text-align: center; margin-bottom: 3rem;">
-      <h2 style="font-size: 2.5rem; font-weight: 900;">
-        <span class="gradient-text">The Secret Juice v3.0</span> Roadmap
-      </h2>
-      <p style="color: var(--text-dim); margin-top: 1rem;">The next evolution of the PowerShell CLI ecosystem.</p>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
-      <div class="glass" style="padding: 2rem;">
-        <h4 style="color: var(--primary); font-weight: 800; margin-bottom: 1rem;"><i class="fas fa-microchip"></i> Micro-Core</h4>
-        <p style="color: var(--text-dim); font-size: 0.95rem;">Transitioning to a modular package manager. Install only the steroids you need.</p>
-      </div>
-      <div class="glass" style="padding: 2rem;">
-        <h4 style="color: var(--secondary); font-weight: 800; margin-bottom: 1rem;"><i class="fas fa-brain"></i> Discovery Engine</h4>
-        <p style="color: var(--text-dim); font-size: 0.95rem;">Intelligent tool suggestions (e.g., cat ➜ bat) and predictive terminal history.</p>
-      </div>
-      <div class="glass" style="padding: 2rem;">
-        <h4 style="color: var(--accent); font-weight: 800; margin-bottom: 1rem;"><i class="fas fa-fingerprint"></i> OS Vault</h4>
-        <p style="color: var(--text-dim); font-size: 0.95rem;">Biometric security via Windows Hello for encrypted backups and privileged actions.</p>
-      </div>
-      <div class="glass" style="padding: 2rem;">
-        <h4 style="color: var(--success); font-weight: 800; margin-bottom: 1rem;"><i class="fas fa-tachometer-alt"></i> Zero-Lag Boot</h4>
-        <p style="color: var(--text-dim); font-size: 0.95rem;">Background Runspaces ensure your terminal opens in &lt; 10ms, every single time.</p>
+        <div style="font-size: 2.2rem; margin-bottom: 0.75rem; color: var(--success);"><i class="fas fa-sitemap"></i></div>
+        <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem;">Architecture &amp; Docs</h3>
+        <p style="color: var(--text-dim); margin-bottom: 1.25rem;">Visual map of <code>cmd/juice/</code>, <code>pkg/juicekit/</code>, <code>modules/*</code>, <code>shell/</code>, <code>scripts/</code>, and legacy v2/v3 folders.</p>
+        <a href="structure.html" class="btn btn-secondary btn-sm" style="width:100%;">Inspect Structure</a>
       </div>
     </div>
   </section>
 
   <!-- Quick Start -->
-  <section style="max-width: 900px; margin: 4rem auto; padding: 0 2rem;">
-    <h2 style="font-size: 2.5rem; font-weight: 900; text-align: center; margin-bottom: 3rem;">
-      <span class="gradient-text">Quick Start</span>
+  <section style="max-width: 960px; margin: 4rem auto; padding: 0 2rem;">
+    <h2 style="font-size: 2.25rem; font-weight: 900; text-align: center; margin-bottom: 2rem;">
+      <span class="gradient-text">Quick Start (Build From Source)</span>
     </h2>
-    
     <div class="glass" style="padding: 2rem;">
-      <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem;">
-        <i class="fas fa-bolt" style="color: var(--warning);"></i> One Command Installation
-      </h3>
-      <div class="code-block">
-        <pre><code>iwr https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex</code></pre>
+      <div class="code-block" style="position: relative;">
+        <pre><code>git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice
+.\scripts\install.ps1</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--primary); border:none; color:#fff; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem;">
+          <i class="fas fa-copy"></i> Copy
+        </button>
       </div>
-      
-      <p style="margin-top: 1.5rem; color: var(--text-dim);">Then reload your profile:</p>
+      <p style="margin-top: 1rem; color: var(--text-dim);">Then add the thin cached hook to your <code>$PROFILE</code> and run <code>juice</code>:</p>
       <div class="code-block">
-        <pre><code>. $PROFILE</code></pre>
+        <pre><code>. "C:\path\to\TheSecretJuice\shell\juice.ps1"
+juice          # Open native 5-tab Control Center
+juice-help     # Interactive TUI help for every module</code></pre>
       </div>
-      
-      <p style="margin-top: 1.5rem; color: var(--success); font-weight: 600;">
-        <i class="fas fa-check-circle"></i> Done! Start using your enhanced tools.
+      <p style="margin-top: 1rem; color: var(--text-dim);">
+        Don&apos;t want to compile? Grab prebuilt binaries &amp; ZIP bundles from
+        <a href="https://github.com/mini-page/TheSecretJuice/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        or see <a href="installation.html">all 4 installation options</a>.
       </p>
     </div>
   </section>
 
-  <!-- Connected Standalone Muscles -->
-  <section style="max-width: 1200px; margin: 4rem auto; padding: 0 2rem;">
-    <h2 style="font-size: 2.25rem; font-weight: 900; text-align: center; margin-bottom: 1rem;">
-      <span class="gradient-text">The Muscle Rack</span> (Standalone Sibling Repos)
-    </h2>
-    <p style="text-align: center; color: var(--text-dim); margin-bottom: 2.5rem;">
-      Every muscle works 100% standalone or can be added on demand via <code>juice bar</code> / <code>juice add &lt;muscle&gt;</code>.
-    </p>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem;">
-      <a href="https://github.com/mini-page/asllock" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #ef4444; margin-bottom: 0.35rem;">🔒 asllock</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">NTFS ACL file/folder lock + Credential Manager Vault</p>
-      </a>
-      <a href="https://github.com/mini-page/WinBatched" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #3b82f6; margin-bottom: 0.35rem;">🧰 WinBatched</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Grouped .bat/.ps1 Windows automation + RegyMonitor</p>
-      </a>
-      <a href="https://github.com/mini-page/sniprun" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #f59e0b; margin-bottom: 0.35rem;">⚡ sniprun (snips)</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Zoxide-style command snippet runner &amp; frecency DB</p>
-      </a>
-      <a href="https://github.com/mini-page/typer" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #10b981; margin-bottom: 0.35rem;">⌨️ typer</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Terminal typing speed game &amp; test TUI in Go</p>
-      </a>
-      <a href="https://github.com/mini-page/mean-cli" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #8b5cf6; margin-bottom: 0.35rem;">📖 mean-cli</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Terminal dictionary &amp; Leitner active-recall TUI</p>
-      </a>
-      <a href="https://github.com/mini-page/SyncMaster" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #14b8a6; margin-bottom: 0.35rem;">🔄 SyncMaster</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">Robocopy file sync TUI with profiles &amp; dry-run</p>
-      </a>
-      <a href="https://github.com/mini-page/PDFy" target="_blank" class="glass" style="padding: 1.5rem; display: block;">
-        <h3 style="color: #84cc16; margin-bottom: 0.35rem;">☣️ PDFy</h3>
-        <p style="color: var(--text-dim); font-size: 0.9rem;">PDF malware analysis API, Web UI &amp; TUI</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
-          <i class="fab fa-github"></i> GitHub
-        </a>
-        <a href="https://github.com/mini-page/TheSecretJuice/tree/main/Reports" target="_blank">
-          <i class="fas fa-file-invoice"></i> Project Status
-        </a>
-        <a href="https://github.com/mini-page/TheSecretJuice/blob/main/Reports/INDEX.md" target="_blank">
-          <i class="fas fa-sitemap"></i> Documentation Guide
-        </a>
-        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank">
-          <i class="fas fa-bug"></i> Report Issue
-        </a>
-        <a href="contribute.html">
-          <i class="fas fa-heart"></i> Contribute
-        </a>
-        <a href="https://github.com/mini-page" target="_blank">
-          <i class="fas fa-user"></i> mini-page
-        </a>
+        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
+        <a href="presets.html"><i class="fas fa-sliders"></i> Presets</a>
+        <a href="structure.html"><i class="fas fa-sitemap"></i> Structure</a>
+        <a href="changelog.html"><i class="fas fa-clock-rotate-left"></i> Changelog</a>
+        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank" rel="noopener noreferrer"><i class="fas fa-bug"></i> Issues</a>
+        <a href="contribute.html"><i class="fas fa-heart"></i> Contribute</a>
       </div>
-      <p class="footer-copyright">
-        © 2025 TheSecretJuice. MIT License. Built with ❤️ for the CLI community.
-      </p>
+      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License. Built with Go &amp; Bubble Tea by <a href="https://github.com/mini-page" target="_blank" rel="noopener noreferrer">mini-page</a>.</p>
     </div>
   </footer>
 
-  <!-- Scripts -->
   <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

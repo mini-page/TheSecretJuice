@@ -1,76 +1,56 @@
-# 💉 TheSecretJuice - Project Status & Summary
+# 💉 TheSecretJuice v4 — Project Status & Summary
+
+**Current Version:** `v4.0.0` · **Branch:** `feat/v4-monorepo` · **Last Updated:** `2026-12-31` · **Status:** ✅ Core v4 & Docs Ready for Merge / Release
+
+---
 
 ## 📊 Quick Statistics
-- **Total Enhancement Modules:** 11 (6 Standalone + 5 Juice Packs)
-- **Total Commands Cataloged:** 60+
-- **Lines of Code (Core):** ~5,000+
-- **Website Status:** Production Ready (SEO + Hardened Security)
+
+| Metric | Value |
+| :--- | :--- |
+| **Control Center** | `1` (`cmd/juice/`, 5-tab Bubble Tea TUI) |
+| **Shared SDK** | `1` (`pkg/juicekit/`, 8 packages) |
+| **Standalone Go Modules** | `13` (`modules/*`, each with `go.mod` + `juice.module.json`) |
+| **Cross-Platform Targets** | `win/amd64`, `linux/amd64`, `linux/arm64`, `darwin/amd64`, `darwin/arm64` |
+| **Windows-Only Modules** | `5` (`acllock`, `syncmaster`, `winbatched`, `cipher`, `profile`) |
+| **Oh My Posh Themes** | `2` (`highContext Dark`, `highContext Neon`) |
+| **Web Servers Embedded** | `0` (strict zero-web architecture) |
+| **Parity Verification** | `13/13` passed (`--juice-health` + `juice doctor`) |
 
 ---
 
-## ✅ Core Enhancements (Steroids)
+## ✅ Module Status Matrix
 
-### 1. 🔍 fzf-enhance
-- **Purpose:** Interactive fuzzy finding for files, processes, and history.
-- **Key Commands:** `fz`, `fzf-file`.
-- **Status:** Complete.
-
-### 2. 🌿 git-enhance
-- **Purpose:** Human-friendly Git with conventional commit wizard and color graphs.
-- **Key Commands:** `g`, `g-status`, `g-log`.
-- **Status:** Complete.
-
-### 3. 📁 robocopy-enhance
-- **Purpose:** Smart file copying with safety reports and destruction protection.
-- **Key Commands:** `robocopy`, `robo-mirror`, `robo-backup`.
-- **Status:** Complete (Enhanced with RoboTUI logic).
-
-### 4. 📺 yt-dlp-enhance
-- **Purpose:** Interactive media downloader with cookie support and VLC streaming.
-- **Key Commands:** `yt-dlp`, `yt-video`.
-- **Status:** Complete.
-
-### 5. 🧭 nav-enhance
-- **Purpose:** Supercharged navigation using zoxide and eza.
-- **Key Commands:** `zz`, `zi`, `ll`.
-- **Status:** Complete.
-
-### 6. 🔐 cipher-enhance
-- **Purpose:** Easy EFS encryption/decryption and secure file wiping.
-- **Key Commands:** `cipher`, `cipher-encrypt`.
-- **Status:** Complete.
+| Module | Binary | Version | Category | Default | Status |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| `mean` | `mean` | `2.0.0` | Knowledge | ON | ✅ Ready |
+| `pdfy` | `pdfy` | `2.0.0` | Security | ON | ✅ Ready |
+| `sniprun` | `sniprun` | `2.0.0` | Productivity | ON | ✅ Ready |
+| `typer` | `typer` | `1.3.0` | Productivity | ON | ✅ Ready |
+| `acllock` | `acllock` | `2.0.0` | Security | ON | ✅ Ready |
+| `syncmaster` | `syncmaster` | `2.0.0` | System | ON | ✅ Ready |
+| `winbatched` | `winbatched` | `2.0.0` | System | ON | ✅ Ready |
+| `git` | `jgit` | `2.0.0` | Dev | ON | ✅ Ready |
+| `nav` | `jnav` | `2.0.0` | Productivity | ON | ✅ Ready |
+| `fzf` | `jfzf` | `2.0.0` | Productivity | ON | ✅ Ready |
+| `cipher` | `jcipher` | `2.0.0` | Security | ON | ✅ Ready |
+| `ytdlp` | `jytdlp` | `2.0.0` | Media | OFF | ✅ Ready |
+| `profile` | `jprofile` | `2.0.0` | Core | ON | ✅ Ready |
 
 ---
 
-## 📦 Juice Packs (Categories)
+## 🌐 Documentation & Governance Status
 
-- **⚡ System Pack:** Maintenance, optimization, hardware info (`optimize`).
-- **🛠️ Dev Pack:** Tool discovery, man pages, shell analytics (`tools-info`).
-- **🌐 Network Pack:** Diagnostics, public IP info (`net-works`).
-- **📦 Apps Pack:** Universal updater for Winget/Scoop/Choco (`update-apps`).
-- **⚙️ Core Pack:** Juice helpers, profile management, master help (`juice-help`).
+- [x] `README.md` (HTML-rich v4 overview, badges, tables, web & local doc links)
+- [x] `DOCBOOK.md` & `docs/docbook.html` (official single-source manual)
+- [x] `docs/` website updated for v4 with in-repo `modules/` links + offline `file://` bundle (`catalog-bundle.js`)
+- [x] `LICENSE` (2025–2026) & `THIRD_PARTY_LICENSES.md`
+- [x] `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `CHANGELOG.md`, `CONTRIBUTING.md`
+- [x] `.github/ISSUE_TEMPLATE/*` & `.github/PULL_REQUEST_TEMPLATE.md`
+- [x] `memory.md`, `Reports/INDEX.md`, `Reports/PROJECT_STATUS.md`, `Reports/Website/README.md`
 
----
+## 🔜 Next Operational Steps
 
-## 🌐 Website & Documentation
-
-The official documentation site is located in the `docs/` folder and is ready for GitHub Pages.
-
-### Features Implemented:
-- **Dynamic Routing:** Automatically loads module/pack details from `modules.json`.
-- **Interactive Installer:** Guided installation via a single terminal command.
-- **Hardened Security:** Built-in protection against SQLi and XSS (via `.htaccess` and `security.js`).
-- **Full SEO:** Optimized with meta tags, sitemap, and structured data.
-- **Custom 404:** Branded 404 page with integrated search.
-
----
-
-## 🛠️ Internal Maintenance
-For detailed internal reports and security documentation, see the `Reports/` directory:
-- `Reports/Website/README.md`: Structure of the doc site.
-- `Reports/Website/SECURITY.md`: Detailed security implementation details.
-
----
-
-**Current Version:** v2.1 (The Juice Pack Update)
-**Status:** ✅ ALL SYSTEMS OPERATIONAL
+1. Review & commit changes on `feat/v4-monorepo`, merge into `main`, and push tag `v4.0.0` to trigger `.github/workflows/release.yml`.
+2. Verify GitHub Pages (`https://mini-page.github.io/TheSecretJuice/`) serves the v4 site cleanly.
+3. Optional cleanup: retire/update legacy URLs in `Core/`, `Plugins/`, and `modules/{mean,sniprun,typer}/` docs, then archive the 7 old sibling repos listed in [`V4_MIGRATION_REPORT.md`](V4_MIGRATION_REPORT.md).

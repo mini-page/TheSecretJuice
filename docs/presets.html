@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presets, Oh My Posh themes, Windows Terminal configuration, built-in TUI palettes, and Master Profile template for TheSecretJuice v4.">
+  <title>Presets &amp; Configs — TheSecretJuice v4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/scrollbar.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-brand">
+        <span class="navbar-icon">💉</span>
+        <span class="gradient-text">TheSecretJuice</span>
+      </a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="navbar-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="modules.html">Modules</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="themes.html">Themes</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
+        <li><a href="contribute.html">Contribute</a></li>
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i> GitHub
+        </a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main style="max-width: 1120px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <header style="text-align: center; margin-bottom: 3rem;">
+      <h1 style="font-size: 3.1rem; font-weight: 900; margin-bottom: 0.75rem;">
+        Presets, <span class="gradient-text">Themes &amp; Configs</span>
+      </h1>
+      <p style="font-size: 1.12rem; color: var(--text-dim); max-width: 720px; margin: 0 auto;">
+        Ready-to-use Oh My Posh prompts, Windows Terminal config, built-in Juice TUI palettes, and shell templates hosted directly in this repo.
+      </p>
+    </header>
+
+    <!-- Presets Inventory -->
+    <section class="glass" style="padding: 2rem; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 1rem;">
+        <i class="fas fa-folder-open" style="color: var(--primary);"></i> Included Preset Files
+      </h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>File</th><th>Category</th><th>Description</th><th>Link</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Presets/highContext-dark.omp.json</code></td>
+              <td>Oh My Posh</td>
+              <td>Default dark powerline prompt (deep teal, slate, sand, copper, plum)</td>
+              <td><a href="https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-dark.omp.json" target="_blank" rel="noopener noreferrer">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>Presets/highContext-neon.omp.json</code></td>
+              <td>Oh My Posh</td>
+              <td>Vibrant neon powerline prompt (magenta, sky, cream, cyan, peach, violet)</td>
+              <td><a href="https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/Presets/highContext-neon.omp.json" target="_blank" rel="noopener noreferrer">Raw JSON</a></td>
+            </tr>
+            <tr>
+              <td><code>Presets/highContext.omp.json</code></td>
+              <td>Oh My Posh</td>
+              <td>Default alias prompt configuration</td>
+              <td><a href="https://github.com/mini-page/TheSecretJuice/blob/main/Presets/highContext.omp.json" target="_blank" rel="noopener noreferrer">View</a></td>
+            </tr>
+            <tr>
+              <td><code>Presets/Terminal/settings.json</code></td>
+              <td>Windows Terminal</td>
+              <td>Windows Terminal preset (mirrored at <code>Terminal/settings.json</code>)</td>
+              <td><a href="https://github.com/mini-page/TheSecretJuice/blob/main/Presets/Terminal/settings.json" target="_blank" rel="noopener noreferrer">View</a></td>
+            </tr>
+            <tr>
+              <td><code>Presets/Microsoft.PowerShell_profile.ps1</code></td>
+              <td>PowerShell</td>
+              <td>Legacy v3.1 Master Profile template (use <code>shell/juice.ps1</code> for v4)</td>
+              <td><a href="module.html?name=master-profile&amp;type=module">Legacy Doc</a></td>
+            </tr>
+            <tr>
+              <td><code>powershell.config.json</code></td>
+              <td>PowerShell</td>
+              <td>Execution policy config (<code>RemoteSigned</code>)</td>
+              <td><a href="https://github.com/mini-page/TheSecretJuice/blob/main/powershell.config.json" target="_blank" rel="noopener noreferrer">View</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="themes.html" class="btn btn-primary btn-sm"><i class="fas fa-palette"></i> Open Theme Showcase &amp; Screenshots</a>
+        <a href="module.html?name=presets-guide&amp;type=guide" class="btn btn-outline btn-sm"><i class="fas fa-book-open"></i> Read Presets Markdown Guide</a>
+      </div>
+    </section>
+
+    <!-- Juice v4 Built-in TUI Themes -->
+    <section class="glass" style="padding: 2rem; margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 0.75rem;">
+        <i class="fas fa-brush" style="color: var(--secondary);"></i> Built-In Juice v4 TUI Palettes
+      </h2>
+      <p style="color: var(--text-dim); margin-bottom: 1rem;">Switch colors across the Bubble Tea Control Center &amp; unified help UI:</p>
+      <div class="code-block" style="position: relative;">
+        <pre><code>juice theme juice        # Default pink &amp; cyan Juice palette
+juice theme nord         # Cool Arctic Nord palette
+juice theme catppuccin   # Soft Catppuccin palette</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--secondary); border:none; color:#050810; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem; font-weight:700;">
+          <i class="fas fa-copy"></i> Copy
+        </button>
+      </div>
+    </section>
+
+    <!-- One-Line Prompt Preview -->
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+      <div class="card">
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">highContext Dark</h3>
+        <img src="assets/images/theme-highcontext-dark.png" alt="highContext Dark preview" style="width:100%; border-radius:10px; border:1px solid var(--border); margin-bottom:1rem;">
+        <a href="themes.html" class="btn btn-secondary btn-sm" style="width:100%;">Copy One-Line Install</a>
+      </div>
+      <div class="card">
+        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">highContext Neon</h3>
+        <img src="assets/images/theme-highcontext-neon.png" alt="highContext Neon preview" style="width:100%; border-radius:10px; border:1px solid var(--border); margin-bottom:1rem;">
+        <a href="themes.html" class="btn btn-secondary btn-sm" style="width:100%;">Copy One-Line Install</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="themes.html"><i class="fas fa-palette"></i> Themes</a>
+        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
+        <a href="structure.html"><i class="fas fa-sitemap"></i> Structure</a>
+      </div>
+      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/security.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

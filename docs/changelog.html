@@ -3,23 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="TheSecretJuice version history, changelog, and roadmap. See what's new and what's coming for PowerShell CLI enhancements.">
-  <meta name="keywords" content="changelog, version history, roadmap, PowerShell updates, CLI tools updates, release notes">
-  <meta name="author" content="mini-page">
-  <meta name="robots" content="index, follow">
-  
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mini-page.github.io/TheSecretJuice/changelog.html">
-  <meta property="og:title" content="Changelog & Roadmap - TheSecretJuice">
-  <meta property="og:description" content="Track the evolution of TheSecretJuice and see what's coming next.">
-  
-  <!-- Canonical URL -->
+  <meta name="description" content="TheSecretJuice release history from v2.0 PowerShell Steroids to v4.0 Native Go + Bubble Tea Monorepo.">
   <link rel="canonical" href="https://mini-page.github.io/TheSecretJuice/changelog.html">
-  
-  <title>Changelog - TheSecretJuice</title>
+  <title>Changelog — TheSecretJuice v4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -34,117 +20,81 @@
         <span class="navbar-icon">💉</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="modules.html">Modules</a></li>
-        <li><a href="installation.html">Installation</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="themes.html">Themes</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
         </a></li>
       </ul>
     </div>
   </nav>
 
-  <div style="max-width: 900px; margin: 0 auto; padding: 4rem 2rem;">
-    <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">
-      <span class="gradient-text">Changelog & Roadmap</span>
+  <main style="max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 0.75rem;">
+      <span class="gradient-text">Changelog</span>
     </h1>
-    <p style="color: var(--text-dim); font-size: 1.125rem; margin-bottom: 3rem;">
-      Track the evolution of TheSecretJuice and see what's coming next.
+    <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 2.5rem;">
+      Evolution from PowerShell wrappers to a native Go + Bubble Tea monorepo.
     </p>
 
-    <div class="card" style="margin-bottom: 2rem; border-left: 4px solid var(--success);">
-      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
-        <h2 style="font-size: 1.75rem; font-weight: 700;">
-          <i class="fas fa-check-circle" style="color: var(--success);"></i> v2.0 - Current Release
+    <section class="card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--success);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h2 style="font-size: 1.65rem; font-weight: 800;">
+          <i class="fas fa-rocket" style="color: var(--success);"></i> v4.0.0 — Native Go TUI Monorepo
         </h2>
-        <span class="badge badge-success">January 2025</span>
+        <span class="badge badge-success">December 2026</span>
       </div>
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 1rem;">yt-dlp-enhance</h3>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 2;">
-        <li>Browser cookie extraction (Chrome/Firefox/Edge)</li>
-        <li>Download archive tracking</li>
-        <li>VLC streaming support</li>
-        <li>User-agent spoofing</li>
-        <li>Smart error detection with suggestions</li>
-        <li>Enhanced advanced options (proxy, source IP, full metadata)</li>
+      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
+        <li>Consolidated 7 previously separate repos + 6 core tools into <strong>13 standalone Go modules</strong> under <code>modules/</code></li>
+        <li>Replaced legacy HTTP dashboard &amp; <code>mean serve</code> with a <strong>zero-web 5-tab Bubble Tea Control Center</strong> (<code>cmd/juice/</code>)</li>
+        <li>Added shared <code>pkg/juicekit/</code> SDK (charts, unified <code>helpui</code>, manifest discovery, local safety checker, state, sysmetrics, SQLite telemetry, themes)</li>
+        <li>Added GitHub Actions release pipeline (<code>.github/workflows/release.yml</code>) producing cross-platform binaries, Windows ZIP bundle &amp; SHA-256 <code>checksums.txt</code></li>
+        <li>Hosted <strong>highContext Dark &amp; Neon</strong> Oh My Posh themes with screenshots &amp; one-line remote URLs</li>
+        <li>Updated docs website to v4 with in-repo <code>modules/</code> links, fixed search/navigation bugs, and added Presets &amp; Structure pages</li>
       </ul>
+    </section>
 
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 1rem;">nav-enhance</h3>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 2;">
-        <li>Interactive fuzzy directory jump with preview</li>
-        <li>Bookmark system for quick navigation</li>
-        <li>Enhanced listings with icons and git integration</li>
-        <li>File type filtering (code, media, documents)</li>
-        <li>VSCode and Explorer integration</li>
-      </ul>
-
-      <h3 style="font-size: 1.25rem; font-weight: 600; margin: 1.5rem 0 1rem;">robocopy-enhance</h3>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 2;">
-        <li>6 smart presets (Mirror, Sync, Backup, Fast, Verify, Incremental)</li>
-        <li>Optional file logging with timestamps</li>
-        <li>Pre-built exclusion filters for dev and system files</li>
-        <li>Scheduled backup tasks</li>
-        <li>Watch mode for continuous sync</li>
-        <li>Dry run preview mode</li>
-      </ul>
-    </div>
-
-    <div class="card" style="margin-bottom: 2rem; border-left: 4px solid var(--warning);">
-      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
-        <h2 style="font-size: 1.75rem; font-weight: 700;">
-          <i class="fas fa-clock" style="color: var(--warning);"></i> v2.1 - Planned
-        </h2>
-        <span class="badge badge-warning">Q1 2025</span>
+    <section class="card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--secondary);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700;">v3.0 / v3.1 — Modular Loader &amp; Muscle Rack</h2>
+        <span class="badge badge-secondary">2026</span>
       </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 2;">
-        <li><strong>fzf-enhance</strong> - Fuzzy finder with smart presets and preview</li>
-        <li><strong>git-enhance</strong> - Interactive git operations with beautiful diffs</li>
-        <li>Multi-language support for error messages</li>
-        <li>Theme customization system</li>
-        <li>Performance improvements for large file operations</li>
+      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
+        <li>Introduced lazy-loaded PowerShell steroid loader, Juice Bar installer, and initial Muscle Rack documentation</li>
+        <li>Added dynamic embedded Markdown viewer (<code>docs/module.html</code>)</li>
       </ul>
-    </div>
+    </section>
 
-    <div class="card" style="border-left: 4px solid var(--secondary);">
-      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
-        <h2 style="font-size: 1.75rem; font-weight: 700;">
-          <i class="fas fa-rocket" style="color: var(--secondary);"></i> Future Ideas
-        </h2>
-        <span class="badge badge-outline" style="color: var(--text-dim);">Backlog</span>
+    <section class="card" style="border-left: 4px solid var(--primary);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+        <h2 style="font-size: 1.45rem; font-weight: 700;">v2.0 / v2.1 — PowerShell Steroids &amp; Juice Packs</h2>
+        <span class="badge badge-primary">January 2025</span>
       </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 2;">
-        <li><strong>docker-enhance</strong> - Container management with interactive menus</li>
-        <li><strong>npm-enhance</strong> - Package management with dependency visualization</li>
-        <li><strong>ssh-enhance</strong> - Connection manager with saved profiles</li>
-        <li><strong>kubectl-enhance</strong> - Kubernetes operations simplified</li>
-        <li>Plugin system for community extensions</li>
-        <li>Web dashboard for remote management</li>
-        <li>AI-powered command suggestions</li>
+      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
+        <li>Shipped interactive PowerShell wrappers: <code>yt-dlp-enhance</code>, <code>nav-enhance</code>, <code>robocopy-enhance</code>, <code>fzf-enhance</code>, <code>git-enhance</code>, <code>cipher-enhance</code>, <code>acllock-enhance</code></li>
+        <li>Grouped scripts into System, Dev, Network, Apps, Security &amp; Core Juice Packs</li>
       </ul>
-    </div>
-
-    <div style="margin-top: 3rem; padding: 2rem; background: rgba(233, 30, 99, 0.1); border-radius: 12px; border: 1px solid var(--primary);">
-      <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--primary);">
-        <i class="fas fa-lightbulb"></i> Have an idea?
-      </h3>
-      <p style="color: var(--text-dim); margin-bottom: 1rem;">
-        We'd love to hear your suggestions for new features or tool enhancements!
-      </p>
-      <a href="https://github.com/mini-page/TheSecretJuice/discussions" target="_blank" class="btn btn-primary">
-        <i class="fas fa-comments"></i> Share Your Ideas
-      </a>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank"><i class="fas fa-bug"></i> Report Issue</a>
+        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://github.com/mini-page/TheSecretJuice/releases" target="_blank" rel="noopener noreferrer"><i class="fas fa-tag"></i> Releases</a>
+        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
       </div>
-      <p class="footer-copyright">© 2025 TheSecretJuice. MIT License.</p>
+      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
     </div>
   </footer>
 

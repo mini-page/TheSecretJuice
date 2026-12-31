@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Installation - TheSecretJuice</title>
+  <meta name="description" content="Install TheSecretJuice v4 via GitHub Releases ZIP bundle, standalone binaries, juice downloader, or build from source.">
+  <title>Installation — TheSecretJuice v4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
@@ -18,83 +19,145 @@
         <span class="navbar-icon">💉</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="modules.html">Modules</a></li>
-        <li><a href="installation.html" class="active">Installation</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="themes.html">Themes</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
         </a></li>
       </ul>
     </div>
   </nav>
 
-  <div style="max-width: 1000px; margin: 0 auto; padding: 4rem 2rem;">
-    <div style="text-align: center; margin-bottom: 4rem;">
-      <h1 style="font-size: 3.5rem; font-weight: 900; margin-bottom: 1rem;">
-        Get the <span class="gradient-text">Juice</span>
+  <main style="max-width: 1020px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <header style="text-align: center; margin-bottom: 3rem;">
+      <h1 style="font-size: 3.25rem; font-weight: 900; margin-bottom: 0.75rem;">
+        Install <span class="gradient-text">TheSecretJuice v4</span>
       </h1>
-      <p style="font-size: 1.25rem; color: var(--text-dim);">
-        One command to supercharge your terminal. No manual setup required.
+      <p style="font-size: 1.15rem; color: var(--text-dim);">
+        Four simple ways to get started — zero Python, zero Node.js, zero web server.
       </p>
-    </div>
+    </header>
 
-    <!-- Quick Install -->
-    <div class="card" style="border-left: 4px solid var(--primary); margin-bottom: 3rem;">
-      <h2 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem;">
-        <i class="fas fa-bolt" style="color: var(--warning);"></i> Interactive Wizard
+    <!-- Option 1: Prebuilt ZIP -->
+    <section class="card" style="border-left: 4px solid var(--primary); margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
+        <span class="badge badge-primary" style="margin-right:0.5rem;">Option 1</span> Full Windows Bundle (Easiest)
       </h2>
-      <p style="color: var(--text-dim); margin-bottom: 1.5rem;">
-        Run this command in your PowerShell terminal. The installer will let you selectively pick the packs you want and check for any missing dependencies.
+      <p style="color: var(--text-dim); margin-bottom: 1rem;">
+        Download <code>TheSecretJuice-v4.0.0-windows-amd64.zip</code> from
+        <a href="https://github.com/mini-page/TheSecretJuice/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
+        It contains <code>juice.exe</code> + all 13 standalone <code>.exe</code> tools + <code>juice.ps1</code> + <code>README.md</code>.
+      </p>
+      <ol style="color: var(--text-dim); margin-left: 1.5rem; list-style: decimal; line-height: 1.9;">
+        <li>Unzip anywhere (e.g. <code>C:\Users\&lt;you&gt;\.juice\bin\</code>)</li>
+        <li>Verify SHA-256 against <code>checksums.txt</code> (optional)</li>
+        <li>Run <code>.\juice.exe</code> to launch the 5-tab Bubble Tea Control Center</li>
+      </ol>
+    </section>
+
+    <!-- Option 2: Juice Only -->
+    <section class="card" style="border-left: 4px solid var(--secondary); margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
+        <span class="badge badge-secondary" style="margin-right:0.5rem;">Option 2</span> Juice Control Center Only
+      </h2>
+      <p style="color: var(--text-dim); margin-bottom: 0.75rem;">
+        Download just <code>juice-&lt;os&gt;-&lt;arch&gt;</code>. Even without cloning this repo, <code>juice add &lt;name&gt;</code> downloads the verified binary from GitHub Releases (checked against <code>checksums.txt</code>).
       </p>
       <div class="code-block" style="position: relative;">
-        <pre><code id="installCmd">iwr https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex</code></pre>
-        <button onclick="copyCode(this)" style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: var(--primary); border: none; color: white; padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem;">
+        <pre><code>juice add pdfy mean typer
+juice doctor</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--secondary); border:none; color:#050810; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem; font-weight:700;">
           <i class="fas fa-copy"></i> Copy
         </button>
       </div>
-    </div>
+    </section>
 
-    <!-- Process -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 4rem;">
-      <div class="glass" style="padding: 2rem;">
-        <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem;">01. Select</div>
-        <p style="color: var(--text-dim);">Pick from Media, Navigation, Dev, System, or Core packs during the setup.</p>
-      </div>
-      <div class="glass" style="padding: 2rem;">
-        <div style="font-size: 1.5rem; font-weight: 800; color: var(--secondary); margin-bottom: 1rem;">02. Confirm</div>
-        <p style="color: var(--text-dim);">The script automatically scans for required CLI tools (fzf, yt-dlp, etc) and provides links if missing.</p>
-      </div>
-      <div class="glass" style="padding: 2rem;">
-        <div style="font-size: 1.5rem; font-weight: 800; color: var(--success); margin-bottom: 1rem;">03. Restart</div>
-        <p style="color: var(--text-dim);">Reload your profile with <code class="code-inline">. $PROFILE</code> and enjoy your new powers!</p>
-      </div>
-    </div>
+    <!-- Option 3: Single Tool -->
+    <section class="card" style="border-left: 4px solid var(--accent); margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
+        <span class="badge badge-primary" style="margin-right:0.5rem;">Option 3</span> Individual Standalone Tool
+      </h2>
+      <p style="color: var(--text-dim);">
+        Only need one tool? Download its single binary from Releases (e.g. <code>pdfy-windows-amd64.exe</code>, <code>mean-linux-amd64</code>, <code>typer-darwin-arm64</code>) and run <code>&lt;tool&gt; -help</code>.
+        Every tool works 100% standalone.
+      </p>
+    </section>
 
-    <!-- Manual Installation -->
-    <details class="glass" style="padding: 1.5rem; cursor: pointer;">
-      <summary style="font-weight: 700; color: var(--text-dim);">Manual Installation (Advanced)</summary>
-      <div style="padding-top: 1.5rem; cursor: default;">
-        <p style="margin-bottom: 1rem;">1. Clone the repository:</p>
-        <div class="code-block">
-          <pre><code>git clone https://github.com/mini-page/TheSecretJuice.git</code></pre>
-        </div>
-        <p style="margin-bottom: 1rem;">2. Source the modules you want in your <code class="code-inline">$PROFILE</code>:</p>
-        <div class="code-block">
-          <pre><code>. "C:\Path\To\TheSecretJuice\Steroids\git-enhance.ps1"</code></pre>
-        </div>
+    <!-- Option 4: From Source -->
+    <section class="card" style="border-left: 4px solid var(--success); margin-bottom: 2.5rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
+        <span class="badge badge-success" style="margin-right:0.5rem;">Option 4</span> Build &amp; Install From Source (Go 1.26.4+)
+      </h2>
+      <div class="code-block" style="position: relative;">
+        <pre><code>git clone https://github.com/mini-page/TheSecretJuice.git
+cd TheSecretJuice
+
+# Build all 14 binaries into .\bin\
+.\scripts\build-all.ps1
+
+# Verify every module's --juice-health + juice doctor
+.\scripts\verify-parity.ps1
+
+# Deploy binaries to ~/.juice/bin and generate cached shell hook
+.\scripts\install.ps1</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--success); border:none; color:#050810; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem; font-weight:700;">
+          <i class="fas fa-copy"></i> Copy
+        </button>
       </div>
-    </details>
-  </div>
+
+      <h3 style="font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem;">Activate Thin Shell Hook</h3>
+      <p style="color: var(--text-dim); margin-bottom: 0.5rem;"><strong>PowerShell</strong> (add to <code>$PROFILE</code>):</p>
+      <div class="code-block"><pre><code>. "C:\path\to\TheSecretJuice\shell\juice.ps1"</code></pre></div>
+
+      <p style="color: var(--text-dim); margin-bottom: 0.5rem;"><strong>Bash / Zsh</strong>:</p>
+      <div class="code-block"><pre><code>eval "$(juice shell init bash)"   # or: zsh</code></pre></div>
+    </section>
+
+    <!-- Health & Troubleshooting -->
+    <section class="glass" style="padding: 2rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+        <i class="fas fa-stethoscope" style="color: var(--secondary);"></i> Verify &amp; Maintain
+      </h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Task</th><th>Command</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Open Dashboard</td><td><code>juice</code></td></tr>
+            <tr><td>Audit Health &amp; Dependencies</td><td><code>juice doctor</code></td></tr>
+            <tr><td>Enable / Disable a Module</td><td><code>juice enable ytdlp</code> / <code>juice disable typer</code></td></tr>
+            <tr><td>Rebuild Installed Modules</td><td><code>juice update all</code></td></tr>
+            <tr><td>Check Timings &amp; Boot Speed</td><td><code>juice timings --days 30</code></td></tr>
+            <tr><td>Switch TUI Theme</td><td><code>juice theme nord</code> (or <code>juice</code>, <code>catppuccin</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color: var(--text-dimmer); font-size: 0.9rem; margin-top: 1rem;">
+        Note: The root-level <code>install.ps1</code> is the legacy v3 PowerShell installer. Use <code>scripts\install.ps1</code> for v4.
+      </p>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank"><i class="fas fa-bug"></i> Report Issue</a>
+        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
+        <a href="presets.html"><i class="fas fa-sliders"></i> Presets</a>
+        <a href="structure.html"><i class="fas fa-sitemap"></i> Structure</a>
       </div>
-      <p class="footer-copyright">© 2025 TheSecretJuice. MIT License.</p>
+      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
     </div>
   </footer>
 

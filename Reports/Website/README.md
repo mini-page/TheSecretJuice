@@ -1,118 +1,65 @@
-# TheSecretJuice Documentation Website
+# 🌐 TheSecretJuice Documentation Website (`docs/`)
 
-This is the official documentation website for TheSecretJuice - PowerShell steroids for CLI tools.
-
-## 📁 Structure
-
-```
-docs/
-├── index.html              # Homepage
-├── modules.html            # Module browser
-├── module.html             # Dynamic module detail page
-├── installation.html       # Installation guide
-├── contribute.html         # Contribution guidelines
-├── changelog.html          # Version history and roadmap
-├── assets/
-│   ├── css/
-│   │   ├── main.css       # Core styles and variables
-│   │   ├── components.css # Component-specific styles
-│   │   └── scrollbar.css  # Custom scrollbar
-│   ├── js/
-│   │   └── app.js         # Main application logic
-│   └── data/
-│       └── modules.json   # Module metadata
-└── README.md              # This file
-```
-
-## 🎨 Design System
-
-### Colors
-- **Primary:** `#e91e63` (Pink)
-- **Secondary:** `#00bcd4` (Cyan)
-- **Accent:** `#ff4081` (Pink Accent)
-- **Success:** `#10b981` (Green)
-- **Warning:** `#f59e0b` (Orange)
-- **Error:** `#ef4444` (Red)
-
-### Components
-- Glass effect panels with backdrop blur
-- Gradient text for headings
-- Interactive cards with hover effects
-- Responsive grid layouts
-- Custom scrollbars
-
-## 🚀 Features
-
-- **Dynamic Module Loading:** Modules loaded from JSON
-- **Search Functionality:** Real-time search across modules, commands, and keywords
-- **Responsive Design:** Works on mobile, tablet, and desktop
-- **Dark Theme:** Optimized for developer experience
-- **No Build Required:** Pure HTML/CSS/JS, ready for GitHub Pages
-
-## 🛠️ Local Development
-
-Simply open any HTML file in your browser:
-
-```bash
-# Open homepage
-open index.html
-
-# Or start a local server
-python -m http.server 8000
-# Then visit http://localhost:8000
-```
-
-## 📝 Adding New Modules
-
-To add a new module to the documentation:
-
-1. Update `assets/data/modules.json`:
-   ```json
-   {
-     "name": "new-tool-enhance",
-     "description": "Description of what it does",
-     "path": "Steroids/new-tool-enhance.ps1",
-     "category": "Category Name",
-     "keywords": ["keyword1", "keyword2"],
-     "icon": "fa-icon-name",
-     "commands": ["command1", "command2"],
-     "features": ["Feature 1", "Feature 2"]
-   }
-   ```
-
-2. Create a markdown file: `new-tool-enhance.md`
-
-3. Module will automatically appear on the website!
-
-## 🌐 GitHub Pages Deployment
-
-This site is designed for zero-config deployment to GitHub Pages:
-
-1. Push to `main` branch
-2. Enable GitHub Pages in repository settings
-3. Set source to `/docs` folder
-4. Done! Site will be live at `https://username.github.io/TheSecretJuice/`
-
-## 🎯 Technologies Used
-
-- **Tailwind CSS** - Utility-first CSS framework (CDN)
-- **Font Awesome** - Icon library (CDN)
-- **Vanilla JavaScript** - No frameworks, pure JS
-- **Custom CSS** - Dark theme and glassmorphism effects
-
-## 📄 License
-
-MIT License - Same as the main project
-
-## 🤝 Contributing
-
-To improve the documentation:
-
-1. Edit HTML/CSS/JS files
-2. Update `modules.json` for module changes
-3. Test locally before committing
-4. Submit a PR with clear description
+Official documentation site for **TheSecretJuice v4** — works both on **GitHub Pages** (`https://mini-page.github.io/TheSecretJuice/`) **and** when opened directly from disk (`file://`) thanks to the generated offline bundle `assets/data/catalog-bundle.js`.
 
 ---
 
-Built with ❤️ by [mini-page](https://github.com/mini-page)
+## 📁 Structure
+
+```text
+docs/
+├── index.html                  # Homepage & Muscle Rack (in-repo modules/ links)
+├── modules.html                # Searchable v4 catalog browser (Modules, Guides, Legacy Packs)
+├── module.html                 # Dynamic Markdown doc viewer (with metadata bar & sanitization)
+├── docbook.html                # Official complete Docbook (searchable TOC, printable)
+├── themes.html                 # highContext Dark & Neon Oh My Posh showcase
+├── presets.html                # Presets, Terminal settings & Juice TUI palettes
+├── structure.html              # Monorepo tree, pkg/juicekit SDK, plugins & data paths
+├── installation.html           # All 4 install paths & thin shell hook setup
+├── contribute.html             # v4 Go module & docs contribution guide
+├── changelog.html              # Release timeline (v2.0 → v4.0.0)
+├── 404.html                    # Branded 404 page with working offline quick-search
+├── sitemap.xml                 # Search-engine sitemap
+├── robots.txt                  # Crawler directives
+├── .htaccess                   # Optional Apache security headers (not used by GitHub Pages)
+├── modules/                    # 14 v4 module Markdown docs + 9 legacy *-enhance.md docs
+├── guides/                     # presets.md, plugins.md, structure.md
+├── packs/                      # 6 legacy v2/v3 PowerShell pack docs
+└── assets/
+    ├── css/                    # main.css, components.css, scrollbar.css
+    ├── js/                     # app.js, security.js
+    ├── data/
+    │   ├── modules.json        # Canonical JSON catalog (24 entries)
+    │   └── catalog-bundle.js   # Generated offline JS bundle (for file:// support)
+    └── images/                 # theme-highcontext-dark.png, theme-highcontext-neon.png
+```
+
+---
+
+## 🔄 Updating Docs & Rebuilding the Offline Bundle
+
+1. Edit or add a Markdown file under `docs/modules/`, `docs/guides/`, or `docs/packs/`.
+2. Update `docs/assets/data/modules.json` if adding or renaming an entry.
+3. Run the bundle script from the repository root:
+
+```powershell
+.\scripts\build-docs-bundle.ps1
+```
+
+That regenerates `docs/assets/data/catalog-bundle.js` so double-clicking `docs/index.html`, `docs/modules.html`, or `docs/module.html` works completely offline with zero `Failed to fetch` errors.
+
+## 🛠️ Local HTTP Preview (Optional)
+
+```powershell
+cd docs
+python -m http.server 8000
+# Visit http://localhost:8000
+```
+
+## 🚀 Deployment
+
+Served zero-config by **GitHub Pages** from `main` → `/docs`.
+
+---
+
+*Last updated: 2026-12-31*

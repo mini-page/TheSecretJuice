@@ -1,77 +1,79 @@
-# 🤝 Contributing to TheSecretJuice
+# 🤝 Contributing to TheSecretJuice v4
 
-First off, thank you for considering contributing to **TheSecretJuice**! It's people like you that make CLI tools feel like they're from 2030. 💉✨
+Thank you for considering contributing to **TheSecretJuice**! 💉✨
 
-## 🌈 How Can I Contribute?
-
-### 💡 Suggesting Enhancements
-Got a CLI tool that's too cryptic? A flag that you can never remember? [Open a Feature Request](https://github.com/mini-page/TheSecretJuice/discussions) and let's juice it up!
-
-### 🐛 Reporting Bugs
-Found a bug? [Open an Issue](https://github.com/mini-page/TheSecretJuice/issues) with:
-1. Your OS and PowerShell version (`$PSVersionTable`)
-2. Steps to reproduce
-3. Expected vs. Actual behavior
-
-### 🛠️ Creating a New "Steroid"
-We love new modules! To keep things consistent, please follow these guidelines:
-
-1.  **Language:** PowerShell 5.1+ (stay compatible with PS Core if possible).
-2.  **UI:** Use the magenta/cyan banner style and emoji-rich feedback.
-3.  **Persistence:** Use JSON files for saving settings in `$env:USERPROFILE`.
-4.  **Documentation:** Add your module to `docs/assets/data/modules.json` and create a `.md` file in `docs/`.
+TheSecretJuice v4 is a **zero-web, native Go + Bubble Tea monorepo** where every tool lives as an independent standalone module under `modules/<name>/`.
 
 ---
 
-## 📝 Module Template
+## 🌈 Ways to Contribute
 
-Use this structure for your new `.ps1` script in the `Steroids/` folder:
+- **🧩 New Go Module / Plugin** — Scaffold a native standalone CLI/TUI tool with `juice plugin create <name>`
+- **🐛 Bug Fixes** — Open an [Issue](https://github.com/mini-page/TheSecretJuice/issues) with OS, Go version (`go version`), module name, and reproduction steps
+- **📚 Docs & Website** — Improve module docs in `docs/modules/<name>.md` or HTML pages in `docs/`
+- **🎨 Themes & Presets** — Add Oh My Posh prompts or terminal presets in `Presets/`
+
+---
+
+## 🛠️ Creating a New v4 Module
 
 ```powershell
-# [tool-name]-enhance.ps1
-# Part of TheSecretJuice
+# 1. Scaffold standalone + Juice-integrated module
+juice plugin create mytool
 
-# 1. Settings Management
-$settingsFile = "$env:USERPROFILE\.[tool]-settings.json"
-
-function Load-Settings {
-    if (Test-Path $settingsFile) {
-        try { return Get-Content $settingsFile | ConvertFrom-Json } catch { return $null }
-    }
-    return $null
-}
-
-function Save-Settings {
-    param($settings)
-    $settings | ConvertTo-Json | Out-File $settingsFile -Force
-    Write-Host "   OK. Settings saved!" -ForegroundColor Green
-}
-
-# 2. Main Interactive Function
-function [tool-name] {
-    param([string]$input)
-    
-    # Banner
-    Write-Host "`n╔══════════════════════════════╗" -ForegroundColor Magenta
-    Write-Host "║       [TOOL] Interactive     ║" -ForegroundColor Magenta
-    Write-Host "╚══════════════════════════════╝`n" -ForegroundColor Magenta
-    
-    # Logic goes here...
-}
-
-# 3. Quick Aliases
-Set-Alias -Name "[alias]" -Value "[tool-name]"
+# 2. Build, install & verify TUI help
+juice add mytool
+juice-help mytool
+juice run mytool
 ```
+
+### Module Requirements
+
+1. **Folder layout:** Lives in `modules/<name>/` with its own `go.mod`, `juice.module.json`, `cmd/<name>/main.go`, and `README.md`.
+2. **Standalone build:** Must compile independently with `GOWORK=off` and `CGO_ENABLED=0`.
+3. **Zero web:** Native CLI / Bubble Tea TUI only (no embedded HTTP servers).
+4. **Standard flags:** Implement `--juice-health` (prints `ok v<ver>`), `--version`, and unified `-help` using `pkg/juicekit/helpui`.
+5. **Docs:** Add `docs/modules/<name>.md`, register an entry in `docs/assets/data/modules.json`, and run `.\scripts\build-docs-bundle.ps1` so offline (`file://`) docs stay up to date.
 
 ---
 
-## 🚀 Future Roadmap (Juice Pipeline)
+## 📜 Community & Reference Docs
 
-We're currently focusing on these areas:
-- 🎯 **v2.1:** `fzf-enhance`, `git-enhance`, and Theme System.
-- 🌌 **The Backlog:** `docker-enhance`, `npm-enhance`, `ssh-enhance`.
+- **[DOCBOOK.md](DOCBOOK.md)** — Complete handbook
+- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Community expectations
+- **[SECURITY.md](SECURITY.md)** — Reporting vulnerabilities privately
+- **[memory.md](memory.md)** — Architecture memory & non-negotiable design rules
 
-## 📜 Code of Conduct
-Be kind, be helpful, and keep the code clean. We're all here to build something awesome.
+---
 
-**Happy Coding!** 🚀
+## ✅ Testing Before Opening a PR
+
+```powershell
+# Run shared SDK unit tests
+$env:GOWORK = 'off'
+Push-Location pkg/juicekit; go test ./...; Pop-Location
+
+# Verify all built modules & juice doctor
+.\scripts\verify-parity.ps1
+```
+
+Preview documentation site changes locally:
+
+```powershell
+cd docs
+python -m http.server 8000
+# Open http://localhost:8000
+```
+
+> **Legacy note:** The `Core/`, `Plugins/`, and `Steroids/` directories contain legacy v2/v3 PowerShell scripts kept for reference. New feature modules should be written in Go under `modules/`.
+
+---
+
+## 📝 Pull Request Flow
+
+1. Fork [mini-page/TheSecretJuice](https://github.com/mini-page/TheSecretJuice)
+2. Create a feature branch (`git checkout -b feat/mytool`)
+3. Commit with conventional commit messages (`feat:`, `fix:`, `docs:`, `chore:`)
+4. Submit a Pull Request describing what changed and how you tested it
+
+**Happy Building!** 🚀

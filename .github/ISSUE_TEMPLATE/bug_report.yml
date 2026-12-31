@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug in TheSecretJuice v4 or any module under modules/
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Module
+      options:
+        - juice (Control Center)
+        - mean
+        - pdfy
+        - sniprun
+        - typer
+        - acllock
+        - syncmaster
+        - winbatched
+        - git (jgit)
+        - nav (jnav)
+        - fzf (jfzf)
+        - cipher (jcipher)
+        - ytdlp (jytdlp)
+        - profile (jprofile)
+        - Docs / Website
+        - Presets / Themes
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. Windows 11 amd64, PowerShell 7.5, TheSecretJuice v4.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `juice doctor` (optional)
+      render: shell

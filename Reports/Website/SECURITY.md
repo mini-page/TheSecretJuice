@@ -1,4 +1,6 @@
-# Security Measures - TheSecretJuice Documentation
+# Security Measures - TheSecretJuice Documentation (Legacy Static Site Notes)
+
+> **Note:** For the repository-wide **TheSecretJuice v4** security policy (vulnerability reporting, SHA-256 release verification, static-only PDFy analysis, ACL vs. EFS boundaries), see [`../../SECURITY.md`](../../SECURITY.md). Also note that GitHub Pages does not execute Apache `.htaccess` rules, and `docs/assets/js/security.js` was updated in v4 so client-side catalog search does not block words like `create`/`update`/`select`.
 
 ## 🛡️ Security Features Implemented
 

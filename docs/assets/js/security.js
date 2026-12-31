@@ -36,22 +36,15 @@ function sanitizeURL(url) {
   return sanitized;
 }
 
-// SQL Injection Prevention - Validate search input
+// Client-side search input sanitization (no SQL backend on this static site,
+// so keep normal English words like "create", "update", "select" searchable).
 function validateSearchInput(input) {
-  const sanitized = String(input).trim();
-  
-  // Block SQL keywords
-  const sqlPattern = /(SELECT|INSERT|UPDATE|DELETE|DROP|CREATE|ALTER|EXEC|EXECUTE|UNION|SCRIPT|javascript:|<script)/gi;
-  if (sqlPattern.test(sanitized)) {
-    console.warn('Potentially malicious input detected and blocked');
-    return '';
-  }
-  
-  // Remove dangerous characters
+  const sanitized = String(input ?? '').trim();
   return sanitized
     .replace(/[<>]/g, '')
     .replace(/javascript:/gi, '')
-    .replace(/on\w+\s*=/gi, '');
+    .replace(/on\w+\s*=/gi, '')
+    .slice(0, 120);
 }
 
 // Validate JSON data

@@ -141,12 +141,19 @@
         <span class="navbar-icon">💉</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
+        <i class="fas fa-bars"></i>
+      </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
         <li><a href="modules.html">Modules</a></li>
-        <li><a href="installation.html">Installation</a></li>
+        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="themes.html">Themes</a></li>
+        <li><a href="presets.html">Presets</a></li>
+        <li><a href="structure.html">Structure</a></li>
+        <li><a href="installation.html">Install</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank">
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
         </a></li>
       </ul>
@@ -245,60 +252,63 @@
         </a>
       </div>
       <p class="footer-copyright">
-        © 2025 TheSecretJuice. MIT License.
+        © 2026 TheSecretJuice v4. MIT License.
       </p>
     </div>
   </footer>
 
   <!-- Scripts -->
+  <script src="assets/data/catalog-bundle.js"></script>
+  <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
-    // Quick search functionality on 404 page
     document.getElementById('quickSearch').addEventListener('input', async (e) => {
       const query = e.target.value.toLowerCase().trim();
       const resultsContainer = document.getElementById('searchResults');
-      
       if (!query) {
         resultsContainer.innerHTML = '';
         return;
       }
-      
-      // Load modules
-      const response = await fetch('assets/data/modules.json');
-      const modules = await response.json();
-      
-      // Filter modules
-      const filtered = modules.filter(module => 
-        module.name.toLowerCase().includes(query) ||
-        module.description.toLowerCase().includes(query) ||
-        module.keywords.some(k => k.toLowerCase().includes(query)) ||
-        module.commands.some(c => c.toLowerCase().includes(query))
-      );
-      
+
+      const modules = (window.location.protocol === 'file:' && Array.isArray(window.JUICE_CATALOG))
+        ? window.JUICE_CATALOG
+        : await fetch('assets/data/modules.json').then(r => r.json()).catch(() => window.JUICE_CATALOG || []);
+
+      const filtered = modules.filter(module => {
+        const keywords = Array.isArray(module.keywords) ? module.keywords : [];
+        const commands = Array.isArray(module.commands) ? module.commands : [];
+        return (
+          String(module.id || '').toLowerCase().includes(query) ||
+          String(module.name || '').toLowerCase().includes(query) ||
+          String(module.description || '').toLowerCase().includes(query) ||
+          keywords.some(k => String(k).toLowerCase().includes(query)) ||
+          commands.some(c => String(c).toLowerCase().includes(query))
+        );
+      });
+
       if (filtered.length === 0) {
-        resultsContainer.innerHTML = `
-          <p style="color: var(--text-dimmer); margin-top: 1rem;">No modules found</p>
-        `;
+        resultsContainer.innerHTML = '<p style="color: var(--text-dimmer); margin-top: 1rem;">No modules found</p>';
         return;
       }
-      
+
       resultsContainer.innerHTML = `
         <div style="display: grid; gap: 0.75rem; margin-top: 1rem;">
-          ${filtered.map(m => `
-            <a href="module.html?name=${encodeURIComponent(m.name)}" 
-               style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border); transition: all 0.3s ease;"
-               onmouseover="this.style.borderColor='var(--primary)'; this.style.transform='translateX(4px)';"
-               onmouseout="this.style.borderColor='var(--border)'; this.style.transform='translateX(0)';">
-              <i class="fas ${m.icon}" style="font-size: 2rem; color: var(--primary);"></i>
+          ${filtered.map(m => {
+            const href = m.pageUrl
+              ? m.pageUrl
+              : `module.html?name=${encodeURIComponent(m.id)}&type=${m.isPack ? 'pack' : (m.isPreset ? 'guide' : 'module')}`;
+            return `
+            <a href="${escapeAttr(safeHref(href))}"
+               style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--bg-card); border-radius: 8px; border: 1px solid var(--border); transition: all 0.3s ease;">
+              <i class="fas ${escapeAttr(m.icon || 'fa-cube')}" style="font-size: 1.75rem; color: var(--primary);"></i>
               <div style="flex: 1; text-align: left;">
-                <div style="font-weight: 600; color: var(--text); margin-bottom: 0.25rem;">${m.name}</div>
-                <div style="font-size: 0.875rem; color: var(--text-dim);">${m.description.substring(0, 80)}...</div>
+                <div style="font-weight: 600; color: var(--text); margin-bottom: 0.25rem;">${escapeText(m.name)}</div>
+                <div style="font-size: 0.875rem; color: var(--text-dim);">${escapeText(String(m.description || '').substring(0, 90))}...</div>
               </div>
               <i class="fas fa-arrow-right" style="color: var(--text-dimmer);"></i>
-            </a>
-          `).join('')}
-        </div>
-      `;
+            </a>`;
+          }).join('')}
+        </div>`;
     });
   </script>
 </body>
