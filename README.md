@@ -2,6 +2,16 @@
 
 A fast, zero-bloat, portable plugin system for **PowerShell 7+** featuring structured TUI menus, progress-bar loading, lazy-loaded utilities, and enhanced CLI workflows around `zoxide`, `eza`, `fzf`, `bat`, `ripgrep`, and `git`.
 
+## 🚀 The Secret Juice v3.0 (Alpha)
+
+The next major evolution is here. We've moved from a collection of scripts to a **modular CLI Operating System**.
+
+- **🧩 Micro-Core**: A new lightweight `juice` manager that handles everything.
+- **🧠 Discovery Engine**: Intelligent suggestions for modern tools (e.g., `cat` ➜ `bat`, `grep` ➜ `ripgrep`).
+- **⚡ Zero-Lag Boot**: Background Runspaces ensure your terminal opens instantly.
+- **🛡️ OS Vault**: Native integration with Windows Credential Manager for biometric security.
+- **🎨 Control Center**: Run `juice dashboard` to manage your ecosystem via a local web GUI.
+
 ---
 
 ## 1. Prerequisites
