@@ -95,12 +95,30 @@ Every guide and module has **both** a live GitHub Pages web page **and** an indi
 
 Pick the option that fits you best — all binaries are published by [`.github/workflows/release.yml`](.github/workflows/release.yml) with SHA-256 `checksums.txt`.
 
-### 1️⃣ Option A — Full Windows Bundle *(Easiest)*
-1. Download **`TheSecretJuice-v4.0.1-windows-amd64.zip`** from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
-2. Unzip it anywhere (e.g. `C:\Users\<you>\.juice\bin\`).
-3. Run **`.\juice.exe`** to open the 5-tab Bubble Tea Control Center.
+### ⚡ One-Line Install *(Recommended — No Clone, No Go)*
 
-*(Contains `juice.exe` + all 13 standalone `.exe` tools + `juice.ps1` + `README.md`.)*
+**Windows (PowerShell 5.1 or 7+):**
+```powershell
+irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex
+```
+*(Downloads the latest release ZIP, verifies SHA-256, extracts all 14 binaries + `winbatched` scripts to `~/.juice/bin`, adds it to your User PATH, generates `~/.juice/shell/juice.ps1`, hooks `$PROFILE`, and runs `juice doctor`.)*
+
+Want only `juice.exe` first (pick tools on demand with `juice add mean pdfy`)?
+```powershell
+$env:JUICE_LITE='1'; irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex
+```
+
+**Linux / macOS:**
+```bash
+curl -fsSL https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.sh | sh
+```
+
+### 1️⃣ Option A — Manual Windows ZIP Bundle
+1. Download **`TheSecretJuice-v4.0.1-windows-amd64.zip`** from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
+2. Unzip it into `C:\Users\<you>\.juice\bin\`.
+3. Run **`.\juice.exe`** to open the 5-tab Bubble Tea Control Center (or use the one-liner above to wire PATH & aliases automatically).
+
+*(Contains `juice.exe` + all 13 standalone `.exe` tools + `juice.ps1` + `scripts/` + `README.md`.)*
 
 ### 2️⃣ Option B — Juice Control Center Only *(No Clone Needed)*
 1. Download **`juice-<os>-<arch>`** from [GitHub Releases](https://github.com/mini-page/TheSecretJuice/releases).
@@ -138,8 +156,8 @@ cd TheSecretJuice
 **Activate the thin cached shell hook:**
 
 ```powershell
-# PowerShell — add this single line to your $PROFILE
-. "C:\path\to\TheSecretJuice\shell\juice.ps1"
+# PowerShell — add this single line to your $PROFILE (done automatically by install.ps1)
+if (Test-Path "$HOME\.juice\shell\juice.ps1") { . "$HOME\.juice\shell\juice.ps1" }
 ```
 
 ```bash

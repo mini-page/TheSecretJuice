@@ -48,18 +48,45 @@
       </p>
     </header>
 
+    <!-- Option 0: One-Line Installer -->
+    <section class="card" style="border-left: 4px solid var(--secondary); margin-bottom: 1.75rem;">
+      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
+        <span class="badge badge-secondary" style="margin-right:0.5rem;">Recommended</span> One-Line Install (No Clone, No Go)
+      </h2>
+      <p style="color: var(--text-dim); margin-bottom: 0.75rem;">
+        Automatically downloads the latest release, verifies SHA-256 against <code>checksums.txt</code>, installs to <code>~/.juice/bin</code>, updates PATH, wires your shell aliases, and runs <code>juice doctor</code>.
+      </p>
+      <p style="color: var(--text-dim); margin-bottom: 0.4rem;"><strong>Windows (PowerShell 5.1 or 7+):</strong></p>
+      <div class="code-block" style="position: relative; margin-bottom: 0.9rem;">
+        <pre><code>irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--secondary); border:none; color:#050810; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem; font-weight:700;">
+          <i class="fas fa-copy"></i> Copy
+        </button>
+      </div>
+      <p style="color: var(--text-dim); margin-bottom: 0.4rem;"><strong>Linux / macOS:</strong></p>
+      <div class="code-block" style="position: relative;">
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.sh | sh</code></pre>
+        <button onclick="copyCode(this)" style="position:absolute; right:0.75rem; top:0.75rem; background:var(--secondary); border:none; color:#050810; padding:0.35rem 0.7rem; border-radius:6px; cursor:pointer; font-size:0.78rem; font-weight:700;">
+          <i class="fas fa-copy"></i> Copy
+        </button>
+      </div>
+      <p style="color: var(--text-dimmer); font-size: 0.9rem; margin-top: 0.75rem;">
+        Want <code>juice.exe</code> only on Windows? Run <code>$env:JUICE_LITE='1'; irm https://raw.githubusercontent.com/mini-page/TheSecretJuice/main/install.ps1 | iex</code> and then <code>juice add mean pdfy typer</code>.
+      </p>
+    </section>
+
     <!-- Option 1: Prebuilt ZIP -->
     <section class="card" style="border-left: 4px solid var(--primary); margin-bottom: 1.75rem;">
       <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.65rem;">
-        <span class="badge badge-primary" style="margin-right:0.5rem;">Option 1</span> Full Windows Bundle (Easiest)
+        <span class="badge badge-primary" style="margin-right:0.5rem;">Option 1</span> Manual Windows Bundle
       </h2>
       <p style="color: var(--text-dim); margin-bottom: 1rem;">
-        Download <code>TheSecretJuice-v4.0.0-windows-amd64.zip</code> from
+        Download <code>TheSecretJuice-v4.0.1-windows-amd64.zip</code> from
         <a href="https://github.com/mini-page/TheSecretJuice/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>.
-        It contains <code>juice.exe</code> + all 13 standalone <code>.exe</code> tools + <code>juice.ps1</code> + <code>README.md</code>.
+        It contains <code>juice.exe</code> + all 13 standalone <code>.exe</code> tools + <code>juice.ps1</code> + <code>scripts/</code> + <code>README.md</code>.
       </p>
       <ol style="color: var(--text-dim); margin-left: 1.5rem; list-style: decimal; line-height: 1.9;">
-        <li>Unzip anywhere (e.g. <code>C:\Users\&lt;you&gt;\.juice\bin\</code>)</li>
+        <li>Unzip into <code>C:\Users\&lt;you&gt;\.juice\bin\</code></li>
         <li>Verify SHA-256 against <code>checksums.txt</code> (optional)</li>
         <li>Run <code>.\juice.exe</code> to launch the 5-tab Bubble Tea Control Center</li>
       </ol>
@@ -116,8 +143,8 @@ cd TheSecretJuice
       </div>
 
       <h3 style="font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem;">Activate Thin Shell Hook</h3>
-      <p style="color: var(--text-dim); margin-bottom: 0.5rem;"><strong>PowerShell</strong> (add to <code>$PROFILE</code>):</p>
-      <div class="code-block"><pre><code>. "C:\path\to\TheSecretJuice\shell\juice.ps1"</code></pre></div>
+      <p style="color: var(--text-dim); margin-bottom: 0.5rem;"><strong>PowerShell</strong> (add to <code>$PROFILE</code> — done automatically by <code>install.ps1</code>):</p>
+      <div class="code-block"><pre><code>if (Test-Path "$HOME\.juice\shell\juice.ps1") { . "$HOME\.juice\shell\juice.ps1" }</code></pre></div>
 
       <p style="color: var(--text-dim); margin-bottom: 0.5rem;"><strong>Bash / Zsh</strong>:</p>
       <div class="code-block"><pre><code>eval "$(juice shell init bash)"   # or: zsh</code></pre></div>
@@ -144,7 +171,7 @@ cd TheSecretJuice
         </table>
       </div>
       <p style="color: var(--text-dimmer); font-size: 0.9rem; margin-top: 1rem;">
-        Note: The root-level <code>install.ps1</code> is the legacy v3 PowerShell installer. Use <code>scripts\install.ps1</code> for v4.
+        Tip: Root <code>install.ps1</code> / <code>install.sh</code> install prebuilt releases with zero clone; use <code>scripts\install.ps1</code> only when building from local Go source.
       </p>
     </section>
   </main>

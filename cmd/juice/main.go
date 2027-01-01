@@ -43,8 +43,10 @@ func run(args []string) int {
 	rest := args[1:]
 
 	switch action {
-	case "dashboard", "tui":
+	case "dashboard", "tui", "bar", "shop":
 		return launchDashboard(repoRoot, cfg, tel)
+	case "shortcuts", "aliases":
+		return cmdShortcuts(repoRoot, cfg, tel)
 	case "version", "--version", "-v":
 		fmt.Println("TheSecretJuice v" + juiceVersion)
 		return 0

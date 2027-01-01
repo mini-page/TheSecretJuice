@@ -17,7 +17,8 @@ import (
 
 func juiceCoreCommands() []manifest.CommandSpec {
 	return []manifest.CommandSpec{
-		{Name: "dashboard", Usage: "juice [dashboard | tui]", Category: "Juice Core", Summary: "Open the native Bubble Tea Control Center (graphs, timings, status, launcher)", Examples: []string{"juice", "juice dashboard"}, RunnableCmd: "dashboard"},
+		{Name: "dashboard", Usage: "juice [dashboard | tui | bar]", Category: "Juice Core", Summary: "Open the native Bubble Tea Control Center (graphs, timings, status, launcher)", Examples: []string{"juice", "juice dashboard", "juice bar"}, RunnableCmd: "dashboard"},
+		{Name: "shortcuts", Usage: "juice shortcuts | aliases", Category: "Juice Core", Summary: "List all shell shortcuts and aliases exported for enabled modules", Examples: []string{"juice shortcuts"}},
 		{Name: "list", Usage: "juice list | status [--json]", Category: "Juice Core", Summary: "List every module with live status (ACTIVE, OFF, PENDING, BROKEN), binary & timing", Examples: []string{"juice list", "juice status --json"}},
 		{Name: "enable", Usage: "juice enable|on <name...>", Category: "Juice Core", Summary: "Turn module(s) ON and refresh shell shims", Examples: []string{"juice enable mean pdfy", "juice on git"}},
 		{Name: "disable", Usage: "juice disable|off <name...>", Category: "Juice Core", Summary: "Turn module(s) OFF (keeps source and user data intact)", Examples: []string{"juice disable ytdlp", "juice off typer"}},

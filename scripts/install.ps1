@@ -19,4 +19,4 @@ Write-Host "`nDeployed TheSecretJuice v4!" -ForegroundColor Green
 Write-Host "  Binaries   : $BinDir" -ForegroundColor Cyan
 Write-Host "  Shell cache: $(Join-Path $shellCacheDir 'juice.ps1')" -ForegroundColor Cyan
 Write-Host "`nAdd this line to your `$PROFILE to activate:" -ForegroundColor Yellow
-Write-Host "  . `"$root\shell\juice.ps1`"`n" -ForegroundColor White
+Write-Host "  if (Test-Path `"$shellCacheDir\juice.ps1`") { . `"$shellCacheDir\juice.ps1`" }`n" -ForegroundColor White

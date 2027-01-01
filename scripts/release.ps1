@@ -73,7 +73,10 @@ foreach ($plat in $platforms) {
 }
 
 # Add shell hook, winbatched scripts & README into the full all-in-one wrapper bundle ZIP
-Copy-Item -LiteralPath (Join-Path $root 'shell\juice.ps1') -Destination (Join-Path $winBundleDir 'juice.ps1') -Force
+# Place hook under shell\ so juice.ps1 never shadows juice.exe in PowerShell when unzipped onto PATH
+$bundleShellDir = Join-Path $winBundleDir 'shell'
+New-Item -ItemType Directory -Path $bundleShellDir -Force | Out-Null
+Copy-Item -LiteralPath (Join-Path $root 'shell\juice.ps1') -Destination (Join-Path $bundleShellDir 'juice.ps1') -Force
 Copy-Item -LiteralPath (Join-Path $root 'README.md') -Destination (Join-Path $winBundleDir 'README.md') -Force
 Copy-Item -LiteralPath (Join-Path $root 'modules\winbatched\scripts') -Destination (Join-Path $winBundleDir 'scripts') -Recurse -Force
 $bundleZip = Join-Path $OutDir "TheSecretJuice-v$Version-windows-amd64.zip"
