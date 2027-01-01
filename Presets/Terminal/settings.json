@@ -37,12 +37,10 @@
     {
         "defaults":
         {
-            "backgroundImage": "C:\\Users\\umang\\Pictures\\Saves\\Firefly 20260115140300.png",
-            "backgroundImageOpacity": 0.75,
             "colorScheme": "Dimidium",
             "cursorColor": "#688DFD",
             "cursorShape": "filledBox",
-            "elevate": true,
+            "elevate": false,
             "experimental.rainbowSuggestions": true,
             "font":
             {

@@ -1,4 +1,4 @@
-// Main Application JavaScript for TheSecretJuice v4 Docs
+// Main Application JavaScript for TheSecretJuice v5 Docs
 
 const REPO_URL = 'https://github.com/mini-page/TheSecretJuice';
 let modulesData = [];
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     modulesContainer.innerHTML = `
       <div style="grid-column: 1 / -1; padding: 4rem; text-align: center;">
         <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
-        <h3 style="color: var(--text);">Loading v4 Catalog...</h3>
+        <h3 style="color: var(--text);">Loading catalog...</h3>
       </div>
     `;
   }
@@ -173,7 +173,8 @@ function getModuleDocUrl(module) {
 
 function getRepoFolderUrl(module) {
   if (!module.repoPath) return REPO_URL;
-  return `${REPO_URL}/tree/main/${module.repoPath}`;
+  const kind = /\.[a-z0-9]+$/i.test(module.repoPath) ? 'blob' : 'tree';
+  return `${REPO_URL}/${kind}/main/${module.repoPath}`;
 }
 
 function navigateToModule(id, type = 'module') {
@@ -197,7 +198,7 @@ function createModuleCard(module) {
 
   let tagBadge = '';
   if (isPack) tagBadge = '<span class="badge-pack">Legacy Pack</span>';
-  else if (isPreset) tagBadge = '<span class="badge badge-secondary" style="margin-left:0.5rem;">Guide</span>';
+  else if (isPreset) tagBadge = '<span class="badge badge-secondary" style="margin-left:0.5rem;">Theme</span>';
   else if (module.defaultEnabled === false) tagBadge = '<span class="badge badge-warning" style="margin-left:0.5rem;">Off by default</span>';
 
   const cmds = Array.isArray(module.commands) ? module.commands : [];

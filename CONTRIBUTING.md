@@ -1,79 +1,29 @@
-# 🤝 Contributing to TheSecretJuice v4
+# Contributing to TheSecretJuice
 
-Thank you for considering contributing to **TheSecretJuice**! 💉✨
+Thank you for helping keep **TheSecretJuice** fast, clean, and focused strictly on PowerShell terminal enhancements.
 
-TheSecretJuice v4 is a **zero-web, native Go + Bubble Tea monorepo** where every tool lives as an independent standalone module under `modules/<name>/`.
+## Scope
 
----
+This repository intentionally contains only:
+- `install.ps1` — the one-line interactive installer
+- `scripts/loader.ps1` & `scripts/tools.json` — fast cached loader and tool catalog
+- `scripts/enhance/*.ps1` — modular enhancement scripts
+- `Presets/` — Oh My Posh themes & sanitized Windows Terminal config
+- `docs/` — lightweight GitHub Pages documentation
 
-## 🌈 Ways to Contribute
+Please do **not** add standalone applications, web servers, or compiled monorepo projects here.
 
-- **🧩 New Go Module / Plugin** — Scaffold a native standalone CLI/TUI tool with `juice plugin create <name>`
-- **🐛 Bug Fixes** — Open an [Issue](https://github.com/mini-page/TheSecretJuice/issues) with OS, Go version (`go version`), module name, and reproduction steps
-- **📚 Docs & Website** — Improve module docs in `docs/modules/<name>.md` or HTML pages in `docs/`
-- **🎨 Themes & Presets** — Add Oh My Posh prompts or terminal presets in `Presets/`
+## Development Rules
 
----
+1. **PowerShell 5.1 & 7+ compatible** — avoid PS 7-only syntax (`??`, `?.`, ternary, `-AsHashtable`).
+2. **Silent startup** — no `Write-Host` banners when dot-sourced; log only when `$global:JUICE_DEBUG -eq $true`.
+3. **Zero `Invoke-Expression` on untrusted input** — pass arguments via arrays and splatting (`& $exe @args`).
+4. **Preserve native CLI behavior** — don't shadow native executables like `yt-dlp`, `robocopy`, or `cipher`; opt-in wrappers like `ls`/`cat` must pass PowerShell flags through unchanged.
+5. **Test before PR** — run `.\scripts\test-scripts.ps1`.
+6. **Refresh offline docs** — if editing `docs/assets/data/modules.json` or `docs/modules/*.md`, run `.\scripts\build-docs-bundle.ps1`.
 
-## 🛠️ Creating a New v4 Module
+## Submitting Changes
 
-```powershell
-# 1. Scaffold standalone + Juice-integrated module
-juice plugin create mytool
-
-# 2. Build, install & verify TUI help
-juice add mytool
-juice-help mytool
-juice run mytool
-```
-
-### Module Requirements
-
-1. **Folder layout:** Lives in `modules/<name>/` with its own `go.mod`, `juice.module.json`, `cmd/<name>/main.go`, and `README.md`.
-2. **Standalone build:** Must compile independently with `GOWORK=off` and `CGO_ENABLED=0`.
-3. **Zero web:** Native CLI / Bubble Tea TUI only (no embedded HTTP servers).
-4. **Standard flags:** Implement `--juice-health` (prints `ok v<ver>`), `--version`, and unified `-help` using `pkg/juicekit/helpui`.
-5. **Docs:** Add `docs/modules/<name>.md`, register an entry in `docs/assets/data/modules.json`, and run `.\scripts\build-docs-bundle.ps1` so offline (`file://`) docs stay up to date.
-
----
-
-## 📜 Community & Reference Docs
-
-- **[DOCBOOK.md](DOCBOOK.md)** — Complete handbook
-- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** — Community expectations
-- **[SECURITY.md](SECURITY.md)** — Reporting vulnerabilities privately
-- **[memory.md](memory.md)** — Architecture memory & non-negotiable design rules
-
----
-
-## ✅ Testing Before Opening a PR
-
-```powershell
-# Run shared SDK unit tests
-$env:GOWORK = 'off'
-Push-Location pkg/juicekit; go test ./...; Pop-Location
-
-# Verify all built modules & juice doctor
-.\scripts\verify-parity.ps1
-```
-
-Preview documentation site changes locally:
-
-```powershell
-cd docs
-python -m http.server 8000
-# Open http://localhost:8000
-```
-
-> **Legacy note:** The `Core/`, `Plugins/`, and `Steroids/` directories contain legacy v2/v3 PowerShell scripts kept for reference. New feature modules should be written in Go under `modules/`.
-
----
-
-## 📝 Pull Request Flow
-
-1. Fork [mini-page/TheSecretJuice](https://github.com/mini-page/TheSecretJuice)
-2. Create a feature branch (`git checkout -b feat/mytool`)
-3. Commit with conventional commit messages (`feat:`, `fix:`, `docs:`, `chore:`)
-4. Submit a Pull Request describing what changed and how you tested it
-
-**Happy Building!** 🚀
+1. Fork and create a topic branch.
+2. Make focused changes and verify with `.\scripts\test-scripts.ps1`.
+3. Open a pull request describing what was improved and its boot-time impact.

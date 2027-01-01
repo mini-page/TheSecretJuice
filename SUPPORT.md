@@ -1,31 +1,23 @@
-# 🆘 Support
+# Support
 
-Need help installing, running, or troubleshooting **TheSecretJuice v4**? Start here!
+## Quick Diagnostics
 
----
-
-## 1. Check Self-Service Docs First
-
-- **Official Docbook (complete manual):** [`DOCBOOK.md`](DOCBOOK.md) · [Web Docbook](https://mini-page.github.io/TheSecretJuice/docbook.html)
-- **Quick Start & Install:** [`README.md`](README.md) · [Web Install Guide](https://mini-page.github.io/TheSecretJuice/installation.html)
-- **Repo Structure & Plugins:** [`docs/guides/structure.md`](docs/guides/structure.md) · [`docs/guides/plugins.md`](docs/guides/plugins.md)
-- **Individual Module Guides:** [`docs/modules/`](docs/modules/) · [Web Modules Browser](https://mini-page.github.io/TheSecretJuice/modules.html)
-
-## 2. Run Built-In Diagnostics
-
-Before filing a bug, these two commands usually surface the answer immediately:
+Run these inside PowerShell:
 
 ```powershell
-juice doctor
-juice-help <module>    # or: <module> -help
+juice-doctor     # Check installed CLI tools, PS modules, icons, prompt & toggles
+juice-stats      # Show per-script load timings in milliseconds
+profile List     # Inspect active $PROFILE paths
 ```
 
-## 3. Ask Questions or Report Bugs
+## Common Fixes
 
-- **General Questions & Ideas:** [GitHub Discussions](https://github.com/mini-page/TheSecretJuice/discussions)
-- **Bug Reports:** [Open a Bug Issue](https://github.com/mini-page/TheSecretJuice/issues/new/choose) (attach OS, `juice version`, and `juice doctor` output)
-- **Security Vulnerabilities:** Do **not** post publicly — follow [`SECURITY.md`](SECURITY.md).
+- **Icons show as boxes (`□`):** Install a Nerd Font (via `install.ps1` or [nerdfonts.com](https://www.nerdfonts.com/font-downloads)) and select it in Windows Terminal (`Settings -> Defaults -> Appearance -> Font face`).
+- **Script execution blocked:** Run `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`.
+- **New tool not found after installing:** Restart your terminal so User `PATH` refreshes, then run `profile ClearCache`.
+- **Want a clean shell to troubleshoot:** `$env:PWSH_MINIMAL = '1'; pwsh`.
+- **Remove cleanly:** `juice-uninstall -RemoveFiles`.
 
-## 4. Support the Project
+## Bugs & Feature Requests
 
-If TheSecretJuice saves you time, consider starring the repo or sponsoring via [`.github/FUNDING.yml`](.github/FUNDING.yml) (`buymeacoffee.com/raghavans5g`).
+Open an issue on [GitHub Issues](https://github.com/mini-page/TheSecretJuice/issues) with your PowerShell version (`$PSVersionTable.PSVersion`) and output of `juice-doctor`.

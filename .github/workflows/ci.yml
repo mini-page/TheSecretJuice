@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, feat/* ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-powershell:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run AST, JSON, sandbox install & boot checks
+        shell: pwsh
+        run: .\scripts\test-scripts.ps1
+
+      - name: Verify offline docs bundle is up to date
+        shell: pwsh
+        run: |
+          .\scripts\build-docs-bundle.ps1
+          git diff --exit-code docs/assets/data/catalog-bundle.js

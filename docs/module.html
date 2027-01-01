@@ -3,109 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TheSecretJuice v4 Documentation Viewer — Read detailed guides, commands, flags, and source links for every module and pack.">
-  <title>Documentation — TheSecretJuice v4</title>
+  <meta name="description" content="TheSecretJuice v5 script documentation viewer.">
+  <title>Documentation — TheSecretJuice v5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/scrollbar.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <style>
-    .markdown-body {
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-    }
-    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
-      margin-top: 1.5rem;
-      margin-bottom: 0.9rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: #fff;
-    }
-    .markdown-body h1 {
-      font-size: 2.25rem;
-      margin-top: 0;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border);
-      background: linear-gradient(45deg, var(--primary), var(--secondary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .markdown-body h2 {
-      font-size: 1.5rem;
-      padding-bottom: 0.3rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .markdown-body h3 { font-size: 1.2rem; color: var(--secondary); }
-    .markdown-body p { margin-bottom: 1rem; color: var(--text); }
-    .markdown-body a { color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; }
-    .markdown-body a:hover { color: var(--accent); }
-    .markdown-body code {
-      padding: 0.15em 0.4em;
-      font-size: 0.88em;
-      background-color: rgba(255,255,255,0.08);
-      border-radius: 5px;
-      color: #67e8f9;
-    }
-    .markdown-body pre {
-      padding: 1rem 1.2rem;
-      overflow-x: auto;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      background-color: #0b0e14;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 1.25rem;
-    }
-    .markdown-body pre code {
-      padding: 0;
-      background: transparent;
-      color: #d1d5db;
-    }
-    .markdown-body ul, .markdown-body ol {
-      padding-left: 1.6rem;
-      margin-bottom: 1rem;
-      list-style: revert;
-    }
-    .markdown-body li { margin-top: 0.3rem; color: var(--text); }
-    .markdown-body blockquote {
-      padding: 0.75rem 1rem;
-      color: var(--text-dim);
-      border-left: 4px solid var(--primary);
-      margin-bottom: 1.25rem;
-      background: rgba(233, 30, 99, 0.06);
-      border-radius: 0 8px 8px 0;
-    }
-    .markdown-body table {
-      display: block;
-      width: 100%;
-      overflow-x: auto;
-      margin-bottom: 1.25rem;
-      border-collapse: collapse;
-    }
-    .markdown-body table th, .markdown-body table td {
-      padding: 0.6rem 0.9rem;
-      border: 1px solid var(--border);
-      text-align: left;
-    }
-    .markdown-body table th {
-      background: rgba(0, 188, 212, 0.1);
-      color: #67e8f9;
-      font-weight: 700;
-    }
-    .markdown-body table tr:nth-child(2n) { background-color: rgba(255,255,255,0.03); }
-    .markdown-body hr { border: 0; border-top: 1px solid var(--border); margin: 1.75rem 0; }
-    .markdown-body img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin: 0.75rem 0; }
+    .markdown-body { color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.65; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 { margin-top: 1.5rem; margin-bottom: 0.9rem; font-weight: 700; color: #fff; }
+    .markdown-body h1 { font-size: 2.2rem; margin-top: 0; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); background: linear-gradient(45deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .markdown-body h2 { font-size: 1.45rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--border); }
+    .markdown-body p { margin-bottom: 1rem; }
+    .markdown-body a { color: var(--secondary); text-decoration: underline; }
+    .markdown-body code { padding: 0.15em 0.4em; font-size: 0.88em; background-color: rgba(255,255,255,0.08); border-radius: 5px; color: #67e8f9; }
+    .markdown-body pre { padding: 1rem 1.2rem; overflow-x: auto; background-color: #0b0e14; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem; }
+    .markdown-body pre code { padding: 0; background: transparent; color: #d1d5db; }
+    .markdown-body ul, .markdown-body ol { padding-left: 1.6rem; margin-bottom: 1rem; list-style: revert; }
+    .markdown-body blockquote { padding: 0.75rem 1rem; color: var(--text-dim); border-left: 4px solid var(--primary); margin-bottom: 1.25rem; background: rgba(233, 30, 99, 0.06); border-radius: 0 8px 8px 0; }
+    .markdown-body table { display: block; width: 100%; overflow-x: auto; margin-bottom: 1.25rem; border-collapse: collapse; }
+    .markdown-body table th, .markdown-body table td { padding: 0.6rem 0.9rem; border: 1px solid var(--border); text-align: left; }
+    .markdown-body table th { background: rgba(0, 188, 212, 0.1); color: #67e8f9; }
   </style>
 </head>
 <body>
   <nav class="navbar">
     <div class="navbar-container">
       <a href="index.html" class="navbar-brand">
-        <span class="navbar-icon">💉</span>
+        <span class="navbar-icon">⚡</span>
         <span class="gradient-text">TheSecretJuice</span>
       </a>
       <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
@@ -113,12 +41,11 @@
       </button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
-        <li><a href="modules.html">Modules</a></li>
-        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="modules.html">Scripts</a></li>
         <li><a href="themes.html">Themes</a></li>
         <li><a href="presets.html">Presets</a></li>
-        <li><a href="structure.html">Structure</a></li>
         <li><a href="installation.html">Install</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
         <li><a href="contribute.html">Contribute</a></li>
         <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
           <i class="fab fa-github"></i> GitHub
@@ -127,33 +54,19 @@
     </div>
   </nav>
 
-  <main style="max-width: 1040px; margin: 0 auto; padding: 3rem 2rem;">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
-      <a href="modules.html" class="btn btn-outline btn-sm">
-        <i class="fas fa-arrow-left"></i> All Modules &amp; Docs
-      </a>
-      <span id="liveLinkSlot"></span>
+  <main style="max-width: 1000px; margin: 0 auto; padding: 3rem 2rem;">
+    <div style="margin-bottom: 1.5rem;">
+      <a href="modules.html" class="btn btn-outline btn-sm"><i class="fas fa-arrow-left"></i> All Scripts</a>
     </div>
-
     <div id="metaBar" class="glass doc-header-bar" style="display:none;"></div>
-
-    <article class="glass" style="padding: 2.5rem; border-radius: 16px;" id="docContainer">
-      <div style="text-align: center; padding: 4rem;">
-        <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
-        <h3 style="color: var(--text);">Loading documentation...</h3>
-      </div>
+    <article class="glass" style="padding: 2.25rem; border-radius: 16px;" id="docContainer">
+      <div style="text-align: center; padding: 3rem;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i></div>
     </article>
   </main>
 
   <footer class="footer">
     <div class="footer-content">
-      <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
-        <a href="structure.html"><i class="fas fa-sitemap"></i> Structure</a>
-        <a href="installation.html"><i class="fas fa-download"></i> Install</a>
-      </div>
-      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
+      <p class="footer-copyright">© 2026 TheSecretJuice v5. MIT License.</p>
     </div>
   </footer>
 
@@ -161,14 +74,7 @@
   <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
-    const GH_TREE = 'https://github.com/mini-page/TheSecretJuice/tree/main/';
     const GH_BLOB = 'https://github.com/mini-page/TheSecretJuice/blob/main/';
-    const GUIDE_ALIASES = {
-      'presets-guide': 'guides/presets.md',
-      'plugins-guide': 'guides/plugins.md',
-      'structure-guide': 'guides/structure.md'
-    };
-
     function sanitizeRenderedHTML(dirtyHTML) {
       const tpl = document.createElement('template');
       tpl.innerHTML = dirtyHTML;
@@ -176,123 +82,64 @@
       tpl.content.querySelectorAll('*').forEach(el => {
         for (const attr of Array.from(el.attributes)) {
           const name = attr.name.toLowerCase();
-          if (name.startsWith('on')) {
-            el.removeAttribute(attr.name);
-          } else if (name === 'href' || name === 'src') {
-            const val = attr.value.trim();
-            if (/^(javascript|vbscript|data):/i.test(val)) {
-              el.removeAttribute(attr.name);
-            }
-          }
+          if (name.startsWith('on')) el.removeAttribute(attr.name);
+          else if ((name === 'href' || name === 'src') && /^(javascript|vbscript|data):/i.test(attr.value.trim())) el.removeAttribute(attr.name);
         }
       });
       return tpl.innerHTML;
     }
-
     async function loadCatalogEntries() {
-      if (window.location.protocol === 'file:' && Array.isArray(window.JUICE_CATALOG)) {
-        return window.JUICE_CATALOG;
-      }
+      if (window.location.protocol === 'file:' && Array.isArray(window.JUICE_CATALOG)) return window.JUICE_CATALOG;
       try {
-        const catResp = await fetch('assets/data/modules.json');
-        if (catResp.ok) return await catResp.json();
+        const r = await fetch('assets/data/modules.json');
+        if (r.ok) return await r.json();
       } catch (_) {}
       return Array.isArray(window.JUICE_CATALOG) ? window.JUICE_CATALOG : [];
     }
-
     async function loadMarkdownText(filePath) {
-      if (window.location.protocol === 'file:' && window.JUICE_DOCS && window.JUICE_DOCS[filePath]) {
-        return window.JUICE_DOCS[filePath];
-      }
+      if (window.location.protocol === 'file:' && window.JUICE_DOCS && window.JUICE_DOCS[filePath]) return window.JUICE_DOCS[filePath];
       try {
-        const response = await fetch(filePath);
-        if (response.ok) return await response.text();
-        if (window.JUICE_DOCS && window.JUICE_DOCS[filePath]) return window.JUICE_DOCS[filePath];
-        throw new Error(`HTTP ${response.status} while loading docs/${filePath}`);
-      } catch (err) {
-        if (window.JUICE_DOCS && window.JUICE_DOCS[filePath]) return window.JUICE_DOCS[filePath];
-        throw err;
-      }
+        const r = await fetch(filePath);
+        if (r.ok) return await r.text();
+      } catch (_) {}
+      if (window.JUICE_DOCS && window.JUICE_DOCS[filePath]) return window.JUICE_DOCS[filePath];
+      throw new Error('Could not load docs/' + filePath);
     }
-
     document.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(window.location.search);
       const rawName = (params.get('name') || '').replace(/[^a-zA-Z0-9_-]/g, '');
-      const type = (params.get('type') || 'module').toLowerCase();
       const container = document.getElementById('docContainer');
       const metaBar = document.getElementById('metaBar');
-
       if (!rawName) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:2rem;">
-            <i class="fas fa-triangle-exclamation" style="font-size:3rem; color:var(--warning); margin-bottom:1rem;"></i>
-            <h2 style="font-size:1.75rem; font-weight:700; margin-bottom:0.5rem;">Document Not Specified</h2>
-            <p style="color:var(--text-dim);">Pick any module, guide, or pack from the <a href="modules.html">Modules &amp; Docs</a> page.</p>
-          </div>`;
+        container.innerHTML = '<p style="color:var(--text-dim); text-align:center;">Pick a script from <a href="modules.html">Scripts</a>.</p>';
         return;
       }
-
       const catalog = await loadCatalogEntries();
       const entry = catalog.find(m => m.id.toLowerCase() === rawName.toLowerCase()) || null;
-
-      let filePath = '';
-      if (entry && entry.docPath) {
-        filePath = entry.docPath;
-      } else if (GUIDE_ALIASES[rawName.toLowerCase()]) {
-        filePath = GUIDE_ALIASES[rawName.toLowerCase()];
-      } else if (type === 'pack' || rawName.toLowerCase().includes('pack')) {
-        filePath = `packs/${rawName}.md`;
-      } else if (type === 'guide') {
-        filePath = `guides/${rawName}.md`;
-      } else {
-        filePath = `modules/${rawName}.md`;
-      }
-
+      const filePath = (entry && entry.docPath) ? entry.docPath : `modules/${rawName}.md`;
       if (entry) {
-        const safeName = sanitizeHTML(entry.name);
-        const safeCat = sanitizeHTML(entry.category || '');
-        const safeVer = entry.version ? `<span class="badge badge-primary">v${sanitizeHTML(entry.version)}</span>` : '';
-        const safeBin = entry.binary ? `<span class="cmd-pill">bin: ${sanitizeHTML(entry.binary)}</span>` : '';
-        const folderUrl = entry.repoPath ? `${GH_TREE}${entry.repoPath}` : 'https://github.com/mini-page/TheSecretJuice';
-        const rawDocUrl = `${GH_BLOB}docs/${filePath}`;
         metaBar.style.display = 'flex';
         metaBar.innerHTML = `
           <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
-            <strong style="font-size:1.05rem;">${safeName}</strong>
-            ${safeVer}
-            <span class="badge badge-outline" style="color:var(--text-dim);">${safeCat}</span>
-            ${safeBin}
+            <strong>${sanitizeHTML(entry.name)}</strong>
+            <span class="badge badge-primary">v${sanitizeHTML(entry.version || '5.0.0')}</span>
+            <span class="badge badge-outline" style="color:var(--text-dim);">${sanitizeHTML(entry.category || '')}</span>
           </div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <a href="${sanitizeAttribute(folderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-              <i class="fas fa-folder-open"></i> In-Repo Source
-            </a>
-            <a href="${sanitizeAttribute(rawDocUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <i class="fab fa-markdown"></i> View MD
-            </a>
+          <div style="display:flex; gap:0.5rem;">
+            <a href="${sanitizeAttribute(GH_BLOB + (entry.repoPath || ''))}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><i class="fas fa-code"></i> Source</a>
+            <a href="${sanitizeAttribute(GH_BLOB + 'docs/' + filePath)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-markdown"></i> MD</a>
           </div>`;
       }
-
       try {
-        const markdown = await loadMarkdownText(filePath);
+        const md = await loadMarkdownText(filePath);
         if (typeof marked !== 'undefined' && typeof marked.parse === 'function') {
-          const parsed = marked.parse(markdown);
-          container.innerHTML = `<div class="markdown-body fade-in">${sanitizeRenderedHTML(parsed)}</div>`;
+          container.innerHTML = `<div class="markdown-body fade-in">${sanitizeRenderedHTML(marked.parse(md))}</div>`;
         } else {
-          container.innerHTML = `<div class="markdown-body fade-in"><p style="color:var(--text-dimmer);">Offline raw Markdown view (connect to internet for rich formatting).</p><pre><code>${sanitizeHTML(markdown)}</code></pre></div>`;
+          container.innerHTML = `<div class="markdown-body"><pre><code>${sanitizeHTML(md)}</code></pre></div>`;
         }
-        document.title = `${entry ? entry.name : rawName} — Docs | TheSecretJuice v4`;
+        document.title = `${entry ? entry.name : rawName} — TheSecretJuice v5`;
       } catch (err) {
-        container.innerHTML = `
-          <div style="text-align:center; padding:2rem;">
-            <i class="fas fa-file-circle-xmark" style="font-size:3rem; color:var(--error); margin-bottom:1rem;"></i>
-            <h2 style="font-size:1.75rem; font-weight:700; margin-bottom:0.5rem;">Documentation Not Found</h2>
-            <p style="color:var(--text-dim); margin-bottom:0.5rem;">Could not load <code>docs/${sanitizeHTML(filePath)}</code>.</p>
-            <p style="color:var(--text-dimmer); font-size:0.9rem; margin-bottom:1.5rem;">${sanitizeHTML(err.message)}</p>
-            <a href="https://github.com/mini-page/TheSecretJuice/tree/main/docs" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <i class="fab fa-github"></i> Browse docs/ on GitHub
-            </a>
-          </div>`;
+        container.innerHTML = `<p style="color:var(--error); text-align:center;">${sanitizeHTML(err.message)}</p>`;
       }
     });
   </script>

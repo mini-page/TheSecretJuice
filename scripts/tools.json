@@ -1,0 +1,428 @@
+{
+  "version": "5.0.0",
+  "repo": "mini-page/TheSecretJuice",
+  "branch": "main",
+  "cliTools": [
+    {
+      "id": "eza",
+      "name": "eza",
+      "cmd": "eza",
+      "category": "Navigation",
+      "replaces": "ls / dir",
+      "desc": "Modern ls with Nerd Font icons, git status, tree views & colors",
+      "wingetId": "eza-community.eza",
+      "scoopPkg": "eza",
+      "chocoPkg": "eza",
+      "recommended": true,
+      "scriptGroup": "nav"
+    },
+    {
+      "id": "zoxide",
+      "name": "zoxide",
+      "cmd": "zoxide",
+      "category": "Navigation",
+      "replaces": "cd",
+      "desc": "Smarter cd that remembers your most-used folders (z / zz / zi)",
+      "wingetId": "ajeetdsouza.zoxide",
+      "scoopPkg": "zoxide",
+      "chocoPkg": "zoxide",
+      "recommended": true,
+      "scriptGroup": "nav"
+    },
+    {
+      "id": "fzf",
+      "name": "fzf",
+      "cmd": "fzf",
+      "category": "Search",
+      "replaces": "manual filtering",
+      "desc": "Blazing-fast interactive fuzzy finder for files, history, git & processes",
+      "wingetId": "junegunn.fzf",
+      "scoopPkg": "fzf",
+      "chocoPkg": "fzf",
+      "recommended": true,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "bat",
+      "name": "bat",
+      "cmd": "bat",
+      "category": "Search",
+      "replaces": "cat / type",
+      "desc": "cat clone with syntax highlighting, line numbers & git integration",
+      "wingetId": "sharkdp.bat",
+      "scoopPkg": "bat",
+      "chocoPkg": "bat",
+      "recommended": true,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "ripgrep",
+      "name": "ripgrep (rg)",
+      "cmd": "rg",
+      "category": "Search",
+      "replaces": "grep / Select-String",
+      "desc": "Ultra-fast recursive text search respecting .gitignore",
+      "wingetId": "BurntSushi.ripgrep.MSVC",
+      "scoopPkg": "ripgrep",
+      "chocoPkg": "ripgrep",
+      "recommended": true,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "fd",
+      "name": "fd",
+      "cmd": "fd",
+      "category": "Search",
+      "replaces": "find",
+      "desc": "Simple, fast & user-friendly alternative to find",
+      "wingetId": "sharkdp.fd",
+      "scoopPkg": "fd",
+      "chocoPkg": "fd",
+      "recommended": true,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "cmd": "git",
+      "category": "Dev",
+      "replaces": "manual versioning",
+      "desc": "Version control required for git-enhance and project discovery",
+      "wingetId": "Git.Git",
+      "scoopPkg": "git",
+      "chocoPkg": "git",
+      "recommended": true,
+      "scriptGroup": "git"
+    },
+    {
+      "id": "delta",
+      "name": "delta",
+      "cmd": "delta",
+      "category": "Dev",
+      "replaces": "git diff",
+      "desc": "Syntax-highlighting pager for git diff, git show & git log",
+      "wingetId": "dandavison.delta",
+      "scoopPkg": "delta",
+      "chocoPkg": "delta",
+      "recommended": false,
+      "scriptGroup": "git"
+    },
+    {
+      "id": "lazygit",
+      "name": "lazygit",
+      "cmd": "lazygit",
+      "category": "Dev",
+      "replaces": "verbose git CLI",
+      "desc": "Simple interactive terminal UI for git staging, rebasing & logs",
+      "wingetId": "JesseDuffield.lazygit",
+      "scoopPkg": "lazygit",
+      "chocoPkg": "lazygit",
+      "recommended": false,
+      "scriptGroup": "git"
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "cmd": "gh",
+      "category": "Dev",
+      "replaces": "browser PR/issue hops",
+      "desc": "Official GitHub CLI for PRs, issues, releases & repos",
+      "wingetId": "GitHub.cli",
+      "scoopPkg": "gh",
+      "chocoPkg": "gh",
+      "recommended": false,
+      "scriptGroup": "git"
+    },
+    {
+      "id": "jq",
+      "name": "jq",
+      "cmd": "jq",
+      "category": "Data",
+      "replaces": "manual JSON parsing",
+      "desc": "Lightweight command-line JSON processor & formatter",
+      "wingetId": "jqlang.jq",
+      "scoopPkg": "jq",
+      "chocoPkg": "jq",
+      "recommended": false,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "yq",
+      "name": "yq",
+      "cmd": "yq",
+      "category": "Data",
+      "replaces": "manual YAML parsing",
+      "desc": "Portable YAML, JSON, XML & TOML processor",
+      "wingetId": "MikeFarah.yq",
+      "scoopPkg": "yq",
+      "chocoPkg": "yq",
+      "recommended": false,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "glow",
+      "name": "glow",
+      "cmd": "glow",
+      "category": "Data",
+      "replaces": "raw Markdown",
+      "desc": "Render Markdown beautifully right in your terminal",
+      "wingetId": "charmbracelet.glow",
+      "scoopPkg": "glow",
+      "chocoPkg": "glow",
+      "recommended": false,
+      "scriptGroup": "search"
+    },
+    {
+      "id": "tealdeer",
+      "name": "tldr (tealdeer)",
+      "cmd": "tldr",
+      "category": "Productivity",
+      "replaces": "long man pages",
+      "desc": "Fast, concise, example-first help pages for CLI commands",
+      "wingetId": "dbrgn.tealdeer",
+      "scoopPkg": "tealdeer",
+      "chocoPkg": "tealdeer",
+      "recommended": false,
+      "scriptGroup": "profile"
+    },
+    {
+      "id": "dust",
+      "name": "dust",
+      "cmd": "dust",
+      "category": "System",
+      "replaces": "du",
+      "desc": "Intuitive visual disk usage tree analyzer",
+      "wingetId": "bootandy.dust",
+      "scoopPkg": "dust",
+      "chocoPkg": "dust",
+      "recommended": false,
+      "scriptGroup": "sys"
+    },
+    {
+      "id": "btop",
+      "name": "btop",
+      "cmd": "btop",
+      "category": "System",
+      "replaces": "top / Task Manager",
+      "desc": "Rich interactive resource monitor for CPU, memory, disks & network",
+      "wingetId": "aristocratos.btop4win",
+      "scoopPkg": "btop",
+      "chocoPkg": "btop",
+      "recommended": false,
+      "scriptGroup": "sys"
+    },
+    {
+      "id": "fastfetch",
+      "name": "fastfetch",
+      "cmd": "fastfetch",
+      "category": "System",
+      "replaces": "neofetch / systeminfo",
+      "desc": "Instant C-based system info display",
+      "wingetId": "Fastfetch-cli.Fastfetch",
+      "scoopPkg": "fastfetch",
+      "chocoPkg": "fastfetch",
+      "recommended": false,
+      "scriptGroup": "sys"
+    },
+    {
+      "id": "yt-dlp",
+      "name": "yt-dlp",
+      "cmd": "yt-dlp",
+      "category": "Media",
+      "replaces": "manual downloaders",
+      "desc": "Feature-rich video & audio downloader supporting 1000+ sites",
+      "wingetId": "yt-dlp.yt-dlp",
+      "scoopPkg": "yt-dlp",
+      "chocoPkg": "yt-dlp",
+      "recommended": false,
+      "scriptGroup": "media"
+    },
+    {
+      "id": "ffmpeg",
+      "name": "ffmpeg",
+      "cmd": "ffmpeg",
+      "category": "Media",
+      "replaces": "manual muxing",
+      "desc": "Required by yt-dlp for MP4 merging, MP3 conversion & subtitles",
+      "wingetId": "Gyan.FFmpeg",
+      "scoopPkg": "ffmpeg",
+      "chocoPkg": "ffmpeg",
+      "recommended": false,
+      "scriptGroup": "media"
+    },
+    {
+      "id": "oh-my-posh",
+      "name": "Oh My Posh",
+      "cmd": "oh-my-posh",
+      "category": "Prompt",
+      "replaces": "plain PS prompt",
+      "desc": "Customizable prompt theme engine (powers highContext Dark & Neon)",
+      "wingetId": "JanDeDobbeleer.OhMyPosh",
+      "scoopPkg": "oh-my-posh",
+      "chocoPkg": "oh-my-posh",
+      "recommended": true,
+      "scriptGroup": "profile"
+    },
+    {
+      "id": "starship",
+      "name": "Starship",
+      "cmd": "starship",
+      "category": "Prompt",
+      "replaces": "plain PS prompt",
+      "desc": "Minimal, blazing-fast cross-shell prompt (alternative to Oh My Posh)",
+      "wingetId": "Starship.Starship",
+      "scoopPkg": "starship",
+      "chocoPkg": "starship",
+      "recommended": false,
+      "scriptGroup": "profile"
+    }
+  ],
+  "psModules": [
+    {
+      "id": "Terminal-Icons",
+      "name": "Terminal-Icons",
+      "desc": "Colorized file & folder Nerd Font icons inside PowerShell Get-ChildItem",
+      "recommended": true,
+      "lazy": false
+    },
+    {
+      "id": "PSReadLine",
+      "name": "PSReadLine",
+      "desc": "History predictions, syntax coloring & MenuComplete tab completion",
+      "recommended": false,
+      "lazy": false
+    },
+    {
+      "id": "PSFzf",
+      "name": "PSFzf",
+      "desc": "Deep PowerShell keybindings (Ctrl+T / Ctrl+R) backed by fzf (lazy-loaded)",
+      "recommended": false,
+      "lazy": true
+    },
+    {
+      "id": "posh-git",
+      "name": "posh-git",
+      "desc": "Git tab completion inside PowerShell (lazy-loaded)",
+      "recommended": false,
+      "lazy": true
+    }
+  ],
+  "fonts": [
+    {
+      "id": "CascadiaMono",
+      "displayName": "CaskaydiaCove Nerd Font",
+      "familyFace": "CaskaydiaCove Nerd Font Mono",
+      "ompName": "CascadiaMono",
+      "scoopPkg": "CascadiaMono-NF",
+      "desc": "Microsoft Cascadia Mono patched with Nerd Font glyphs (recommended)"
+    },
+    {
+      "id": "JetBrainsMono",
+      "displayName": "JetBrainsMono Nerd Font",
+      "familyFace": "JetBrainsMono Nerd Font",
+      "ompName": "JetBrainsMono",
+      "scoopPkg": "JetBrainsMono-NF",
+      "desc": "Crisp developer monospace with ligatures & Nerd Font icons"
+    },
+    {
+      "id": "Meslo",
+      "displayName": "MesloLGM Nerd Font",
+      "familyFace": "MesloLGM Nerd Font",
+      "ompName": "Meslo",
+      "scoopPkg": "Meslo-NF",
+      "desc": "Balanced Menlo derivative ideal for Powerline & Oh My Posh"
+    },
+    {
+      "id": "FiraCode",
+      "displayName": "FiraCode Nerd Font",
+      "familyFace": "FiraCode Nerd Font",
+      "ompName": "FiraCode",
+      "scoopPkg": "FiraCode-NF",
+      "desc": "Popular ligature font with complete Nerd Font icon coverage"
+    }
+  ],
+  "themes": [
+    {
+      "id": "highContext-dark",
+      "name": "highContext Dark",
+      "engine": "oh-my-posh",
+      "file": "presets/highContext-dark.omp.json",
+      "repoPath": "Presets/highContext-dark.omp.json",
+      "desc": "Two-line powerline context prompt (deep teal, slate, sand, copper & plum)"
+    },
+    {
+      "id": "highContext-neon",
+      "name": "highContext Neon",
+      "engine": "oh-my-posh",
+      "file": "presets/highContext-neon.omp.json",
+      "repoPath": "Presets/highContext-neon.omp.json",
+      "desc": "Vibrant high-contrast powerline prompt (magenta, sky, cyan & violet)"
+    },
+    {
+      "id": "starship",
+      "name": "Starship Default",
+      "engine": "starship",
+      "file": "",
+      "repoPath": "",
+      "desc": "Minimal fast prompt powered by Starship"
+    },
+    {
+      "id": "none",
+      "name": "None (Keep Current Prompt)",
+      "engine": "none",
+      "file": "",
+      "repoPath": "",
+      "desc": "Skip prompt theming and keep your existing shell prompt"
+    }
+  ],
+  "scripts": [
+    {
+      "id": "profile",
+      "file": "profile-enhance.ps1",
+      "name": "Profile Enhancer & Manager",
+      "desc": "Cached CLI init, lazy module loader, PSReadLine defaults, profile stats/backup & juice commands",
+      "required": true,
+      "defaultEnabled": true
+    },
+    {
+      "id": "nav",
+      "file": "nav-enhance.ps1",
+      "name": "Navigation Enhancement",
+      "desc": "eza (ll/la/lt/ltt/lbig/lr/lg), optional smart ls, zoxide (zz/zi/zx), bookmarks & parent jumps",
+      "required": false,
+      "defaultEnabled": true
+    },
+    {
+      "id": "search",
+      "file": "search-enhance.ps1",
+      "name": "Search & Preview Enhancement",
+      "desc": "fzf, bat, ripgrep & fd workflows (fz, ff, fcd, fgrep, fh, fp, bcat)",
+      "required": false,
+      "defaultEnabled": true
+    },
+    {
+      "id": "git",
+      "file": "git-enhance.ps1",
+      "name": "Git Enhancement",
+      "desc": "Interactive git menu (g), fuzzy staging/branches/logs, delta diff & conventional commits",
+      "required": false,
+      "defaultEnabled": true
+    },
+    {
+      "id": "media",
+      "file": "media-enhance.ps1",
+      "name": "Media Enhancement (yt-dlp)",
+      "desc": "yt-dlp interactive launcher (yt) & video/audio/playlist/cookie presets (preserves ~/.ytdlp-settings.json)",
+      "required": false,
+      "defaultEnabled": true
+    },
+    {
+      "id": "sys",
+      "file": "sys-enhance.ps1",
+      "name": "System & Files Enhancement",
+      "desc": "Safe robocopy sync presets (dry-run & confirm), EFS cipher helpers, sys-info, net-info, ports & clean-temp",
+      "required": false,
+      "defaultEnabled": true
+    }
+  ]
+}

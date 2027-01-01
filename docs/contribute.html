@@ -3,106 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Contribute to TheSecretJuice v4 — scaffold standalone Go + Bubble Tea modules, write docs, or report bugs.">
-  <link rel="canonical" href="https://mini-page.github.io/TheSecretJuice/contribute.html">
-  <title>Contribute — TheSecretJuice v4</title>
+  <title>Contribute — TheSecretJuice v5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/scrollbar.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body>
   <nav class="navbar">
     <div class="navbar-container">
-      <a href="index.html" class="navbar-brand">
-        <span class="navbar-icon">💉</span>
-        <span class="gradient-text">TheSecretJuice</span>
-      </a>
-      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
-        <i class="fas fa-bars"></i>
-      </button>
+      <a href="index.html" class="navbar-brand"><span class="navbar-icon">⚡</span><span class="gradient-text">TheSecretJuice</span></a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
-        <li><a href="modules.html">Modules</a></li>
-        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="modules.html">Scripts</a></li>
         <li><a href="themes.html">Themes</a></li>
         <li><a href="presets.html">Presets</a></li>
-        <li><a href="structure.html">Structure</a></li>
         <li><a href="installation.html">Install</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a></li>
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></li>
       </ul>
     </div>
   </nav>
 
-  <main style="max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem;">
-    <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 0.75rem;">
-      <span class="gradient-text">Contribute</span>
-    </h1>
-    <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 2.5rem;">
-      Help build fast, zero-web native terminal tools. Contributions of modules, themes, docs, and bug fixes are welcome!
-    </p>
+  <main style="max-width: 920px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <h1 style="font-size: 3rem; font-weight: 900; text-align: center; margin-bottom: 2.5rem;"><span class="gradient-text">Contribute</span></h1>
+    <section class="glass" style="padding: 2rem;">
+      <p style="color: var(--text-dim); margin-bottom: 1rem;">Keep PRs fast, focused on terminal enhancements, compatible with PowerShell 5.1 &amp; 7+, and silent on startup.</p>
+      <div class="code-block"><pre><code># Run full syntax, JSON, sandbox install &amp; boot verification
+.\scripts\test-scripts.ps1
 
-    <section class="card" style="margin-bottom: 1.75rem;">
-      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem;">
-        <i class="fas fa-bolt" style="color: var(--primary);"></i> Create a New v4 Go Module
-      </h2>
-      <div class="code-block">
-        <pre><code>juice plugin create mytool
-juice add mytool
-juice-help mytool
-go test ./...</code></pre>
-      </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
-        <li>Must live in <code>modules/&lt;name&gt;/</code> with its own <code>go.mod</code> and <code>juice.module.json</code></li>
-        <li>Must compile standalone with <code>GOWORK=off</code> and <code>CGO_ENABLED=0</code></li>
-        <li>Implement <code>--juice-health</code>, <code>--version</code>, and unified <code>-help</code> via <code>pkg/juicekit/helpui</code></li>
-        <li>No embedded HTTP servers or web UIs (native CLI/TUI only)</li>
-      </ul>
-    </section>
-
-    <section class="card" style="margin-bottom: 1.75rem;">
-      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem;">
-        <i class="fas fa-book" style="color: var(--secondary);"></i> Update the Docs Website
-      </h2>
-      <ol style="color: var(--text-dim); margin-left: 1.5rem; list-style: decimal; line-height: 1.9;">
-        <li>Add a markdown file in <code>docs/modules/&lt;name&gt;.md</code></li>
-        <li>Register the module entry in <code>docs/assets/data/modules.json</code></li>
-        <li>Preview locally with <code>python -m http.server 8000</code> inside <code>docs/</code></li>
-      </ol>
-    </section>
-
-    <section class="card">
-      <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.75rem;">
-        <i class="fas fa-code-pull-request" style="color: var(--success);"></i> Submitting a PR
-      </h2>
-      <ol style="color: var(--text-dim); margin-left: 1.5rem; list-style: decimal; line-height: 1.9;">
-        <li>Fork <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">mini-page/TheSecretJuice</a></li>
-        <li>Create a feature branch</li>
-        <li>Run <code>.\scripts\verify-parity.ps1</code> (or module unit tests)</li>
-        <li>Commit with conventional messages (<code>feat:</code>, <code>fix:</code>, <code>docs:</code>) and open a PR</li>
-      </ol>
-      <p style="color: var(--text-dimmer); font-size: 0.9rem; margin-top: 1rem;">
-        See also <a href="https://github.com/mini-page/TheSecretJuice/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> and the <a href="module.html?name=plugins-guide&amp;type=guide">Plugin Guide</a>.
-      </p>
+# Refresh offline docs bundle after editing docs/
+.\scripts\build-docs-bundle.ps1</code></pre></div>
+      <p style="color: var(--text-dim); margin-top: 1rem;">See <a href="https://github.com/mini-page/TheSecretJuice/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a> for full guidelines.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://github.com/mini-page/TheSecretJuice/issues" target="_blank" rel="noopener noreferrer"><i class="fas fa-bug"></i> Report Issue</a>
-        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
-      </div>
-      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="footer-content"><p class="footer-copyright">© 2026 TheSecretJuice v5. MIT License.</p></div></footer>
   <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

@@ -3,115 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TheSecretJuice release history from v2.0 PowerShell Steroids to v4.0 Native Go + Bubble Tea Monorepo.">
-  <link rel="canonical" href="https://mini-page.github.io/TheSecretJuice/changelog.html">
-  <title>Changelog — TheSecretJuice v4</title>
+  <title>Changelog — TheSecretJuice v5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/scrollbar.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💉</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 </head>
 <body>
   <nav class="navbar">
     <div class="navbar-container">
-      <a href="index.html" class="navbar-brand">
-        <span class="navbar-icon">💉</span>
-        <span class="gradient-text">TheSecretJuice</span>
-      </a>
-      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation">
-        <i class="fas fa-bars"></i>
-      </button>
+      <a href="index.html" class="navbar-brand"><span class="navbar-icon">⚡</span><span class="gradient-text">TheSecretJuice</span></a>
+      <button class="navbar-toggle" id="mobileMenuToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
       <ul class="navbar-nav">
         <li><a href="index.html">Home</a></li>
-        <li><a href="modules.html">Modules</a></li>
-        <li><a href="docbook.html">Docbook</a></li>
+        <li><a href="modules.html">Scripts</a></li>
         <li><a href="themes.html">Themes</a></li>
         <li><a href="presets.html">Presets</a></li>
-        <li><a href="structure.html">Structure</a></li>
         <li><a href="installation.html">Install</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
         <li><a href="contribute.html">Contribute</a></li>
-        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-github"></i> GitHub
-        </a></li>
+        <li><a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></li>
       </ul>
     </div>
   </nav>
 
-  <main style="max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem;">
-    <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 0.75rem;">
-      <span class="gradient-text">Changelog</span>
-    </h1>
-    <p style="color: var(--text-dim); font-size: 1.1rem; margin-bottom: 2.5rem;">
-      Evolution from PowerShell wrappers to a native Go + Bubble Tea monorepo.
-    </p>
-
-    <section class="card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--success);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <h2 style="font-size: 1.65rem; font-weight: 800;">
-          <i class="fas fa-sparkles" style="color: var(--success);"></i> v4.0.1 — Standalone Parity &amp; UX Polish
-        </h2>
-        <span class="badge badge-success">December 2026</span>
-      </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
-        <li>Embedded all 27 <code>modules/winbatched/scripts/</code> files directly into <code>winbatched.exe</code> (<code>embed.FS</code>) and bundled <code>scripts/</code> inside <code>TheSecretJuice-v4.0.1-windows-amd64.zip</code> so standalone installs work with zero cloned repo</li>
-        <li>Updated <code>juice add</code> and dashboard <code>i</code>/<code>u</code> notices to print <code>Downloading</code>/<code>Downloaded</code> in standalone release mode</li>
-        <li>Added embedded-script extraction test for <code>modules/winbatched</code> to CI (<code>.github/workflows/release.yml</code>)</li>
+  <main style="max-width: 920px; margin: 0 auto; padding: 3.5rem 2rem;">
+    <h1 style="font-size: 3rem; font-weight: 900; text-align: center; margin-bottom: 2.5rem;"><span class="gradient-text">Changelog</span></h1>
+    <section class="card" style="border-left: 4px solid var(--primary); margin-bottom: 1.5rem;">
+      <h2 style="font-size: 1.45rem; font-weight: 800;">v5.0.0 — Enhancer-Only Pivot</h2>
+      <ul style="color: var(--text-dim); margin: 0.75rem 0 0 1.4rem; list-style: disc; line-height: 1.8;">
+        <li>Refocused repo exclusively on fast, modular PowerShell terminal enhancements.</li>
+        <li>Added interactive one-line <code>install.ps1</code> (21 CLI tools, PS visual modules, Nerd Fonts, themes, scripts &amp; smart <code>ls</code>/<code>cat</code> toggles).</li>
+        <li>Added ultra-fast <code>scripts/loader.ps1</code> with PATH-hashed tool caching and mtime-cached CLI init.</li>
+        <li>Shipped 6 clean PowerShell 5.1 &amp; 7+ compatible scripts under <code>scripts/enhance/</code>.</li>
+        <li>Archived v4.0.1 Go monorepo snapshot on branch <code>archive/v4-monorepo</code> (tag <code>v4.0.1-monorepo-archive</code>).</li>
       </ul>
     </section>
-
-    <section class="card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--success);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <h2 style="font-size: 1.65rem; font-weight: 800;">
-          <i class="fas fa-rocket" style="color: var(--success);"></i> v4.0.0 — Native Go TUI Monorepo
-        </h2>
-        <span class="badge badge-success">December 2026</span>
-      </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
-        <li>Consolidated 7 previously separate repos + 6 core tools into <strong>13 standalone Go modules</strong> under <code>modules/</code></li>
-        <li>Replaced legacy HTTP dashboard &amp; <code>mean serve</code> with a <strong>zero-web 5-tab Bubble Tea Control Center</strong> (<code>cmd/juice/</code>)</li>
-        <li>Added shared <code>pkg/juicekit/</code> SDK (charts, unified <code>helpui</code>, manifest discovery, local safety checker, state, sysmetrics, SQLite telemetry, themes)</li>
-        <li>Added GitHub Actions release pipeline (<code>.github/workflows/release.yml</code>) producing cross-platform binaries, Windows ZIP bundle &amp; SHA-256 <code>checksums.txt</code></li>
-        <li>Hosted <strong>highContext Dark &amp; Neon</strong> Oh My Posh themes with screenshots &amp; one-line remote URLs</li>
-        <li>Updated docs website to v4 with in-repo <code>modules/</code> links, fixed search/navigation bugs, and added Presets &amp; Structure pages</li>
-      </ul>
-    </section>
-
-    <section class="card" style="margin-bottom: 1.75rem; border-left: 4px solid var(--secondary);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <h2 style="font-size: 1.45rem; font-weight: 700;">v3.0 / v3.1 — Modular Loader &amp; Muscle Rack</h2>
-        <span class="badge badge-secondary">2026</span>
-      </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
-        <li>Introduced lazy-loaded PowerShell steroid loader, Juice Bar installer, and initial Muscle Rack documentation</li>
-        <li>Added dynamic embedded Markdown viewer (<code>docs/module.html</code>)</li>
-      </ul>
-    </section>
-
-    <section class="card" style="border-left: 4px solid var(--primary);">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
-        <h2 style="font-size: 1.45rem; font-weight: 700;">v2.0 / v2.1 — PowerShell Steroids &amp; Juice Packs</h2>
-        <span class="badge badge-primary">January 2025</span>
-      </div>
-      <ul style="color: var(--text-dim); margin-left: 1.5rem; list-style: disc; line-height: 1.9;">
-        <li>Shipped interactive PowerShell wrappers: <code>yt-dlp-enhance</code>, <code>nav-enhance</code>, <code>robocopy-enhance</code>, <code>fzf-enhance</code>, <code>git-enhance</code>, <code>cipher-enhance</code>, <code>acllock-enhance</code></li>
-        <li>Grouped scripts into System, Dev, Network, Apps, Security &amp; Core Juice Packs</li>
-      </ul>
+    <section class="card" style="border-left: 4px solid var(--secondary);">
+      <h2 style="font-size: 1.35rem; font-weight: 700;">v2.0 – v4.0.1 *(Archived)*</h2>
+      <p style="color: var(--text-dim); margin-top: 0.5rem;">Earlier PowerShell packs and the Go Bubble Tea monorepo are preserved in git history under tag <code>v4.0.1-monorepo-archive</code>.</p>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-links">
-        <a href="https://github.com/mini-page/TheSecretJuice" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://github.com/mini-page/TheSecretJuice/releases" target="_blank" rel="noopener noreferrer"><i class="fas fa-tag"></i> Releases</a>
-        <a href="modules.html"><i class="fas fa-cubes"></i> Modules</a>
-      </div>
-      <p class="footer-copyright">© 2026 TheSecretJuice v4. MIT License.</p>
-    </div>
-  </footer>
-
+  <footer class="footer"><div class="footer-content"><p class="footer-copyright">© 2026 TheSecretJuice v5. MIT License.</p></div></footer>
   <script src="assets/js/security.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
